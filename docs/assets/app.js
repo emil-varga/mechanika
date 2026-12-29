@@ -20,6 +20,9 @@
     }
     const mathNodes = document.querySelectorAll("span.math.inline, span.math.display");
     mathNodes.forEach((node) => {
+      if (node.dataset.katexRendered === "1" || node.querySelector(".katex")) {
+        return;
+      }
       const displayMode = node.classList.contains("display");
       let tex = node.textContent || "";
       if (!displayMode && tex.startsWith("\\(") && tex.endsWith("\\)")) {
@@ -35,6 +38,7 @@
           trust: false,
           macros: KATEX_MACROS
         });
+        node.dataset.katexRendered = "1";
       } catch (err) {
         console.error("KaTeX render error:", tex, err);
       }
@@ -98,7 +102,20 @@
       li.className = h.tagName === "H3" ? "toc-h3" : "toc-h2";
       const a = document.createElement("a");
       a.href = "#" + h.id;
-      a.textContent = h.textContent.replace(/\s*str\.\s*[\w–\-()\s]+$/i, "").trim();
+      h.childNodes.forEach((child) => {
+        if (child.nodeType === Node.ELEMENT_NODE && child.classList.contains("page-ref")) {
+          return;
+        }
+        a.appendChild(child.cloneNode(true));
+      });
+      while (a.lastChild && a.lastChild.nodeType === Node.TEXT_NODE) {
+        const trimmed = a.lastChild.textContent.replace(/\s+$/, "");
+        if (trimmed) {
+          a.lastChild.textContent = trimmed;
+          break;
+        }
+        a.removeChild(a.lastChild);
+      }
       li.appendChild(a);
       tocList.appendChild(li);
     });

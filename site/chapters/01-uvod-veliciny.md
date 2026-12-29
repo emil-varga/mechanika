@@ -84,7 +84,8 @@ Následující definující konstanty mají v soustavě SI **přesné** (definov
 
 $$\begin{aligned}
 c &= 299\,792\,458\,\mathrm{m/s} && \text{(rychlost světla ve vakuu)}, \\
-h &= 6{,}626\,070\,15 \times 10^{-34}\,\mathrm{J\cdot s} && \text{(Planckova konstanta; } \hbar = h/(2\pi) \approx 1{,}054\,57 \times 10^{-34}\,\mathrm{J\cdot s}\text{)}, \\
+h &= 6{,}626\,070\,15 \times 10^{-34}\,\mathrm{J\cdot s} && \text{(Planckova konstanta)}, \\
+\hbar &= \frac{h}{2\pi} \approx 1{,}054\,57 \times 10^{-34}\,\mathrm{J\cdot s} && \text{(redukovaná Planckova konstanta)}, \\
 k_\mathrm{B} &= 1{,}380\,649 \times 10^{-23}\,\mathrm{J\cdot K^{-1}} && \text{(Boltzmannova konstanta)}, \\
 N_\mathrm{A} &= 6{,}022\,140\,76 \times 10^{23}\,\mathrm{mol^{-1}} && \text{(Avogadrova konstanta)}, \\
 e &= 1{,}602\,176\,634 \times 10^{-19}\,\mathrm{C} && \text{(elementární náboj)}.

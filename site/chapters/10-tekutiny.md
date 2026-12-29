@@ -143,7 +143,7 @@ $$\rho g H = \frac{1}{2}\rho\omega^2 R^2 \implies H = \frac{\omega^2 R^2}{2g}$$
 <text x="157" y="18" font-size="12" font-style="italic" fill="var(--diagram-muted)">z</text>
 <!-- Omega curved arrow -->
 <path d="M 132,32 A 22,8 0 1,1 168,32" fill="none" stroke="var(--diagram-accent)" stroke-width="1.6" marker-end="url(#arr-rot)"/>
-<text x="176" y="34" font-size="12" font-weight="600" fill="var(--diagram-accent)">ω⃗</text>
+<text x="176" y="34" font-size="12" font-weight="600" fill="var(--diagram-accent)">ω</text>
 <!-- Top edge level dashed line -->
 <line x1="60" y1="72" x2="240" y2="72" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="4 3"/>
 <!-- Meniscus depth H -->
@@ -296,7 +296,7 @@ V užším místě tedy rychlost roste a tlak klesá.
 <text x="132" y="210" text-anchor="middle" font-size="11.5" fill="currentColor">průřez S₁ (p₁ &gt; p₂)</text>
 <text x="322" y="210" text-anchor="middle" font-size="11.5" fill="currentColor">průřez S₂</text>
 </svg>
-<figcaption>Venturiho trubice: v zúženém místě o průřezu $S_2 &lt; S_1$ se proudění urychlí ($v_2 &gt; v_1$) a statický tlak poklesne o $\Delta p = p_1 - p_2$.</figcaption>
+<figcaption>Venturiho trubice: v zúženém místě o průřezu $S_2 < S_1$ se proudění urychlí ($v_2 > v_1$) a statický tlak poklesne o $\Delta p = p_1 - p_2$.</figcaption>
 </figure>
 
 ### Aplikace Bernoulliho rovnice

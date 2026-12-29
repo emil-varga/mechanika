@@ -609,7 +609,7 @@
     "snippet": ""
   },
   {
-    "title": "Co když je \\frac{\\mathrm{d}^2 U}{\\mathrm{d}x^2} = 0?",
+    "title": "Co když je d^2 U/dx^2 = 0?",
     "chapter": "Kapitola 7: Kmitání a oscilátory",
     "pages": "str. 25–34",
     "url": "kapitola-07-kmitani.html#co-když-je-fracmathrmd2-umathrmdx2-0",
@@ -679,7 +679,7 @@
     "snippet": ""
   },
   {
-    "title": "Spřažené oscilátory: podélné kmity molekuly \\mathrm{CO}_2",
+    "title": "Spřažené oscilátory: podélné kmity molekuly CO_2",
     "chapter": "Kapitola 7: Kmitání a oscilátory",
     "pages": "str. 25–34",
     "url": "kapitola-07-kmitani.html#spřažené-oscilátory-podélné-kmity-molekuly-mathrmco_2-str.-33",
@@ -798,7 +798,7 @@
     "snippet": ""
   },
   {
-    "title": "Rotační energie a vlastnosti tenzoru \\mathbf{J}",
+    "title": "Rotační energie a vlastnosti tenzoru J",
     "chapter": "Kapitola 8: Tuhé těleso",
     "pages": "str. 35–46",
     "url": "kapitola-08-tuhe-teleso.html#rotační-energie-a-vlastnosti-tenzoru-mathbfj-str.-43",
@@ -819,7 +819,7 @@
     "snippet": ""
   },
   {
-    "title": "Volný setrvačník (\\vec{M} = \\vec{0})",
+    "title": "Volný setrvačník (M = 0)",
     "chapter": "Kapitola 8: Tuhé těleso",
     "pages": "str. 35–46",
     "url": "kapitola-08-tuhe-teleso.html#volný-setrvačník-vecm-vec0-str.-45",

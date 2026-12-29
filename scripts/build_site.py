@@ -250,9 +250,15 @@ def pandoc_convert(md_path: Path) -> str:
 
 
 def strip_tags(s: str) -> str:
-    s = re.sub(r"<span class=\"page-ref\">.*?</span>", "", s)
+    s = re.sub(r'<span class="page-ref">.*?</span>', "", s)
     s = re.sub(r"<[^>]+>", "", s)
-    return html.unescape(re.sub(r"\s+", " ", s)).strip()
+    s = html.unescape(s)
+    # Clean common LaTeX macros in headings for readable search results
+    for macro in ("mathrm", "mathbf", "vec", "bm", "boldsymbol", "text"):
+        s = re.sub(rf"\\{macro}\{{([^}}]*)\}}", r"\1", s)
+    s = re.sub(r"\\frac\{([^}]*)\}\{([^}]*)\}", r"\1/\2", s)
+    s = s.replace("\\", "").replace("{", "").replace("}", "")
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def extract_search_entries(ch: Chapter, body_html: str) -> list[dict[str, str]]:

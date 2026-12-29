@@ -1,0 +1,1178 @@
+[
+  {
+    "title": "1. Úvod a fyzikální veličiny",
+    "chapter": "Kapitola",
+    "pages": "str. 1–3",
+    "url": "kapitola-01-uvod-veliciny.html",
+    "snippet": "Vědecká metoda, rozdělení fyziky, veličiny a jednotky SI, rozměrová analýza a odhady řádů."
+  },
+  {
+    "title": "Fyzika a mechanika",
+    "chapter": "Kapitola 1: Úvod a veličiny",
+    "pages": "str. 1–3",
+    "url": "kapitola-01-uvod-veliciny.html#fyzika-a-mechanika-str.-1",
+    "snippet": ""
+  },
+  {
+    "title": "Prostor a čas v klasické mechanice",
+    "chapter": "Kapitola 1: Úvod a veličiny",
+    "pages": "str. 1–3",
+    "url": "kapitola-01-uvod-veliciny.html#prostor-a-čas-v-klasické-mechanice",
+    "snippet": ""
+  },
+  {
+    "title": "Fyzikální veličiny a soustava SI",
+    "chapter": "Kapitola 1: Úvod a veličiny",
+    "pages": "str. 1–3",
+    "url": "kapitola-01-uvod-veliciny.html#fyzikální-veličiny-a-soustava-si-str.-1",
+    "snippet": ""
+  },
+  {
+    "title": "Základní jednotky SI a předpony",
+    "chapter": "Kapitola 1: Úvod a veličiny",
+    "pages": "str. 1–3",
+    "url": "kapitola-01-uvod-veliciny.html#základní-jednotky-si-a-předpony",
+    "snippet": ""
+  },
+  {
+    "title": "Přesné a fundamentální konstanty",
+    "chapter": "Kapitola 1: Úvod a veličiny",
+    "pages": "str. 1–3",
+    "url": "kapitola-01-uvod-veliciny.html#přesné-a-fundamentální-konstanty",
+    "snippet": ""
+  },
+  {
+    "title": "Převody mezi zdánlivě různými jednotkami",
+    "chapter": "Kapitola 1: Úvod a veličiny",
+    "pages": "str. 1–3",
+    "url": "kapitola-01-uvod-veliciny.html#převody-mezi-zdánlivě-různými-jednotkami",
+    "snippet": ""
+  },
+  {
+    "title": "Rozměry fyzikálních veličin a rozměrová analýza",
+    "chapter": "Kapitola 1: Úvod a veličiny",
+    "pages": "str. 1–3",
+    "url": "kapitola-01-uvod-veliciny.html#rozměry-fyzikálních-veličin-a-rozměrová-analýza-str.-2",
+    "snippet": ""
+  },
+  {
+    "title": "2. Vektory a souřadnicové soustavy",
+    "chapter": "Kapitola",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html",
+    "snippet": "Kartézské, cylindrické a sférické souřadnice, Kroneckerův a Levi-Civitův symbol, rotace a transformace souřadnic."
+  },
+  {
+    "title": "Vektory a jejich operace",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#vektory-a-jejich-operace-str.-4",
+    "snippet": ""
+  },
+  {
+    "title": "Kartézská reprezentace",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#kartézská-reprezentace",
+    "snippet": ""
+  },
+  {
+    "title": "Skalární součin a Einsteinova sumační notace",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#skalární-součin-a-einsteinova-sumační-notace",
+    "snippet": ""
+  },
+  {
+    "title": "Vektorový součin",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#vektorový-součin",
+    "snippet": ""
+  },
+  {
+    "title": "Kroneckerovo delta a Levi-Civitův symbol",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#kroneckerovo-delta-a-levi-civitův-symbol",
+    "snippet": ""
+  },
+  {
+    "title": "Křivočaré souřadnicové soustavy",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#křivočaré-souřadnicové-soustavy-str.-5",
+    "snippet": ""
+  },
+  {
+    "title": "Polární souřadnice (2D)",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#polární-souřadnice-2d",
+    "snippet": ""
+  },
+  {
+    "title": "Válcové (cylindrické) souřadnice",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#válcové-cylindrické-souřadnice",
+    "snippet": ""
+  },
+  {
+    "title": "Sférické souřadnice",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#sférické-souřadnice",
+    "snippet": ""
+  },
+  {
+    "title": "Transformace souřadnic a invariance skalárů",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#transformace-souřadnic-a-invariance-skalárů-str.-5",
+    "snippet": ""
+  },
+  {
+    "title": "Obecné lineární transformace",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#obecné-lineární-transformace-str.-6",
+    "snippet": ""
+  },
+  {
+    "title": "Invariance skalárního součinu při rotacích",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#invariance-skalárního-součinu-při-rotacích",
+    "snippet": ""
+  },
+  {
+    "title": "Pohyb hmotného bodu — úvodní poznámka",
+    "chapter": "Kapitola 2: Vektory a souřadnice",
+    "pages": "str. 4–6",
+    "url": "kapitola-02-vektory-souradnice.html#pohyb-hmotného-bodu-úvodní-poznámka-str.-6",
+    "snippet": ""
+  },
+  {
+    "title": "3. Kinematika hmotného bodu",
+    "chapter": "Kapitola",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html",
+    "snippet": "Trajektorie, rychlost a zrychlení, tečná a normálová složka, pohyb po kružnici, polární souřadnice a plošná rychlost."
+  },
+  {
+    "title": "Trajektorie a rychlost",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#trajektorie-a-rychlost",
+    "snippet": ""
+  },
+  {
+    "title": "Rychlost",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#rychlost",
+    "snippet": ""
+  },
+  {
+    "title": "Zrychlení",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#zrychlení",
+    "snippet": ""
+  },
+  {
+    "title": "Pohyb po kružnici a rozklad zrychlení",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#pohyb-po-kružnici-a-rozklad-zrychlení",
+    "snippet": ""
+  },
+  {
+    "title": "Tečné a normálové zrychlení",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#tečné-a-normálové-zrychlení",
+    "snippet": ""
+  },
+  {
+    "title": "Obloukový element a objemový element",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#obloukový-element-a-objemový-element",
+    "snippet": ""
+  },
+  {
+    "title": "Úhlová rychlost v obecném směru",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#úhlová-rychlost-v-obecném-směru",
+    "snippet": ""
+  },
+  {
+    "title": "Získání dráhy integrací rychlosti",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#získání-dráhy-integrací-rychlosti",
+    "snippet": ""
+  },
+  {
+    "title": "Doprovodné Jupyter notebooky",
+    "chapter": "Kapitola 3: Kinematika",
+    "pages": "str. 7–9",
+    "url": "kapitola-03-kinematika.html#doprovodné-jupyter-notebooky",
+    "snippet": ""
+  },
+  {
+    "title": "4. Dynamika a neinerciální soustavy",
+    "chapter": "Kapitola",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html",
+    "snippet": "Newtonovy pohybové zákony, inerciální a rotující soustavy, Coriolisova a odstředivá síla, moment síly a hybnosti."
+  },
+  {
+    "title": "Galileův princip relativity a inerciální soustavy",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#galileův-princip-relativity-a-inerciální-soustavy",
+    "snippet": ""
+  },
+  {
+    "title": "Newtonovy pohybové zákony",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#newtonovy-pohybové-zákony",
+    "snippet": ""
+  },
+  {
+    "title": "Aditivnost hybnosti a sil, Newtonův 3. zákon",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#aditivnost-hybnosti-a-sil-newtonův-3.-zákon",
+    "snippet": ""
+  },
+  {
+    "title": "Neinerciální (rotující) soustavy",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#neinerciální-rotující-soustavy",
+    "snippet": ""
+  },
+  {
+    "title": "Vektorové odvození pomocí rotující báze",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#vektorové-odvození-pomocí-rotující-báze",
+    "snippet": ""
+  },
+  {
+    "title": "Šikmý vrh",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#šikmý-vrh",
+    "snippet": ""
+  },
+  {
+    "title": "Otáčivý ekvivalent Newtonových zákonů",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#otáčivý-ekvivalent-newtonových-zákonů",
+    "snippet": ""
+  },
+  {
+    "title": "Úvod do energie: volný pád",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#úvod-do-energie-volný-pád",
+    "snippet": ""
+  },
+  {
+    "title": "Doprovodné Jupyter notebooky",
+    "chapter": "Kapitola 4: Dynamika a neinerciální",
+    "pages": "str. 10–14",
+    "url": "kapitola-04-dynamika.html#doprovodné-jupyter-notebooky",
+    "snippet": ""
+  },
+  {
+    "title": "5. Práce, energie, srážky a disipace",
+    "chapter": "Kapitola",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html",
+    "snippet": "Práce a kinetická energie, konzervativní pole a potenciál, srážky, nekonzervativní síly, tření a odpor prostředí."
+  },
+  {
+    "title": "Konzervativní síly, gradient a potenciál",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#konzervativní-síly-gradient-a-potenciál",
+    "snippet": ""
+  },
+  {
+    "title": "Zobecnění do tří dimenzí",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#zobecnění-do-tří-dimenzí",
+    "snippet": ""
+  },
+  {
+    "title": "Práce a okamžitý výkon",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#práce-a-okamžitý-výkon",
+    "snippet": ""
+  },
+  {
+    "title": "Kvalitativní vlastnosti jednorozměrného pohybu",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#kvalitativní-vlastnosti-jednorozměrného-pohybu",
+    "snippet": ""
+  },
+  {
+    "title": "Srážky těles a zpětný ráz",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#srážky-těles-a-zpětný-ráz",
+    "snippet": ""
+  },
+  {
+    "title": "Pružná srážka v 1D",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#pružná-srážka-v-1d",
+    "snippet": ""
+  },
+  {
+    "title": "Speciální případy",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#speciální-případy",
+    "snippet": ""
+  },
+  {
+    "title": "Nekonzervativní síly: tření a odpor prostředí",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#nekonzervativní-síly-tření-a-odpor-prostředí",
+    "snippet": ""
+  },
+  {
+    "title": "„Suché tření“ (Coulombův model)",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#suché-tření-coulombův-model",
+    "snippet": ""
+  },
+  {
+    "title": "„Mokré tření“ (viskózní odpor)",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#mokré-tření-viskózní-odpor",
+    "snippet": ""
+  },
+  {
+    "title": "Síla zachovávající energii bez potenciálu: Lorentzova síla",
+    "chapter": "Kapitola 5: Energie a srážky",
+    "pages": "str. 15–17 + dodatky",
+    "url": "kapitola-05-energie-srazky.html#síla-zachovávající-energii-bez-potenciálu-lorentzova-síla",
+    "snippet": ""
+  },
+  {
+    "title": "6. Gravitace a pohyb v centrálním poli",
+    "chapter": "Kapitola",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html",
+    "snippet": "Newtonův gravitační zákon, Cavendishův experiment, centrální pole, Keplerovy zákony, kuželosečky, kosmické rychlosti a slapové jevy."
+  },
+  {
+    "title": "Newtonův gravitační zákon a Cavendishův experiment",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#newtonův-gravitační-zákon-a-cavendishův-experiment",
+    "snippet": ""
+  },
+  {
+    "title": "Tíha na povrchu Země a hmotnost Země",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#tíha-na-povrchu-země-a-hmotnost-země",
+    "snippet": ""
+  },
+  {
+    "title": "Cavendishův experiment",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#cavendishův-experiment",
+    "snippet": ""
+  },
+  {
+    "title": "Srovnání gravitace a elektromagnetismu",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#srovnání-gravitace-a-elektromagnetismu",
+    "snippet": ""
+  },
+  {
+    "title": "Gravitační pole, potenciál a přiblížení u povrchu Země",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#gravitační-pole-potenciál-a-přiblížení-u-povrchu-země",
+    "snippet": ""
+  },
+  {
+    "title": "Práce proti gravitační síle a potenciální energie",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#práce-proti-gravitační-síle-a-potenciální-energie",
+    "snippet": ""
+  },
+  {
+    "title": "Gravitace v blízkosti povrchu Země",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#gravitace-v-blízkosti-povrchu-země",
+    "snippet": ""
+  },
+  {
+    "title": "Tíže, neinerciální soustavy a Schwarzschildův poloměr",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#tíže-neinerciální-soustavy-a-schwarzschildův-poloměr",
+    "snippet": ""
+  },
+  {
+    "title": "Váha ve výtahu a princip ekvivalence",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#váha-ve-výtahu-a-princip-ekvivalence",
+    "snippet": ""
+  },
+  {
+    "title": "Simulace beztížného stavu: parabolický let",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#simulace-beztížného-stavu-parabolický-let",
+    "snippet": ""
+  },
+  {
+    "title": "Schwarzschildův poloměr",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#schwarzschildův-poloměr",
+    "snippet": ""
+  },
+  {
+    "title": "Zákon zachování momentu hybnosti v centrálním poli",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#zákon-zachování-momentu-hybnosti-v-centrálním-poli",
+    "snippet": ""
+  },
+  {
+    "title": "Jednoduchý příklad: jedna částice v centrálním poli",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#jednoduchý-příklad-jedna-částice-v-centrálním-poli",
+    "snippet": ""
+  },
+  {
+    "title": "Obecný důkaz pro soustavu částic",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#obecný-důkaz-pro-soustavu-částic",
+    "snippet": ""
+  },
+  {
+    "title": "Keplerovy zákony",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#keplerovy-zákony",
+    "snippet": ""
+  },
+  {
+    "title": "1. Keplerův zákon (tvar trajektorií)",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#keplerův-zákon-tvar-trajektorií",
+    "snippet": ""
+  },
+  {
+    "title": "Efektivní potenciál a typy drah",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#efektivní-potenciál-a-typy-drah",
+    "snippet": ""
+  },
+  {
+    "title": "2. Keplerův zákon (plochy opsané průvodičem)",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#keplerův-zákon-plochy-opsané-průvodičem",
+    "snippet": ""
+  },
+  {
+    "title": "3. Keplerův zákon (oběžná doba)",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#keplerův-zákon-oběžná-doba",
+    "snippet": ""
+  },
+  {
+    "title": "Oběžné dráhy a kosmické rychlosti",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#oběžné-dráhy-a-kosmické-rychlosti",
+    "snippet": ""
+  },
+  {
+    "title": "1. kosmická rychlost (kruhová)",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#kosmická-rychlost-kruhová",
+    "snippet": ""
+  },
+  {
+    "title": "2. kosmická rychlost (úniková ze Země)",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#kosmická-rychlost-úniková-ze-země",
+    "snippet": ""
+  },
+  {
+    "title": "3. kosmická rychlost (únik ze Sluneční soustavy)",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#kosmická-rychlost-únik-ze-sluneční-soustavy",
+    "snippet": ""
+  },
+  {
+    "title": "Gravitační pole duté koule (slupková věta)",
+    "chapter": "Kapitola 6: Gravitace a Kepler",
+    "pages": "str. 18–24",
+    "url": "kapitola-06-gravitace-centralni-pole.html#gravitační-pole-duté-koule-slupková-věta",
+    "snippet": ""
+  },
+  {
+    "title": "7. Kmitání a spřažené oscilátory",
+    "chapter": "Kapitola",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html",
+    "snippet": "Úloha dvou těles, malé kmity, harmonický oscilátor, tlumené a buzené kmity, rezonance, spřažené oscilátory a normální módy."
+  },
+  {
+    "title": "Problém dvou těles a omezený problém tří těles",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#problém-dvou-těles-a-omezený-problém-tří-těles-str.-25",
+    "snippet": ""
+  },
+  {
+    "title": "Omezený problém tří těles – Lagrangeovy body",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#omezený-problém-tří-těles-lagrangeovy-body",
+    "snippet": ""
+  },
+  {
+    "title": "Malé kmity",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#malé-kmity-str.-26",
+    "snippet": ""
+  },
+  {
+    "title": "Obecný potenciál a harmonická aproximace",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#obecný-potenciál-a-harmonická-aproximace",
+    "snippet": ""
+  },
+  {
+    "title": "Pohybová rovnice harmonického oscilátoru",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#pohybová-rovnice-harmonického-oscilátoru",
+    "snippet": ""
+  },
+  {
+    "title": "Stabilní a nestabilní rovnováha",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#stabilní-a-nestabilní-rovnováha",
+    "snippet": ""
+  },
+  {
+    "title": "Morseův potenciál a anharmonické případy",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#morseův-potenciál-a-anharmonické-případy-str.-28",
+    "snippet": ""
+  },
+  {
+    "title": "Co když je \\frac{\\mathrm{d}^2 U}{\\mathrm{d}x^2} = 0?",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#co-když-je-fracmathrmd2-umathrmdx2-0",
+    "snippet": ""
+  },
+  {
+    "title": "Komplexní popis oscilací a tlumené kmity",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#komplexní-popis-oscilací-a-tlumené-kmity-str.-29",
+    "snippet": ""
+  },
+  {
+    "title": "Komplexní popis harmonických kmitů",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#komplexní-popis-harmonických-kmitů",
+    "snippet": ""
+  },
+  {
+    "title": "Tlumené kmity",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#tlumené-kmity",
+    "snippet": ""
+  },
+  {
+    "title": "Energie ztracená třením za 1 cyklus a faktor kvality",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#energie-ztracená-třením-za-1-cyklus-a-faktor-kvality-str.-30",
+    "snippet": ""
+  },
+  {
+    "title": "Nucené (buzené) kmity a rezonance",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#nucené-buzené-kmity-a-rezonance",
+    "snippet": ""
+  },
+  {
+    "title": "Stacionární řešení, amplituda a fáze",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#stacionární-řešení-amplituda-a-fáze-str.-31",
+    "snippet": ""
+  },
+  {
+    "title": "Lorentzova křivka (Lorentzián) pro slabě tlumené kmity",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#lorentzova-křivka-lorentzián-pro-slabě-tlumené-kmity",
+    "snippet": ""
+  },
+  {
+    "title": "Šířka rezonance v poloviční energii a průměrný výkon",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#šířka-rezonance-v-poloviční-energii-a-průměrný-výkon-str.-32",
+    "snippet": ""
+  },
+  {
+    "title": "Princip superpozice a interference",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#princip-superpozice-a-interference",
+    "snippet": ""
+  },
+  {
+    "title": "Spřažené oscilátory: podélné kmity molekuly \\mathrm{CO}_2",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#spřažené-oscilátory-podélné-kmity-molekuly-mathrmco_2-str.-33",
+    "snippet": ""
+  },
+  {
+    "title": "Vlastní frekvence a normální módy",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#vlastní-frekvence-a-normální-módy-str.-34",
+    "snippet": ""
+  },
+  {
+    "title": "Spektrum pohybu",
+    "chapter": "Kapitola 7: Kmitání a oscilátory",
+    "pages": "str. 25–34",
+    "url": "kapitola-07-kmitani.html#spektrum-pohybu",
+    "snippet": ""
+  },
+  {
+    "title": "8. Soustava částic a tuhé těleso",
+    "chapter": "Kapitola",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html",
+    "snippet": "Těžiště, Königovy věty, raketová rovnice, moment setrvačnosti, Steinerova věta, tenzor setrvačnosti, Eulerovy rovnice a setrvačník."
+  },
+  {
+    "title": "Soustava hmotných bodů",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#soustava-hmotných-bodů-str.-35",
+    "snippet": ""
+  },
+  {
+    "title": "Pohybová rovnice a 1. věta impulsová",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#pohybová-rovnice-a-1.-věta-impulsová",
+    "snippet": ""
+  },
+  {
+    "title": "Moment hybnosti a moment sil",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#moment-hybnosti-a-moment-sil",
+    "snippet": ""
+  },
+  {
+    "title": "Moment sil homogenního silového pole",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#moment-sil-homogenního-silového-pole-str.-37",
+    "snippet": ""
+  },
+  {
+    "title": "Celková energie a Königova věta",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#celková-energie-a-königova-věta",
+    "snippet": ""
+  },
+  {
+    "title": "Tuhé těleso a Chaslesova věta",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#tuhé-těleso-a-chaslesova-věta",
+    "snippet": ""
+  },
+  {
+    "title": "Moment setrvačnosti",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#moment-setrvačnosti",
+    "snippet": ""
+  },
+  {
+    "title": "Moment setrvačnosti kontinua a základní příklady",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#moment-setrvačnosti-kontinua-a-základní-příklady-str.-39",
+    "snippet": ""
+  },
+  {
+    "title": "Steinerova věta",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#steinerova-věta-str.-40",
+    "snippet": ""
+  },
+  {
+    "title": "Fyzikální kyvadlo",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#fyzikální-kyvadlo",
+    "snippet": ""
+  },
+  {
+    "title": "Další výpočty momentů setrvačnosti",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#další-výpočty-momentů-setrvačnosti-str.-41",
+    "snippet": ""
+  },
+  {
+    "title": "Tenzor momentu setrvačnosti",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#tenzor-momentu-setrvačnosti-str.-42",
+    "snippet": ""
+  },
+  {
+    "title": "Vlastní (hlavní) osy setrvačnosti",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#vlastní-hlavní-osy-setrvačnosti",
+    "snippet": ""
+  },
+  {
+    "title": "Rotační energie a vlastnosti tenzoru \\mathbf{J}",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#rotační-energie-a-vlastnosti-tenzoru-mathbfj-str.-43",
+    "snippet": ""
+  },
+  {
+    "title": "Eulerovy rovnice",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#eulerovy-rovnice-str.-44",
+    "snippet": ""
+  },
+  {
+    "title": "Setrvačník a precese",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#setrvačník-a-precese",
+    "snippet": ""
+  },
+  {
+    "title": "Volný setrvačník (\\vec{M} = \\vec{0})",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#volný-setrvačník-vecm-vec0-str.-45",
+    "snippet": ""
+  },
+  {
+    "title": "Symetrický setrvačník v gravitačním poli",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#symetrický-setrvačník-v-gravitačním-poli-str.-46",
+    "snippet": ""
+  },
+  {
+    "title": "Larmorova precese",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#larmorova-precese",
+    "snippet": ""
+  },
+  {
+    "title": "Precese zemské osy (Chandlerovo kolísání)",
+    "chapter": "Kapitola 8: Tuhé těleso",
+    "pages": "str. 35–46",
+    "url": "kapitola-08-tuhe-teleso.html#precese-zemské-osy-chandlerovo-kolísání",
+    "snippet": ""
+  },
+  {
+    "title": "9. Mechanika kontinua a pružnost",
+    "chapter": "Kapitola",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html",
+    "snippet": "Tenzor napětí a deformace, Hookův zákon, moduly pružnosti, Lamého koeficienty, krut, ohyb a energie pružné deformace."
+  },
+  {
+    "title": "Deformace kontinua a tenzor napětí",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#deformace-kontinua-a-tenzor-napětí",
+    "snippet": ""
+  },
+  {
+    "title": "Síla v obecném směru (Cauchyův vztah)",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#síla-v-obecném-směru-cauchyův-vztah",
+    "snippet": ""
+  },
+  {
+    "title": "Hlavní směry napětí",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#hlavní-směry-napětí",
+    "snippet": ""
+  },
+  {
+    "title": "Popis deformace",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#popis-deformace",
+    "snippet": ""
+  },
+  {
+    "title": "Pohybová rovnice kontinua",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#pohybová-rovnice-kontinua",
+    "snippet": ""
+  },
+  {
+    "title": "Hookeův zákon a materiálové konstanty",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#hookeův-zákon-a-materiálové-konstanty",
+    "snippet": ""
+  },
+  {
+    "title": "Příčná kontrakce a Poissonův poměr",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#příčná-kontrakce-a-poissonův-poměr",
+    "snippet": ""
+  },
+  {
+    "title": "Izotropně stlačovaný kvádr (hydrostatické namáhání)",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#izotropně-stlačovaný-kvádr-hydrostatické-namáhání",
+    "snippet": ""
+  },
+  {
+    "title": "Deformace ve smyku",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#deformace-ve-smyku",
+    "snippet": ""
+  },
+  {
+    "title": "Zobecněný Hookeův zákon",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#zobecněný-hookeův-zákon",
+    "snippet": ""
+  },
+  {
+    "title": "Deformační křivka (tahový diagram)",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#deformační-křivka-tahový-diagram",
+    "snippet": ""
+  },
+  {
+    "title": "Příklady",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#příklady",
+    "snippet": ""
+  },
+  {
+    "title": "Vektor posunutí při homogenní deformaci",
+    "chapter": "Kapitola 9: Pružnost kontinua",
+    "pages": "str. 47–53 (1)",
+    "url": "kapitola-09-kontinuum-pruznost.html#vektor-posunutí-při-homogenní-deformaci",
+    "snippet": ""
+  },
+  {
+    "title": "10. Mechanika tekutin",
+    "chapter": "Kapitola",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html",
+    "snippet": "Hydrostatika, Pascalův a Archimedův zákon, rovnice kontinuity, Eulerova a Bernoulliho rovnice, viskozita a Navierovy–Stokesovy rovnice."
+  },
+  {
+    "title": "Hydrostatika — rovnováha",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#hydrostatika-rovnováha",
+    "snippet": ""
+  },
+  {
+    "title": "Nestlačitelná kapalina a ideální plyn",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#nestlačitelná-kapalina-a-ideální-plyn",
+    "snippet": ""
+  },
+  {
+    "title": "Pascalův zákon",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#pascalův-zákon",
+    "snippet": ""
+  },
+  {
+    "title": "Rovnovážná stratifikace",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#rovnovážná-stratifikace",
+    "snippet": ""
+  },
+  {
+    "title": "Vztlaková síla a Archimédův zákon",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#vztlaková-síla-a-archimédův-zákon",
+    "snippet": ""
+  },
+  {
+    "title": "Nerovnovážná stratifikace — Rayleighova-Bénardova konvekce",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#nerovnovážná-stratifikace-rayleighova-bénardova-konvekce",
+    "snippet": ""
+  },
+  {
+    "title": "Rotující nádoba",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#rotující-nádoba",
+    "snippet": ""
+  },
+  {
+    "title": "Hydrodynamika",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#hydrodynamika",
+    "snippet": ""
+  },
+  {
+    "title": "Rovnice kontinuity",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#rovnice-kontinuity",
+    "snippet": ""
+  },
+  {
+    "title": "Proudnice, vírové a potenciálové proudění",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#proudnice-vírové-a-potenciálové-proudění",
+    "snippet": ""
+  },
+  {
+    "title": "Odvození Bernoulliho rovnice (ZZEE pro ideální kapalinu)",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#odvození-bernoulliho-rovnice-zzee-pro-ideální-kapalinu",
+    "snippet": ""
+  },
+  {
+    "title": "Aplikace Bernoulliho rovnice",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#aplikace-bernoulliho-rovnice",
+    "snippet": ""
+  },
+  {
+    "title": "Reálné (viskózní) tekutiny",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#reálné-viskózní-tekutiny",
+    "snippet": ""
+  },
+  {
+    "title": "Reologie — smykové napětí a nenewtonovské kapaliny",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#reologie-smykové-napětí-a-nenewtonovské-kapaliny",
+    "snippet": ""
+  },
+  {
+    "title": "Hagenův-Poiseuillův vztah (průtok kruhovou trubicí)",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#hagenův-poiseuillův-vztah-průtok-kruhovou-trubicí",
+    "snippet": ""
+  },
+  {
+    "title": "Reynoldsovo číslo",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#reynoldsovo-číslo",
+    "snippet": ""
+  },
+  {
+    "title": "Laminární a turbulentní proudění, nestability",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#laminární-a-turbulentní-proudění-nestability",
+    "snippet": ""
+  },
+  {
+    "title": "Disipace energie",
+    "chapter": "Kapitola 10: Mechanika tekutin",
+    "pages": "str. 53–60",
+    "url": "kapitola-10-tekutiny.html#disipace-energie",
+    "snippet": ""
+  },
+  {
+    "title": "11. Vlnění a akustika",
+    "chapter": "Kapitola",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html",
+    "snippet": "Vlnová rovnice, zvuk a decibely, Dopplerův jev, odraz vlnění, stojaté vlnění na struně a ve vzduchových sloupcích."
+  },
+  {
+    "title": "Odvození vlnové rovnice",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#odvození-vlnové-rovnice",
+    "snippet": ""
+  },
+  {
+    "title": "Řešení pro postupující vlnu",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#řešení-pro-postupující-vlnu",
+    "snippet": ""
+  },
+  {
+    "title": "Vlnová rovnice ve 3D a polarizace",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#vlnová-rovnice-ve-3d-a-polarizace",
+    "snippet": ""
+  },
+  {
+    "title": "Klasifikace vlnění",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#klasifikace-vlnění",
+    "snippet": ""
+  },
+  {
+    "title": "Podle periodicity",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#podle-periodicity",
+    "snippet": ""
+  },
+  {
+    "title": "Podle geometrie vlnoploch",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#podle-geometrie-vlnoploch",
+    "snippet": ""
+  },
+  {
+    "title": "Zvuk",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#zvuk",
+    "snippet": ""
+  },
+  {
+    "title": "Dopplerův jev",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#dopplerův-jev",
+    "snippet": ""
+  },
+  {
+    "title": "Odraz od stěny a stojaté vlnění",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#odraz-od-stěny-a-stojaté-vlnění",
+    "snippet": ""
+  },
+  {
+    "title": "Odraz od pevné stěny",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#odraz-od-pevné-stěny",
+    "snippet": ""
+  },
+  {
+    "title": "Stojaté vlnění — půlvlnný rezonátor",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#stojaté-vlnění-půlvlnný-rezonátor",
+    "snippet": ""
+  },
+  {
+    "title": "Čtvrtvlnný (1/4-vlnný) rezonátor",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#čtvrtvlnný-14-vlnný-rezonátor",
+    "snippet": ""
+  },
+  {
+    "title": "Rychlost šíření vlnění na struně",
+    "chapter": "Kapitola 11: Vlnění a akustika",
+    "pages": "str. 61–64",
+    "url": "kapitola-11-vlneni.html#rychlost-šíření-vlnění-na-struně",
+    "snippet": ""
+  }
+]

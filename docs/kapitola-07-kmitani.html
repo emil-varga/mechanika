@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7. Kmitání a spřažené oscilátory – Mechanika a kontinuum (NAFY001)</title>
+  <meta name="description" content="Úloha dvou těles, malé kmity, harmonický oscilátor, tlumené a buzené kmity, rezonance, spřažené oscilátory a normální módy.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class=""><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class=""><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class=""><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class=""><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class=""><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class=""><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class=""><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class="active"><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class=""><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <article class="content">
+        <div class="chapter-meta-bar">
+          <span class="chapter-kicker">Kapitola 7</span>
+          <span class="badge">Skeny: str. 25–34</span>
+          <a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/12_amoniak.ipynb" target="_blank" rel="noopener">Jupyter: Molekula amoniaku</a><a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/13_tlumene_kmity.ipynb" target="_blank" rel="noopener">Jupyter: Tlumené kmity</a><a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/14_Lissajousove_obrazce.ipynb" target="_blank" rel="noopener">Jupyter: Lissajousovy obrazce</a>
+        </div>
+        <h1>7. Kmitání a spřažené oscilátory</h1>
+<h2 id="problém-dvou-těles-a-omezený-problém-tří-těles-str.-25">Problém dvou těles a omezený problém tří těles <span class="page-ref">str. 25</span></h2>
+<p>Než se začneme věnovat samotnému kmitání (například vibracím dvouatomových molekul), ukažme si ještě obecné zjednodušení problému dvou těles vzájemně působících centrální silou.</p>
+<p>Mějme dvě hmotná tělesa o hmotnostech <span class="math inline">m_1, m_2</span> s polohovými vektory <span class="math inline">\vec{r}_1, \vec{r}_2</span>, která na sebe působí prostřednictvím potenciální energie závislé pouze na jejich vzájemné vzdálenosti:</p>
+<p><span class="math display">V(|\vec{r}_1 - \vec{r}_2|) = V(r), \qquad \vec{r} = \vec{r}_1 - \vec{r}_2.</span></p>
+<p>Pohybové rovnice obou těles znějí:</p>
+<p><span class="math display">\begin{aligned}
+m_1 \frac{\mathrm{d}^2 \vec{r}_1}{\mathrm{d}t^2} &amp;= -\nabla_{\vec{r}_1} V = -\nabla V, \\
+m_2 \frac{\mathrm{d}^2 \vec{r}_2}{\mathrm{d}t^2} &amp;= -\nabla_{\vec{r}_2} V = +\nabla V,
+\end{aligned}</span></p>
+<p>kde <span class="math inline">\nabla \equiv \nabla_{\vec{r}}</span> označuje gradient podle relativního vektoru <span class="math inline">\vec{r} = \vec{r}_1 - \vec{r}_2</span> (proto <span class="math inline">\nabla_{\vec{r}_2} V = -\nabla_{\vec{r}} V</span>).</p>
+<p>Sečtením obou rovnic dostaneme:</p>
+<p><span class="math display">\frac{\mathrm{d}^2}{\mathrm{d}t^2}\left(m_1 \vec{r}_1 + m_2 \vec{r}_2\right) = \vec{0}.</span></p>
+<p>Odtud plyne, že polohový vektor těžiště</p>
+<p><span class="math display">\vec{R} = \frac{m_1 \vec{r}_1 + m_2 \vec{r}_2}{m_1 + m_2}</span></p>
+<p>se pohybuje rovnoměrně přímočaře (nejsou-li přítomny vnější síly). Soustavu spojenou s těžištěm lze proto zvolit jako inerciální vztažnou soustavu.</p>
+<p>Vydělíme-li nyní první rovnici hmotností <span class="math inline">m_1</span>, druhou hmotností <span class="math inline">m_2</span> a odečteme druhou od první, získáme rovnici pro relativní polohu <span class="math inline">\vec{r}</span>:</p>
+<p><span class="math display">\frac{\mathrm{d}^2 \vec{r}}{\mathrm{d}t^2} = -\left(\frac{1}{m_1} + \frac{1}{m_2}\right)\nabla V.</span></p>
+<div class="veta">
+<p><strong>Věta (Redukce problému dvou těles):</strong> Relativní pohyb dvou těles v izolované soustavě s centrální interakcí <span class="math inline">V(|\vec{r}_1 - \vec{r}_2|)</span> je ekvivalentní pohybu jediného tělesa s <strong>redukovanou hmotností</strong> <span class="math inline">\mu</span> v centrálním potenciálu <span class="math inline">V(r)</span>: <span class="math display">\mu \frac{\mathrm{d}^2 \vec{r}}{\mathrm{d}t^2} = -\nabla V, \qquad \mu = \frac{m_1 m_2}{m_1 + m_2}.</span></p>
+</div>
+<h3 id="omezený-problém-tří-těles-lagrangeovy-body">Omezený problém tří těles – Lagrangeovy body</h3>
+<p>Uvažujme dvě hmotná tělesa <span class="math inline">m_1, m_2</span> ve vzájemné vzdálenosti <span class="math inline">r</span>, která kolem společného těžiště obíhají po kruhových drahách, a třetí zkušební těleso se zanedbatelnou hmotností <span class="math inline">m_3 \ll m_1, m_2</span>. Pro kruhovou dráhu dvojice <span class="math inline">m_1, m_2</span> platí rovnost odstředivé a gravitační síly:</p>
+<p><span class="math display">\mu r \omega^2 = G\frac{m_1 m_2}{r^2} \implies \omega^2 = G\frac{m_1 + m_2}{r^3},</span></p>
+<p>kde vektor úhlové rychlosti <span class="math inline">\vec{\omega}</span> prochází středem rotace (těžištěm soustavy).</p>
+<div class="poznamka">
+<p><strong>Poznámka k rukopisu:</strong> V originálních poznámkách je u výrazu pro <span class="math inline">\omega</span> omylem vynechána druhá mocnina (správně je <span class="math inline">\omega^2 = G(m_1 + m_2)/r^3</span>). Obdobně je v Coriolisově členu obrácené pořadí vektorového součinu; správné znaménko Coriolisovy síly v rotující soustavě je <span class="math inline">-2m_3 \vec{\omega} \times \dot{\vec{r}}_3</span>.</p>
+</div>
+<p>Pohybovou rovnici tělesa <span class="math inline">m_3</span> v rotující vztažné soustavě (za předpokladu, že <span class="math inline">\vec{r}_3</span> leží v rovině oběhu kolmo na <span class="math inline">\vec{\omega}</span>) zapíšeme jako:</p>
+<p><span class="math display">m_3 \ddot{\vec{r}}_3 = -2m_3 \vec{\omega} \times \dot{\vec{r}}_3 + m_3 \omega^2 \vec{r}_3 - m_3 \nabla V(\vec{r}_3),</span></p>
+<p>kde gravitační potenciál na jednotku hmotnosti vyvolaný tělesy <span class="math inline">m_1, m_2</span> je</p>
+<p><span class="math display">V(\vec{r}_3) = -G\left(\frac{m_1}{r_{13}} + \frac{m_2}{r_{23}}\right), \qquad \vec{r}_{13} = \vec{r}_1 - \vec{r}_3, \quad \vec{r}_{23} = \vec{r}_2 - \vec{r}_3.</span></p>
+<p>Hledáme rovnovážná řešení, při nichž těleso <span class="math inline">m_3</span> v rotující soustavě zůstává v klidu, tj. <span class="math inline">\dot{\vec{r}}_3 = \vec{0}</span> a <span class="math inline">\ddot{\vec{r}}_3 = \vec{0}</span>. Coriolisova síla vymizí a dostaneme podmínku:</p>
+<p><span class="math display">\omega^2 \vec{r}_3 = \nabla V(\vec{r}_3).</span></p>
+<p>V rovině oběhu představuje tato vektorová rovnost soustavu <strong>2 nelineárních rovnic o 2 neznámých</strong>. Tato soustava má přesně <strong>5 řešení</strong>, tzv. <strong>Lagrangeových bodů</strong>:</p>
+<ul>
+<li><span class="math inline">L_1, L_2, L_3</span>: leží na spojnici těles <span class="math inline">m_1</span> a <span class="math inline">m_2</span> (<span class="math inline">L_1</span> mezi tělesy, <span class="math inline">L_2</span> za <span class="math inline">m_2</span>, <span class="math inline">L_3</span> za <span class="math inline">m_1</span>);</li>
+<li><span class="math inline">L_4, L_5</span>: tvoří s tělesy <span class="math inline">m_1</span> a <span class="math inline">m_2</span> <strong>rovnostranný trojúhelník</strong> (na každé straně spojnice jeden bod; v rukopisu je drobným přepsáním uvedeno „rovnoramenný trojúhelník“).</li>
+</ul>
+<h2 id="malé-kmity-str.-26">Malé kmity <span class="page-ref">str. 26</span></h2>
+<p>Velmi široká třída fyzikálních soustav koná v blízkosti rovnovážné polohy malé kmity:</p>
+<ul>
+<li><strong>Kyvadlo:</strong> při malých výchylkách platí přibližně <span class="math inline">\alpha(t) \approx \alpha_0 \sin(\omega t)</span>.</li>
+<li><strong>Závaží na pružině:</strong> pružina působí vratnou silou <span class="math inline">F = -k\,\Delta x</span>, kde <span class="math inline">k</span> je <em>pružinová konstanta</em> (tuhost pružiny) a <span class="math inline">\Delta x</span> je prodloužení z nezatíženého stavu. V okolí rovnovážné polohy <span class="math inline">x_0</span> závaží kmitá harmonicky: <span class="math inline">x(t) - x_0 = A\sin(\omega t)</span>.</li>
+<li><strong>Dvouatomová molekula (např. <span class="math inline">\mathrm{N}_2</span>):</strong> vazba mezi oběma atomy se při malých výchylkách chová jako pružinka. Jde o problém dvou těles obdobný gravitační interakci, který se rozpadne na rovnoměrný pohyb těžiště a kmity relativního vektoru <span class="math inline">\vec{r}</span>.</li>
+</ul>
+<h3 id="obecný-potenciál-a-harmonická-aproximace">Obecný potenciál a harmonická aproximace</h3>
+<p>Uvažujme částici v obecném jednorozměrném potenciálu <span class="math inline">U(x)</span>, který má v bodě <span class="math inline">x_0</span> lokální minimum (a například v bodě <span class="math inline">x_1</span> lokální maximum). Zavedeme malou výchylku z rovnovážné polohy:</p>
+<p><span class="math display">\eta = x - x_0.</span></p>
+<p>Rozvineme potenciál <span class="math inline">U(x)</span> do Taylorovy řady v okolí bodu <span class="math inline">x_0</span>:</p>
+<p><span class="math display">U(x) = U(x_0 + \eta) \approx U(x_0) + \underbrace{\frac{\mathrm{d}U(x_0)}{\mathrm{d}x}}_{=\,0\text{ (v extrému)}}\eta + \frac{1}{2}\frac{\mathrm{d}^2 U(x_0)}{\mathrm{d}x^2}\eta^2 + \mathcal{O}(\eta^3).</span></p>
+<p>Konstantu <span class="math inline">U(x_0)</span> můžeme bez újmy na obecnosti posunout do nuly (vliv na sílu má pouze derivace potenciálu). Zůstává tak kvadratický potenciál (<strong>oskulační parabola</strong> přiléhající ke křivce <span class="math inline">U(x)</span> v bodě <span class="math inline">x_0</span>):</p>
+<p><span class="math display">U(\eta) \approx \frac{1}{2} k_{\mathrm{eff}}\,\eta^2, \qquad k_{\mathrm{eff}} = \frac{\mathrm{d}^2 U(x_0)}{\mathrm{d}x^2}.</span></p>
+<p>Pokud je <span class="math inline">\left|\frac{\mathrm{d}^2 U(x_0)}{\mathrm{d}x^2}\right| &gt; 0</span>, lze vždy zvolit natolik malou výchylku <span class="math inline">\eta</span>, aby byly členy řádu <span class="math inline">\eta^3</span> a vyšší zanedbatelné. Kubický člen přestává být zanedbatelný, jakmile se vyrovná kvadratickému:</p>
+<p><span class="math display">\frac{1}{2}\left|\frac{\mathrm{d}^2 U(x_0)}{\mathrm{d}x^2}\right|\eta^2 \approx \frac{1}{6}\left|\frac{\mathrm{d}^3 U(x_0)}{\mathrm{d}x^3}\right||\eta|^3 \implies |\eta| \gtrsim 3\,\frac{\left|\dfrac{\mathrm{d}^2 U(x_0)}{\mathrm{d}x^2}\right|}{\left|\dfrac{\mathrm{d}^3 U(x_0)}{\mathrm{d}x^3}\right|}</span></p>
+<p>(případně analogicky pro nejnižší nenulový vyšší člen rozvoje). V takovém režimu se dostáváme k tzv. <strong>anharmonickým kmitům</strong>.</p>
+<h3 id="pohybová-rovnice-harmonického-oscilátoru">Pohybová rovnice harmonického oscilátoru</h3>
+<p>Pohybovou rovnici můžeme odvodit dvěma ekvivalentními způsoby:</p>
+<ol type="1">
+<li><p><strong>Z Newtonova zákona:</strong> <span class="math display">m\ddot{\eta} = -\frac{\mathrm{d}U}{\mathrm{d}\eta} = -k_{\mathrm{eff}}\,\eta \implies m\ddot{\eta} + k_{\mathrm{eff}}\,\eta = 0.</span> Po vydělení hmotností <span class="math inline">m</span> dostaneme základní rovnici harmonického oscilátoru: <span class="math display">\ddot{\eta} + \omega_0^2 \eta = 0, \qquad \omega_0 = \sqrt{\frac{k_{\mathrm{eff}}}{m}}.</span></p></li>
+<li><p><strong>Ze zákona zachování mechanické energie (ZZE):</strong> Celková energie je konstantní: <span class="math display">E = \frac{1}{2}m\dot{\eta}^2 + \frac{1}{2}k_{\mathrm{eff}}\,\eta^2 = \text{konst.}</span> Derivováním podle času dostaneme: <span class="math display">\frac{\mathrm{d}E}{\mathrm{d}t} = 0 = m\dot{\eta}\ddot{\eta} + k_{\mathrm{eff}}\,\eta\dot{\eta} = \dot{\eta}\left(m\ddot{\eta} + k_{\mathrm{eff}}\,\eta\right).</span></p></li>
+</ol>
+<p><span class="page-ref">str. 27</span> Rovnice musí platit po celou dobu pohybu, tedy i tehdy, když <span class="math inline">\dot{\eta} \neq 0</span>, což opět vede k pohybové rovnici <span class="math inline">m\ddot{\eta} + k_{\mathrm{eff}}\,\eta = 0</span>.</p>
+<h3 id="stabilní-a-nestabilní-rovnováha">Stabilní a nestabilní rovnováha</h3>
+<div class="definice">
+<p><strong>Stabilní rovnováha</strong> nastává v bodě lokálního minima <span class="math inline">x_0</span>, kde platí <span class="math display">\frac{\mathrm{d}^2 U(x_0)}{\mathrm{d}x^2} &gt; 0 \iff k_{\mathrm{eff}} &gt; 0.</span> Řešením pohybové rovnice jsou harmonické kmity: <span class="math display">\eta(t) = A\sin(\omega_0 t + \varphi_0) \iff C_1\sin(\omega_0 t) + C_2\cos(\omega_0 t),</span> kde <span class="math inline">A</span> je <strong>amplituda</strong>, <span class="math inline">\varphi_0</span> je počáteční <strong>fáze</strong> a koeficienty <span class="math inline">C_1, C_2</span> se nazývají <strong>kvadratury</strong>. Dosazením <span class="math inline">\ddot{\eta} = -\omega_0^2 A\sin(\omega_0 t + \varphi_0)</span> dostaneme <span class="math inline">-m\omega_0^2 + k_{\mathrm{eff}} = 0</span>, tedy vlastní úhlovou frekvenci <span class="math inline">\omega_0 = \sqrt{k_{\mathrm{eff}}/m}</span>.</p>
+</div>
+<div class="definice">
+<p><strong>Nestabilní rovnováha</strong> nastává v bodě lokálního maxima <span class="math inline">x_1</span>, kde platí <span class="math inline">k_{\mathrm{eff}} &lt; 0</span>. Zkusíme řešení ve tvaru <span class="math inline">\eta(t) = A e^{\alpha t}</span>, pro které <span class="math inline">\ddot{\eta} = \alpha^2 A e^{\alpha t}</span>. Dosazením získáme: <span class="math display">m\alpha^2 - |k_{\mathrm{eff}}| = 0 \implies \alpha = \pm\sqrt{\frac{|k_{\mathrm{eff}}|}{m}}.</span> Obecné řešení má tvar: <span class="math display">\eta(t) = A_1 e^{+\sqrt{|k_{\mathrm{eff}}|/m}\,t} + A_2 e^{-\sqrt{|k_{\mathrm{eff}}|/m}\,t},</span> kde konstanty <span class="math inline">A_1, A_2</span> určujeme z počátečních podmínek <span class="math inline">\eta(0)</span> a <span class="math inline">\dot{\eta}(0)</span>. Pro „typické“ počáteční podmínky je <span class="math inline">A_1 \neq 0</span>, takže výchylka <span class="math inline">|\eta(t)|</span> roste exponenciálně do nekonečna, až nakonec přestane platit aproximace malých výchylek <span class="math inline">\eta</span>.</p>
+</div>
+<div class="priklad">
+<p><strong>Příklad (Matematické kyvadlo):</strong> Hmotný bod o hmotnosti <span class="math inline">m</span> je zavěšen na nehmotné tyči (závěsu) délky <span class="math inline">l</span> a vychyluje se o úhel <span class="math inline">\theta</span>. Výška nad nejnižším bodem je <span class="math inline">h = l - l\cos\theta</span>. Potenciální energie pro malé úhly <span class="math inline">\theta</span> (kde <span class="math inline">\cos\theta \approx 1 - \frac{1}{2}\theta^2</span>) činí: <span class="math display">U(\theta) = mgh = mgl(1 - \cos\theta) \approx \frac{1}{2}mgl\,\theta^2.</span> Moment síly je <span class="math inline">\tau = -\frac{\partial U}{\partial\theta} \approx -mgl\,\theta</span>, zatímco <span class="math inline">z</span>-ová složka momentu hybnosti je <span class="math inline">(\vec{r}\times\vec{p})_z = ml^2\dot{\theta}</span> (kde <span class="math inline">ml^2</span> je moment setrvačnosti). Z věty o momentu hybnosti plyne: <span class="math display">\frac{\mathrm{d}}{\mathrm{d}t}(\vec{r}\times\vec{p})_z = ml^2\ddot{\theta} = -mgl\,\theta \implies \ddot{\theta} = -\frac{g}{l}\theta \implies \omega_0 = \sqrt{\frac{g}{l}}.</span></p>
+</div>
+<h3 id="morseův-potenciál-a-anharmonické-případy-str.-28">Morseův potenciál a anharmonické případy <span class="page-ref">str. 28</span></h3>
+<div class="priklad">
+<p><strong>Příklad (Morseův potenciál dvouatomových molekul):</strong> Vazbu dvou atomů ve vzájemné vzdálenosti <span class="math inline">r</span> dobře modeluje Morseův potenciál: <span class="math display">U(r) = D_e\left[1 - e^{-a(r - r_0)}\right]^2,</span> kde <span class="math inline">D_e</span> je <strong>disociační energie</strong> (hloubka potenciálové jámy), <span class="math inline">r_0</span> je <strong>rovnovážná vzdálenost</strong> a parametr <span class="math inline">a &gt; 0</span> určuje šířku jámy (rozměr <span class="math inline">[a] = \mathrm{m}^{-1}</span>). Pro energie <span class="math inline">E &lt; D_e</span> je molekula ve <strong>vázaném stavu</strong> a atomy vykonávají oscilace kolem <span class="math inline">r_0</span>.</p>
+<p>Zaveďme výchylku <span class="math inline">\eta = r - r_0</span> s podmínkou <span class="math inline">|\eta| \ll 1/a</span>, tedy bezrozměrnou proměnnou <span class="math inline">z = a\eta \ll 1</span>. Rozvojem exponenciály dostaneme: <span class="math display">e^{-z} \approx 1 - z + \frac{1}{2}z^2 + \dots,</span> <span class="math display">\left[1 - e^{-z}\right]^2 \approx \left[1 - \left(1 - z + \mathcal{O}(z^2)\right)\right]^2 = z^2 + \mathcal{O}(z^3).</span> Po zanedbání členů <span class="math inline">\mathcal{O}(z^3)</span> přechází Morseův potenciál v okolí minima v harmonickou oskulační parabolu: <span class="math display">U(\eta) \approx D_e z^2 = a^2 D_e \eta^2 \implies k_{\mathrm{eff}} = 2a^2 D_e.</span> Pohybová rovnice pro relativní pohyb (kde <span class="math inline">m</span> představuje redukovanou hmotnost <span class="math inline">\mu</span> dvouatomové molekuly) pak zní: <span class="math display">m\ddot{\eta} = -2a^2 D_e \eta \implies \omega_0^2 = \frac{2a^2 D_e}{m}.</span></p>
+</div>
+<div class="poznamka">
+<p><strong>Poznámka k rukopisu:</strong> V původním záznamu na str. 28 vypadla u parametru <span class="math inline">a</span> druhá mocnina (je zapsáno <span class="math inline">U(\eta) = aD_e\eta^2</span> a <span class="math inline">\omega^2 = 2aD_e/m</span>). Rozměrová kontrola jednoznačně potvrzuje <span class="math inline">z^2 = (a\eta)^2 = a^2\eta^2</span>, tedy správně <span class="math inline">U(\eta) \approx a^2 D_e \eta^2</span> a <span class="math inline">\omega_0^2 = 2a^2 D_e / m</span>.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 560 280" width="100%" role="img" aria-label="Morseův potenciál a jeho parabolická aproximace v okolí minima">
+<defs> <marker id="arrow-morse" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> </defs> <line x1="65" y1="230" x2="520" y2="230" stroke="var(--diagram-stroke)" stroke-width="1.6" marker-end="url(#arrow-morse)"/> <line x1="65" y1="245" x2="65" y2="24" stroke="var(--diagram-stroke)" stroke-width="1.6" marker-end="url(#arrow-morse)"/> <text x="524" y="234" font-size="14" font-style="italic" fill="currentColor">r</text> <text x="26" y="34" font-size="14" font-style="italic" fill="currentColor">U(r)</text> <line x1="65" y1="90" x2="495" y2="90" stroke="var(--diagram-muted)" stroke-width="1.2" stroke-dasharray="5,5"/> <text x="40" y="95" font-size="13" font-style="italic" fill="currentColor">Dₑ</text> <line x1="65" y1="170" x2="295" y2="170" stroke="var(--diagram-accent3)" stroke-width="1.4" stroke-dasharray="6,4"/> <text x="46" y="175" font-size="13" font-style="italic" fill="var(--diagram-accent3)">E</text> <line x1="129.0" y1="170" x2="240.9" y2="170" stroke="var(--diagram-accent3)" stroke-width="2.2"/> <circle cx="129.0" cy="170" r="3.5" fill="var(--diagram-accent3)"/> <circle cx="240.9" cy="170" r="3.5" fill="var(--diagram-accent3)"/> <text x="299" y="174" font-size="12" fill="var(--diagram-accent3)">vázaný stav (E &lt; Dₑ)</text> <path d="M 114 78.0 L 120 122.2 L 126 156.1 L 132 181.7 L 138 200.5 L 144 213.6 L 150 222.4 L 156 227.5 L 162 229.7 L 165 230.0 L 168 229.8 L 174 228.0 L 182 223.7 L 192 216.1 L 204 205.2 L 218 191.6 L 234 176.3 L 252 160.6 L 274 144.3 L 300 129.1 L 330 116.4 L 365 106.5 L 405 99.6 L 450 95.1 L 500 92.6" fill="none" stroke="var(--diagram-accent)" stroke-width="2.4"/> <path d="M 80.7 35 Q 165.0 425.0 249.3 35" fill="none" stroke="var(--diagram-accent2)" stroke-width="1.9" stroke-dasharray="6,4"/> <line x1="165" y1="230" x2="165" y2="236" stroke="var(--diagram-stroke)" stroke-width="1.5"/> <circle cx="165" cy="230" r="3.5" fill="var(--diagram-accent)"/> <text x="159" y="253" font-size="13" font-style="italic" fill="currentColor">r₀</text> <text x="255" y="48" font-size="12" fill="var(--diagram-accent2)">oskulační parabola (a²Dₑη²)</text> <text x="355" y="122" font-size="12" fill="var(--diagram-accent)">Morseův potenciál</text>
+</svg>
+<figcaption>
+Morseův potenciál dvouatomové molekuly (plná křivka) s minimem v rovnovážné vzdálenosti <span class="math inline">r_0</span>, disociační energií <span class="math inline">D_e</span> a oskulační parabolou (čárkovaně) pro malé výchylky <span class="math inline">\eta = r - r_0 \ll 1/a</span>. Asymetrie potenciálu způsobuje anharmonické chování při vyšších energiích <span class="math inline">E</span>.
+</figcaption>
+</figure>
+<h3 id="co-když-je-fracmathrmd2-umathrmdx2-0">Co když je <span class="math inline">\frac{\mathrm{d}^2 U}{\mathrm{d}x^2} = 0</span>?</h3>
+<p>Pokud v extrému či stacionárním bodě vymizí druhá derivace potenciálu, nelze použít harmonickou aproximaci a pohyb vykazuje <strong>nelineární (anharmonické) kmity</strong>. Stabilitu bodu však snadno posoudíme ze samotného tvaru grafu potenciálu <span class="math inline">U(x)</span> a příslušné síly <span class="math inline">F = -\frac{\mathrm{d}U}{\mathrm{d}x}</span> (pro <span class="math inline">a &gt; 0</span>):</p>
+<ul>
+<li><strong><span class="math inline">U(x) = a x^3</span> v bodě <span class="math inline">x = 0</span>:</strong> síla je <span class="math inline">F(x) = -3ax^2 \le 0</span>. Pro <span class="math inline">x &lt; 0</span> i pro <span class="math inline">x &gt; 0</span> působí síla stále <strong>doleva</strong> (směrem k záporným <span class="math inline">x</span>). Bod <span class="math inline">x = 0</span> je inflexním bodem a poloha je <strong>nestabilní</strong>.</li>
+<li><strong><span class="math inline">U(x) = a x^4</span> v bodě <span class="math inline">x = 0</span>:</strong> síla je <span class="math inline">F(x) = -4ax^3</span>. Pro <span class="math inline">x &gt; 0</span> je částice tlačena <strong>doleva</strong>, pro <span class="math inline">x &lt; 0</span> <strong>doprava</strong>. Poloha <span class="math inline">x = 0</span> je tedy <strong>stabilní</strong> rovnováhou (perioda oscilací však již závisí na amplitudě).</li>
+</ul>
+<p>Další názornou ukázkou stability potenciálových minim a anharmonických efektů (dvojitá potenciálová jáma molekuly <span class="math inline">\mathrm{NH}_3</span>) je doprovodný notebook <a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/12_amoniak.ipynb">12_amoniak.ipynb</a>.</p>
+<h2 id="komplexní-popis-oscilací-a-tlumené-kmity-str.-29">Komplexní popis oscilací a tlumené kmity <span class="page-ref">str. 29</span></h2>
+<h3 id="komplexní-popis-harmonických-kmitů">Komplexní popis harmonických kmitů</h3>
+<p>Libovolný harmonický kmit lze výhodně zapsat jako reálnou část komplexní exponenciály:</p>
+<p><span class="math display">\begin{aligned}
+x(t) &amp;= A\cos(\omega t - \varphi) = A\bigl[\cos(\omega t)\cos\varphi + \sin(\omega t)\sin\varphi\bigr] \\
+&amp;= \operatorname{Re}\Bigl\{A(\cos\varphi + i\sin\varphi)(\cos\omega t - i\sin\omega t)\Bigr\} \\
+&amp;= \operatorname{Re}\Bigl\{\underbrace{A e^{i\varphi}}_{\text{komplexní amplituda}} e^{-i\omega t}\Bigr\}.
+\end{aligned}</span></p>
+<p>Komplexní amplituda <span class="math inline">\tilde{A} = A e^{i\varphi}</span> v sobě přehledně sdružuje jak reálnou amplitudu <span class="math inline">A = |\tilde{A}|</span>, tak fázový posun <span class="math inline">\varphi = \arg(\tilde{A})</span> harmonického kmitání. (Poznámka: v rovnici je také ekvivalentní zápis <span class="math inline">A\cos[\omega(t - t_0)]</span> s <span class="math inline">\varphi = \omega t_0</span>.)</p>
+<h3 id="tlumené-kmity">Tlumené kmity</h3>
+<p>V reálných soustavách působí disipativní síly. Nejjednodušeji lze modelovat <strong>viskózní („mokré“) tření</strong>, které je lineární v rychlosti:</p>
+<p><span class="math display">F_{\text{tření}} = -m\gamma v = -m\gamma\dot{x},</span></p>
+<p>kde <span class="math inline">\gamma &gt; 0</span> je koeficient útlumu (rozměr <span class="math inline">[\gamma] = \mathrm{s}^{-1}</span>). Naproti tomu <em>suché tření</em> je silně nelineární a analyticky je řešitelné jen ve speciálních případech.</p>
+<p>Pohybová rovnice lineárního tlumeného oscilátoru má tvar:</p>
+<p><span class="math display">m\ddot{x} = -kx - m\gamma\dot{x} \implies \ddot{x} + \gamma\dot{x} + \omega_0^2 x = 0,</span></p>
+<p>kde <span class="math inline">\omega_0 = \sqrt{k/m}</span> je vlastní úhlová frekvence netlumeného oscilátoru. Dosadíme komplexní ansatz <span class="math inline">x(t) = a e^{-i\omega t}</span>:</p>
+<p><span class="math display">-\omega^2 + \omega_0^2 - i\omega\gamma = 0 \implies \omega^2 + i\omega\gamma - \omega_0^2 = 0.</span></p>
+<p>Řešením kvadratické rovnice dostaneme dvě komplexní vlastní frekvence:</p>
+<p><span class="math display">\omega_{1,2} = \frac{1}{2}\left(-i\gamma \pm \sqrt{4\omega_0^2 - \gamma^2}\right) = \pm\sqrt{\omega_0^2 - \frac{\gamma^2}{4}} - i\frac{\gamma}{2}.</span></p>
+<p>(Ekvivalentně lze použít reálný ansatz <span class="math inline">x(t) = c e^{\alpha t}</span>, který vede na charakteristickou rovnici <span class="math inline">\alpha^2 + \gamma\alpha + \omega_0^2 = 0</span>; souvislost je dána vztahem <span class="math inline">\alpha = -i\omega</span>.)</p>
+<p>Obecné řešení (při <span class="math inline">\omega_1 \neq \omega_2</span>) je lineární kombinací:</p>
+<p><span class="math display">x(t) = c_1 e^{-i\omega_1 t} + c_2 e^{-i\omega_2 t},</span></p>
+<p>kde integrační konstanty <span class="math inline">c_1, c_2</span> určíme z počátečních podmínek:</p>
+<p><span class="math display">x(0) = c_1 + c_2 = x_0, \qquad \dot{x}(0) = -i\omega_1 c_1 - i\omega_2 c_2 = \dot{x}_0.</span></p>
+<p>Podle vzájemného poměru <span class="math inline">\gamma</span> a <span class="math inline">2\omega_0</span> rozlišujeme tři režimy pohybu:</p>
+<ol type="1">
+<li><p><strong>Slabě tlumené kmity (podkritické tlumení), <span class="math inline">\gamma &lt; 2\omega_0</span>:</strong> Odmocnina je reálná a řešení má podobu oscilací se sníženou frekvencí <span class="math inline">\tilde{\omega}_0 = \sqrt{\omega_0^2 - \gamma^2/4}</span>, jejichž obálka exponenciálně klesá jako <span class="math inline">e^{-\frac{\gamma}{2} t}</span>.</p>
+<ul>
+<li><strong>Relaxační doba</strong> (čas, za který amplituda klesne na <span class="math inline">1/e</span>): <span class="math inline">\tau = \left(\frac{\gamma}{2}\right)^{-1} = \frac{2}{\gamma}</span>.</li>
+<li><strong>Frekvence a perioda:</strong> <span class="math inline">f = T^{-1} = \frac{\sqrt{\omega_0^2 - \gamma^2/4}}{2\pi}</span>, tj. <span class="math inline">T = \frac{2\pi}{\tilde{\omega}_0}</span>.</li>
+<li><strong>Útlum za jednu periodu:</strong> <span class="math inline">e^{-\frac{\gamma}{2} T}</span>.</li>
+</ul></li>
+<li><p><strong>Mezní aperiodický pohyb (kritické tlumení), <span class="math inline">\omega_0^2 = \frac{\gamma^2}{4}</span> (tj. <span class="math inline">\gamma = 2\omega_0</span>):</strong> Oba kořeny splývají (<span class="math inline">\omega_1 = \omega_2 = -i\gamma/2</span>). Druhé lineárně nezávislé řešení získáme vynásobením časem <span class="math inline">t</span>: <span class="math display">x(t) = (c_1 + c_2 t)e^{-\frac{\gamma}{2} t}.</span></p></li>
+<li><p><strong>Aperiodický pohyb (nadkritické tlumení), <span class="math inline">\frac{\gamma^2}{4} &gt; \omega_0^2</span> (tj. <span class="math inline">\gamma &gt; 2\omega_0</span>):</strong> Obě frekvence jsou čistě imaginární: <span class="math display">\omega_{1,2} = -i\frac{\gamma}{2} \pm i\sqrt{\frac{\gamma^2}{4} - \omega_0^2}.</span> Řešení je součtem dvou exponenciálně vyhasínajících členů bez oscilací (při nulové počáteční rychlosti <span class="math inline">\dot{x}_0 = 0</span> oscilátor nikdy nepřekmitne přes rovnovážnou polohu; rovnováha je přiblížena nejrychleji v kritickém režimu).</p></li>
+</ol>
+<div class="poznamka">
+<p><strong>Poznámka k rukopisu:</strong> Na str. 29 je u slabě tlumených kmitů zapsáno <span class="math inline">\gamma &lt; \omega_0</span> namísto přesné hranice <span class="math inline">\gamma &lt; 2\omega_0</span> (správně uvedené v bodě 2 jako <span class="math inline">\omega_0^2 = \gamma^2/4</span>). Podobně je v bodě 3 pod odmocninou přepsáno <span class="math inline">\gamma^2/2</span> místo <span class="math inline">\gamma^2/4</span>. Interaktivní srovnání všech tří režimů nabízí doprovodný notebook <a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/13_tlumene_kmity.ipynb">13_tlumene_kmity.ipynb</a>.</p>
+</div>
+<h3 id="energie-ztracená-třením-za-1-cyklus-a-faktor-kvality-str.-30">Energie ztracená třením za 1 cyklus a faktor kvality <span class="page-ref">str. 30</span></h3>
+<p>Pro slabě tlumené kmity (<span class="math inline">\gamma \ll \omega_0</span>) uvažujme řešení s vhodně zvoleným počátkem času <span class="math inline">t = 0</span> tak, aby v něm figuroval pouze jeden komplexní člen:</p>
+<p><span class="math display">x(t) = A e^{-\frac{1}{2}\gamma t} e^{-i\omega t}, \qquad \dot{x}(t) = A\left(-\frac{1}{2}\gamma - i\omega\right)e^{-\frac{1}{2}\gamma t} e^{-i\omega t},</span></p>
+<p>kde <span class="math inline">\omega = \tilde{\omega}_0 = \sqrt{\omega_0^2 - \gamma^2/4}</span>.</p>
+<p>Změna energie za jednu periodu <span class="math inline">T</span> působením třecí síly je:</p>
+<p><span class="math display">\Delta E = \int_{t_0}^{t_0 + T} F_{\text{tření}}\,\dot{x}\,\mathrm{d}t = \int_{t_0}^{t_0 + T} (-\gamma m \dot{x})\,\dot{x}\,\mathrm{d}t.</span></p>
+<p>Protože výraz obsahuje kvadrát rychlosti <span class="math inline">\dot{x}^2</span> (je <strong>nelineární</strong>), musíme nejprve vzít reálnou část rychlosti a teprve potom ji umocnit:</p>
+<p><span class="math display">\operatorname{Re}\dot{x} = A e^{-\frac{1}{2}\gamma t}\left(-\frac{1}{2}\gamma\cos\omega t - \omega\sin\omega t\right),</span></p>
+<p><span class="math display">(\operatorname{Re}\dot{x})^2 = A^2 e^{-\gamma t}\left[\frac{\gamma^2}{4}\cos^2(\omega t) + \frac{1}{2}\omega\gamma\sin(2\omega t) + \omega^2\sin^2(\omega t)\right].</span></p>
+<p>Pomocí goniometrických identit <span class="math inline">\cos^2(\omega t) = \frac{1}{2}[1 + \cos(2\omega t)]</span> a <span class="math inline">\sin^2(\omega t) = \frac{1}{2}[1 - \cos(2\omega t)]</span> a vztahu <span class="math inline">\omega^2 + \frac{\gamma^2}{4} = \omega_0^2</span> dostaneme:</p>
+<p><span class="math display">(\operatorname{Re}\dot{x})^2 = \frac{1}{2}A^2\omega_0^2 e^{-\gamma t} + \bigl(\text{členy oscilující na frekvenci } 2\omega\bigr).</span></p>
+<p>Zanedbáme-li při slabém tlumení (<span class="math inline">\gamma T \ll 1</span>) příspěvek členů oscilujících na frekvenci <span class="math inline">2\omega</span> (přes celou periodu se téměř vyruší), získáme:</p>
+<p><span class="math display">\begin{aligned}
+\Delta E &amp;\approx -\frac{1}{2}mA^2\omega_0^2\gamma \int_{t_0}^{t_0 + T} e^{-\gamma t}\,\mathrm{d}t = -\frac{1}{2}mA^2\omega_0^2\gamma\left[-\frac{1}{\gamma}e^{-\gamma t}\right]_{t_0}^{t_0 + T} \\
+&amp;= \frac{1}{2}mA^2\omega_0^2\left[e^{-\gamma(t_0 + T)} - e^{-\gamma t_0}\right] = \frac{1}{2}mA^2\omega_0^2 e^{-\gamma t_0}\left(e^{-\gamma T} - 1\right).
+\end{aligned}</span></p>
+<p>Vzhledem k podmínce <span class="math inline">\gamma \ll \omega \iff \gamma T \ll 1</span> můžeme použít lineární přiblížení <span class="math inline">e^{-\gamma T} - 1 \approx -\gamma T</span>, čímž dostáváme:</p>
+<p><span class="math display">\Delta E \approx -\gamma T\,\underbrace{\frac{1}{2}mA^2\omega_0^2 e^{-\gamma t_0}}_{E(t_0)} = -\gamma T\,E(t_0).</span></p>
+<p>Pro průměrnou rychlost úbytku energie pak platí:</p>
+<p><span class="math display">\frac{\Delta E}{T} = -\gamma E \implies \dot{E} = -\gamma E \implies E(t) = E_0 e^{-\gamma t}.</span></p>
+<p>Energie tedy klesá exponenciálně <strong>dvakrát rychleji</strong> než amplituda kmitů (která klesá jako <span class="math inline">e^{-\gamma t/2}</span>).</p>
+<div class="definice">
+<p><strong>Faktor kvality (<span class="math inline">Q</span>-faktor)</strong> oscilátoru vyjadřuje poměr uložené energie ke ztrátě energie <span class="math inline">|\Delta E|</span> za jednu periodu: <span class="math display">\frac{Q}{2\pi} = \frac{E}{|\Delta E|} = \frac{1}{\gamma T} = \frac{f_0}{\gamma} = \frac{\omega_0}{2\pi\gamma} \implies Q = \frac{\omega_0}{\gamma}.</span> Čím vyšší je <span class="math inline">Q</span>, tím méně energie oscilátor ztrácí během jednoho cyklu a tím ostřejší je jeho rezonance.</p>
+</div>
+<h2 id="nucené-buzené-kmity-a-rezonance">Nucené (buzené) kmity a rezonance</h2>
+<p>Nechť na tlumený oscilátor působí harmonická budicí síla <span class="math inline">F\cos(\omega t) = \operatorname{Re}\bigl(F e^{-i\omega t}\bigr)</span>. Pohybová rovnice v komplexním zápisu zní (na konci výpočtu vždy vezmeme reálnou část):</p>
+<p><span class="math display">m\ddot{x} + kx + m\gamma\dot{x} = F e^{-i\omega t}.</span></p>
+<p>Úhlová frekvence budicí síly <span class="math inline">\omega</span> je vnějším parametrem a nemusí se rovnat vlastní frekvenci <span class="math inline">\omega_0 = \sqrt{k/m}</span>. Obecné řešení nehomogenní rovnice je součtem obecného řešení homogenní rovnice <span class="math inline">x_0(t)</span> (pro <span class="math inline">F = 0</span>) a libovolného partikulárního řešení <span class="math inline">x_p(t)</span>:</p>
+<p><span class="math display">x(t) = x_0(t) + x_p(t).</span></p>
+<p>Homogenní část <span class="math inline">x_0(t) = c_1 e^{-\frac{\gamma}{2}t - i\tilde{\omega}_0 t} + c_2 e^{-\frac{\gamma}{2}t + i\tilde{\omega}_0 t}</span> (případně <span class="math inline">(c_1 + c_2 t)e^{-\frac{\gamma}{2}t}</span> při kritickém tlumení) pro časy <span class="math inline">t \gg 1/\gamma</span> exponenciálně vyhasne.</p>
+<h3 id="stacionární-řešení-amplituda-a-fáze-str.-31">Stacionární řešení, amplituda a fáze <span class="page-ref">str. 31</span></h3>
+<p>Partikulární řešení hledáme ve tvaru harmonického pohybu s frekvencí budicí síly:</p>
+<p><span class="math display">x_p(t) = A e^{-i\omega t}.</span></p>
+<p>Po dosazení do pohybové rovnice a vykrácení faktoru <span class="math inline">e^{-i\omega t}</span> obdržíme:</p>
+<p><span class="math display">-mA\omega^2 + kA - i\omega m\gamma A = F.</span></p>
+<p>Využitím <span class="math inline">k/m = \omega_0^2</span> vyjádříme komplexní amplitudu <span class="math inline">A</span>:</p>
+<p><span class="math display">A = \frac{F}{m(\omega_0^2 - \omega^2 - i\omega\gamma)} = \frac{F}{m}\,\frac{\omega_0^2 - \omega^2 + i\omega\gamma}{(\omega_0^2 - \omega^2)^2 + \omega^2\gamma^2}.</span></p>
+<p>(Pro <span class="math inline">\gamma = 0</span> a <span class="math inline">\omega = \omega_0</span> amplituda diverguje k nekonečnu.) Vezmeme-li reálnou část, získáme <strong>stacionární řešení</strong> ustálené po doznění přechodového děje (<span class="math inline">t \gg 1/\gamma</span>):</p>
+<p><span class="math display">x_p(t) = \operatorname{Re}\bigl(A e^{-i\omega t}\bigr) = \frac{F}{m}\,\frac{1}{(\omega_0^2 - \omega^2)^2 + \omega^2\gamma^2}\Bigl[(\omega_0^2 - \omega^2)\cos(\omega t) + \omega\gamma\sin(\omega t)\Bigr].</span></p>
+<p><strong>Amplituda</strong> ustálených kmitů činí:</p>
+<p><span class="math display">|A(\omega)| = \frac{F}{m}\,\frac{1}{\sqrt{(\omega_0^2 - \omega^2)^2 + \omega^2\gamma^2}},</span></p>
+<p>přičemž výraz pod odmocninou lze rozvinout jako <span class="math inline">\omega_0^4 + \omega^4 + \omega^2(\gamma^2 - 2\omega_0^2)</span>. Při nízkých frekvencích <span class="math inline">\omega \to 0</span> se amplituda blíží statickému prodloužení <span class="math inline">|A(0)| = \frac{F}{m\omega_0^2} = \frac{F}{k}</span>, při <span class="math inline">\omega \to \infty</span> klesá k nule a v okolí <span class="math inline">\omega_0</span> dosahuje maxima (<strong>rezonance</strong>; přesné maximum amplitudy leží na <span class="math inline">\omega_{\text{rez}} = \sqrt{\omega_0^2 - \gamma^2/2}</span>).</p>
+<p><strong>Fázový posun</strong> <span class="math inline">\varphi</span> zavedeme zápisem <span class="math inline">A = |A|e^{-i\varphi}</span>, takže <span class="math inline">x_p(t) = \operatorname{Re}\bigl(|A|e^{-i(\omega t + \varphi)}\bigr) = |A|\cos(\omega t + \varphi)</span>, kde</p>
+<p><span class="math display">\tan\varphi = \frac{-\omega\gamma}{\omega_0^2 - \omega^2}.</span></p>
+<p>Fyzikálně se však kmitání oscilátoru za budicí silou <strong>zpožďuje</strong>, tj. <span class="math inline">x_p(t) = |A|\cos(\omega t - \delta)</span> s fázovým zpožděním <span class="math inline">\delta = -\varphi \in (0, \pi)</span> splňujícím <span class="math inline">\tan\delta = \frac{\omega\gamma}{\omega_0^2 - \omega^2}</span>. Při vyhodnocování pomocí funkce <span class="math inline">\arctan</span> je třeba zvolit správnou větev (kvadrant), aby fáze spojitě přecházela z hodnoty <span class="math inline">\delta \to 0</span> pro <span class="math inline">\omega \ll \omega_0</span> přes <span class="math inline">\delta = \pi/2</span> na rezonanci <span class="math inline">\omega = \omega_0</span> až k <span class="math inline">\delta \to \pi</span> (protifáze) pro <span class="math inline">\omega \gg \omega_0</span>.</p>
+<figure class="diagram">
+<svg viewBox="0 0 600 250" width="100%" role="img" aria-label="Rezonanční křivky amplitudy a fázového zpoždění nuceného oscilátoru">
+<defs> <marker id="arrow-res" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> </defs> <!-- Left panel: Amplitude --> <line x1="48" y1="205" x2="282" y2="205" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#arrow-res)"/> <line x1="48" y1="208" x2="48" y2="22" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#arrow-res)"/> <text x="275" y="224" font-size="12" font-style="italic" fill="currentColor">ω/ω₀</text> <text x="12" y="34" font-size="12" font-style="italic" fill="currentColor">|A|/A₀</text> <text x="22" y="169" font-size="11" fill="var(--diagram-muted)">1</text> <text x="22" y="129" font-size="11" fill="var(--diagram-muted)">2</text> <text x="22" y="89" font-size="11" fill="var(--diagram-muted)">3</text> <text x="22" y="49" font-size="11" fill="var(--diagram-muted)">4</text> <line x1="161.5" y1="205" x2="161.5" y2="28" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="4,4"/> <text x="157" y="222" font-size="12" fill="currentColor">1</text> <!-- gamma/w0 = 1.0 --> <path d="M 48.0 165.0 L 65.0 164.6 L 82.0 163.3 L 99.1 161.3 L 116.1 159.4 L 129.7 158.8 L 138.8 159.4 L 145.6 160.5 L 151.3 161.8 L 154.7 162.8 L 158.1 163.8 L 161.5 165.0 L 164.9 166.2 L 168.3 167.5 L 171.7 168.8 L 177.4 171.1 L 184.2 173.7 L 193.3 177.0 L 206.9 181.4 L 223.9 185.9 L 246.6 190.2 L 275.0 193.9" fill="none" stroke="var(--diagram-muted)" stroke-width="1.8"/> <!-- gamma/w0 = 0.5 --> <path d="M 48.0 165.0 L 65.0 164.2 L 82.0 161.6 L 99.1 156.7 L 116.1 148.4 L 129.7 138.5 L 138.8 130.7 L 145.6 125.4 L 151.3 122.8 L 154.7 122.4 L 158.1 123.1 L 161.5 125.0 L 164.9 127.9 L 168.3 131.5 L 171.7 135.6 L 177.4 142.9 L 184.2 151.2 L 193.3 160.8 L 206.9 171.3 L 223.9 180.0 L 246.6 187.1 L 275.0 192.4" fill="none" stroke="var(--diagram-accent2)" stroke-width="2"/> <!-- gamma/w0 = 0.25 (sharp resonance) --> <path d="M 48.0 165.0 L 65.0 164.1 L 82.0 161.2 L 99.1 155.3 L 116.1 144.1 L 129.7 127.2 L 138.8 107.9 L 145.6 86.5 L 151.3 64.7 L 154.7 52.5 L 158.1 44.7 L 161.5 45.0 L 164.9 53.8 L 168.3 68.2 L 171.7 84.2 L 177.4 108.3 L 184.2 129.9 L 193.3 149.0 L 206.9 165.9 L 223.9 177.5 L 246.6 186.0 L 275.0 191.8" fill="none" stroke="var(--diagram-accent)" stroke-width="2.3"/> <text x="174" y="54" font-size="11" fill="var(--diagram-accent)">γ/ω₀ = 0,25</text> <text x="180" y="128" font-size="11" fill="var(--diagram-accent2)">0,5</text> <text x="200" y="176" font-size="11" fill="var(--diagram-muted)">1,0</text> <!-- Right panel: Phase lag delta --> <line x1="340" y1="205" x2="575" y2="205" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#arrow-res)"/> <line x1="340" y1="208" x2="340" y2="22" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#arrow-res)"/> <text x="568" y="224" font-size="12" font-style="italic" fill="currentColor">ω/ω₀</text> <text x="322" y="34" font-size="12" font-style="italic" fill="currentColor">δ</text> <line x1="340" y1="45" x2="567" y2="45" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="4,4"/> <line x1="340" y1="125" x2="567" y2="125" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="4,4"/> <line x1="453.5" y1="205" x2="453.5" y2="38" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="4,4"/> <text x="322" y="49" font-size="12" fill="currentColor">π</text> <text x="313" y="129" font-size="12" fill="currentColor">π/2</text> <text x="324" y="209" font-size="12" fill="currentColor">0</text> <text x="449" y="222" font-size="12" fill="currentColor">1</text> <!-- phase gamma/w0 = 1.0 --> <path d="M 340.0 205.0 L 357.0 197.2 L 374.1 188.8 L 391.1 178.8 L 408.1 166.6 L 421.7 155.0 L 430.8 146.5 L 437.6 140.0 L 443.3 134.5 L 446.7 131.3 L 450.1 128.1 L 453.5 125.0 L 456.9 122.0 L 460.3 119.1 L 463.7 116.3 L 469.4 111.9 L 476.2 107.1 L 485.3 101.4 L 498.9 94.4 L 515.9 87.5 L 538.6 80.8 L 567.0 74.9" fill="none" stroke="var(--diagram-muted)" stroke-width="1.8"/> <!-- phase gamma/w0 = 0.5 --> <path d="M 340.0 205.0 L 357.0 201.1 L 374.1 196.7 L 391.1 191.0 L 408.1 182.7 L 421.7 172.3 L 430.8 162.3 L 437.6 152.7 L 443.3 143.4 L 446.7 137.4 L 450.1 131.2 L 453.5 125.0 L 456.9 119.0 L 460.3 113.3 L 463.7 108.1 L 469.4 100.4 L 476.2 92.8 L 485.3 85.1 L 498.9 77.1 L 515.9 70.7 L 538.6 65.4 L 567.0 61.4" fill="none" stroke="var(--diagram-accent2)" stroke-width="2"/> <!-- phase gamma/w0 = 0.25 --> <path d="M 340.0 205.0 L 357.0 203.0 L 374.1 200.8 L 391.1 197.9 L 408.1 193.3 L 421.7 186.8 L 430.8 179.2 L 437.6 169.8 L 443.3 158.0 L 446.7 148.4 L 450.1 137.2 L 453.5 125.0 L 456.9 113.2 L 460.3 102.8 L 463.7 94.2 L 469.4 83.7 L 476.2 75.5 L 485.3 68.7 L 498.9 62.8 L 515.9 58.7 L 538.6 55.6 L 567.0 53.4" fill="none" stroke="var(--diagram-accent)" stroke-width="2.3"/> <circle cx="453.5" cy="125" r="3.5" fill="var(--diagram-accent)"/> <text x="485" y="128" font-size="11" fill="var(--diagram-accent)">ostřejší přechod</text> <text x="485" y="142" font-size="11" fill="var(--diagram-accent)">při menším γ</text>
+</svg>
+<figcaption>
+Rezonanční charakteristika nuceného tlumeného oscilátoru pro tři hodnoty relativního útlumu <span class="math inline">\gamma/\omega_0 = 0{,}25,\, 0{,}5</span> a <span class="math inline">1{,}0</span>. Vlevo: normovaná amplituda <span class="math inline">|A(\omega)|/A_0</span> (kde <span class="math inline">A_0 = F/k</span>). Vpravo: fázové zpoždění <span class="math inline">\delta(\omega)</span> přecházející spojitě z <span class="math inline">0</span> přes <span class="math inline">\pi/2</span> na rezonanci k <span class="math inline">\pi</span>.
+</figcaption>
+</figure>
+<h3 id="lorentzova-křivka-lorentzián-pro-slabě-tlumené-kmity">Lorentzova křivka (Lorentzián) pro slabě tlumené kmity</h3>
+<p>V režimu slabého tlumení (<span class="math inline">\gamma \ll \omega_0</span>) a v bezprostředním okolí rezonance (<span class="math inline">\omega \approx \omega_0</span>) lze aproximovat <span class="math inline">\omega_0^2 - \omega^2 = (\omega_0 - \omega)(\omega_0 + \omega) \approx 2\omega_0(\omega_0 - \omega)</span> a <span class="math inline">\omega\gamma \approx \omega_0\gamma</span>. Amplituda se zjednoduší na:</p>
+<p><span class="math display">|A(\omega)| \approx \frac{F}{2m\omega_0}\,\frac{1}{\sqrt{(\omega_0 - \omega)^2 + \frac{1}{4}\gamma^2}}.</span></p>
+<p>Kvadrát amplitudy (úměrný celkové energii kmitání) má tvar <strong>Lorentzovy křivky (Lorentziánu)</strong>:</p>
+<p><span class="math display">|A(\omega)|^2 \approx \frac{F^2}{4m^2\omega_0^2}\,\frac{1}{(\omega_0 - \omega)^2 + \frac{1}{4}\gamma^2}.</span></p>
+<div class="poznamka">
+<p><strong>Poznámka k rukopisu:</strong> V posledním řádku str. 31 byla při rychlém přepisu vynechána odmocnina a místo <span class="math inline">\frac{1}{4}\gamma^2</span> uvedeno <span class="math inline">\frac{1}{2}\gamma^2</span>. Správná hodnota <span class="math inline">\frac{1}{4}\gamma^2</span> přesně souhlasí i s následujícím odvozením šířky v polovině maxima na str. 32.</p>
+</div>
+<h3 id="šířka-rezonance-v-poloviční-energii-a-průměrný-výkon-str.-32">Šířka rezonance v poloviční energii a průměrný výkon <span class="page-ref">str. 32</span></h3>
+<p>Celková mechanická energie stacionárních kmitů je <span class="math inline">E(\omega) = \frac{1}{2}k|A(\omega)|^2 = \frac{1}{2}m\omega_0^2|A(\omega)|^2</span>. Na rezonanci <span class="math inline">\omega = \omega_0</span> dosahuje (při <span class="math inline">\gamma \ll \omega_0</span>) maxima <span class="math inline">E_0 = \frac{F_0^2}{2m\gamma^2}</span>. Ptáme se, pro jaké úhlové frekvence <span class="math inline">\omega</span> klesne energie na polovinu maxima, <span class="math inline">E = \frac{1}{2}E_0</span>:</p>
+<p><span class="math display">(\omega_0^2 - \omega^2)^2 + \omega^2\gamma^2 = 2\omega_0^2\gamma^2.</span></p>
+<p>Položme <span class="math inline">\omega = \omega_0 + \delta</span>, kde <span class="math inline">|\delta| \ll \omega_0</span>. Pak <span class="math inline">\omega^2 \approx \omega_0^2 + 2\omega_0\delta</span> a <span class="math inline">(\omega_0^2 - \omega^2)^2 \approx 4\omega_0^2\delta^2</span>. Dosazením:</p>
+<p><span class="math display">4\omega_0^2\delta^2 + \omega_0^2\gamma^2 \approx 2\omega_0^2\gamma^2 \implies \delta^2 = \frac{1}{4}\gamma^2 \implies \delta = \pm\frac{1}{2}\gamma.</span></p>
+<p>Plná šířka rezonanční křivky energie v polovině maxima (FWHM) je tedy <span class="math inline">\Delta\omega = 2|\delta| = \gamma</span>, takže faktor kvality vyjadřuje také ostrost rezonance:</p>
+<p><span class="math display">Q = \frac{\omega_0}{\gamma} = \frac{\text{rezonanční frekvence}}{\text{šířka rezonanční křivky}}.</span></p>
+<p>Ve stacionárním stavu je energie dodaná budicí silou přesně vykompenzována ztrátami způsobenými třením. Průměrný výkon za cyklus je:</p>
+<p><span class="math display">P = \frac{|\Delta E|}{T} = \frac{1}{T}\left(\frac{2\pi E}{Q}\right) = \gamma E = \frac{1}{2}\gamma k\frac{F_0^2/m^2}{(\omega_0^2 - \omega^2)^2 + \omega^2\gamma^2} = \frac{1}{2}\frac{F_0^2\omega_0^2\gamma}{m\bigl[(\omega_0^2 - \omega^2)^2 + \omega^2\gamma^2\bigr]}</span></p>
+<p>(přesný střední disipovaný výkon <span class="math inline">\langle m\gamma\dot{x}^2\rangle</span> obsahuje v čitateli faktor <span class="math inline">\omega^2</span> namísto <span class="math inline">\omega_0^2</span>; v okolí rezonance <span class="math inline">\omega \approx \omega_0</span> oba výrazy splývají).</p>
+<h2 id="princip-superpozice-a-interference">Princip superpozice a interference</h2>
+<div class="veta">
+<p><strong>Věta (Princip superpozice pro lineární kmity):</strong> Je-li <span class="math inline">x_1(t)</span> odezvou lineárního oscilátoru na budicí sílu <span class="math inline">F_1(t)</span> a <span class="math inline">x_2(t)</span> odezvou na sílu <span class="math inline">F_2(t)</span>, pak je odezvou na součet sil <span class="math inline">F_1(t) + F_2(t)</span> součet <span class="math inline">x_1(t) + x_2(t)</span>.</p>
+</div>
+<p>Zaveďme komplexní <strong>susceptibilitu</strong> (odezvovou funkci) oscilátoru:</p>
+<p><span class="math display">\chi(\omega) = \frac{1}{m}\,\frac{1}{\omega_0^2 - \omega^2 - i\omega\gamma}.</span></p>
+<p>Pro součet dvou harmonických sil <span class="math inline">F(t) = F_{01}e^{-i(\omega_1 t + \varphi_1)} + F_{02}e^{-i(\omega_2 t + \varphi_2)}</span> je ustálená odezva dána vztahem:</p>
+<p><span class="math display">x(t) = \chi(\omega_1)F_{01}e^{-i(\omega_1 t + \varphi_1)} + \chi(\omega_2)F_{02}e^{-i(\omega_2 t + \varphi_2)}.</span></p>
+<p>Rozlišujeme dva významné případy:</p>
+<ol type="1">
+<li><p><strong>Stejné frekvence (<span class="math inline">\omega_1 = \omega_2 = \omega</span>):</strong> <span class="math display">x(t) = \chi(\omega)\underbrace{\left(F_{01}e^{-i\varphi_1} + F_{02}e^{-i\varphi_2}\right)}_{\text{výsledná komplexní síla } F_0} e^{-i\omega t}.</span> Fázový rozdíl <span class="math inline">\varphi_1 - \varphi_2</span> určuje typ interference:</p>
+<ul>
+<li><strong>Konstruktivní interference:</strong> <span class="math inline">\varphi_1 - \varphi_2 = 2n\pi</span> (<span class="math inline">n \in \mathbb{Z}</span>), výsledná amplituda je maximální (<span class="math inline">F_{01} + F_{02}</span>).</li>
+<li><strong>Destruktivní interference:</strong> <span class="math inline">\varphi_1 - \varphi_2 = (2n + 1)\pi</span> (<span class="math inline">n \in \mathbb{Z}</span>), výsledná amplituda je minimální (<span class="math inline">|F_{01} - F_{02}|</span>).</li>
+</ul>
+<p>Obecně se změní amplituda a fáze výsledného kmitání, nikoli však frekvence.</p></li>
+<li><p><strong>Různé frekvence (<span class="math inline">\omega_1 \neq \omega_2</span>):</strong> Pro přehlednost položme <span class="math inline">\varphi_1 = \varphi_2 = 0</span> a označme <span class="math inline">A_1 = \chi(\omega_1)F_{01}</span>, <span class="math inline">A_2 = \chi(\omega_2)F_{02}</span>. Vytknutím průměrné frekvence získáme: <span class="math display">x(t) = e^{-i\frac{\omega_1 + \omega_2}{2}t}\left[A_1 e^{-i\frac{\omega_1 - \omega_2}{2}t} + A_2 e^{+i\frac{\omega_1 - \omega_2}{2}t}\right].</span> Pro blízké frekvence a stejné amplitudy vznikají tzv. <strong>rázy</strong> popsané součinem: <span class="math display">\cos\left(\frac{\omega_1 + \omega_2}{2}t\right)\cos\left(\frac{\omega_1 - \omega_2}{2}t\right).</span> Rychlé kmity probíhají na průměrné frekvenci <span class="math inline">\frac{\omega_1 + \omega_2}{2}</span>, zatímco jejich amplituda (obálka) periodicky kolísá na rozdílové frekvenci <span class="math inline">|\omega_1 - \omega_2|</span>.</p></li>
+</ol>
+<p>Skládání dvou vzájemně kolmých harmonických kmitů o různých frekvencích a fázovém posunu ilustruje doprovodný notebook <a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/14_Lissajousove_obrazce.ipynb">14_Lissajousove_obrazce.ipynb</a>.</p>
+<h2 id="spřažené-oscilátory-podélné-kmity-molekuly-mathrmco_2-str.-33">Spřažené oscilátory: podélné kmity molekuly <span class="math inline">\mathrm{CO}_2</span> <span class="page-ref">str. 33</span></h2>
+<div class="priklad">
+<p><strong>Příklad (Podélné kmity lineární molekuly <span class="math inline">\mathrm{O}=\mathrm{C}=\mathrm{O}</span>):</strong> Uvažujme pouze kmity v přímce (podél osy molekuly). Nechť <span class="math inline">x_1</span> a <span class="math inline">x_2</span> značí výchylky krajních atomů kyslíku (hmotnost <span class="math inline">m_{\mathrm{O}}</span>) a <span class="math inline">y</span> výchylku prostředního atomu uhlíku (hmotnost <span class="math inline">m_{\mathrm{C}}</span>) z rovnovážných poloh. Obě chemické vazby modelujeme pružinami o tuhosti <span class="math inline">k</span>. Předpokládáme, že celková hybnost soustavy je nulová.</p>
+<p>Celková mechanická energie soustavy činí: <span class="math display">E = \frac{1}{2}m_{\mathrm{O}}\bigl(\dot{x}_1^2 + \dot{x}_2^2\bigr) + \frac{1}{2}m_{\mathrm{C}}\dot{y}^2 + \underbrace{\frac{1}{2}k\bigl[(y - x_1)^2 + (x_2 - y)^2\bigr]}_{V(x_1, x_2, y)}.</span></p>
+<p>Ze zákona zachování energie <span class="math inline">\frac{\mathrm{d}E}{\mathrm{d}t} = 0</span>: <span class="math display">m_{\mathrm{O}}\dot{x}_1\ddot{x}_1 + m_{\mathrm{O}}\dot{x}_2\ddot{x}_2 + m_{\mathrm{C}}\dot{y}\ddot{y} + k(y - x_1)(\dot{y} - \dot{x}_1) + k(x_2 - y)(\dot{x}_2 - \dot{y}) = 0.</span></p>
+<p>Shrnutím členů u <span class="math inline">\dot{x}_1, \dot{x}_2, \dot{y}</span> (nebo přímo z <span class="math inline">F_i = -\partial V / \partial q_i</span>) dostaneme soustavu tří spřažených pohybových rovnic: <span class="math display">\begin{aligned}
+m_{\mathrm{O}}\ddot{x}_1 &amp;= -k(x_1 - y), \\
+m_{\mathrm{O}}\ddot{x}_2 &amp;= -k(x_2 - y), \\
+m_{\mathrm{C}}\ddot{y} &amp;= -k\bigl[(y - x_1) + (y - x_2)\bigr] = -k(2y - x_1 - x_2).
+\end{aligned}</span> Tato soustava připouští triviální řešení <span class="math inline">x_1 = y = x_2 = v\,t</span> (rovnoměrný posuv celé molekuly, <span class="math inline">\omega = 0</span>), které však nepředstavuje kmitání.</p>
+<p>Hledáme harmonické normální módy ve tvaru: <span class="math display">x_{1,2}(t) = A_{1,2}e^{i\omega t}, \qquad y(t) = Be^{i\omega t}.</span> Zavedeme zkrácené označení <span class="math inline">\omega_1^2 = \frac{k}{m_{\mathrm{O}}}</span> a <span class="math inline">\omega_2^2 = \frac{k}{m_{\mathrm{C}}}</span>. Dosazením do pohybových rovnic obdržíme: <span class="math display">\begin{aligned}
+-\omega^2 A_1 &amp;= -\omega_1^2(A_1 - B) &amp;&amp;\implies&amp; (\omega_1^2 - \omega^2)A_1 - \omega_1^2 B &amp;= 0, \\
+-\omega^2 A_2 &amp;= -\omega_1^2(A_2 - B) &amp;&amp;\implies&amp; (\omega_1^2 - \omega^2)A_2 - \omega_1^2 B &amp;= 0, \\
+-\omega^2 B &amp;= -\omega_2^2(2B - A_1 - A_2) &amp;&amp;\implies&amp; \omega_2^2 A_1 + \omega_2^2 A_2 + (\omega^2 - 2\omega_2^2)B &amp;= 0.
+\end{aligned}</span></p>
+<p>V maticovém zápisu má tato homogenní lineární soustava tvar <span class="math inline">M\vec{v} = \vec{0}</span>: <span class="math display">\underbrace{\begin{pmatrix}
+\omega_1^2 - \omega^2 &amp; 0 &amp; -\omega_1^2 \\
+0 &amp; \omega_1^2 - \omega^2 &amp; -\omega_1^2 \\
+\omega_2^2 &amp; \omega_2^2 &amp; \omega^2 - 2\omega_2^2
+\end{pmatrix}}_{M}
+\begin{pmatrix} A_1 \\ A_2 \\ B \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \end{pmatrix}.</span></p>
+<p>Netriviální řešení <span class="math inline">(A_1, A_2, B) \neq \vec{0}</span> existuje tehdy a jen tehdy, když je determinant matice nulový, tj. <span class="math inline">\det M = 0</span>: <span class="math display">\begin{aligned}
+\det M &amp;= (\omega_1^2 - \omega^2)^2(\omega^2 - 2\omega_2^2) + (\omega_1^2 - \omega^2)\omega_1^2\omega_2^2 + \omega_1^2\omega_2^2(\omega_1^2 - \omega^2) \\
+&amp;= (\omega_1^2 - \omega^2)\bigl[(\omega_1^2 - \omega^2)(\omega^2 - 2\omega_2^2) + 2\omega_1^2\omega_2^2\bigr] \\
+&amp;= (\omega_1^2 - \omega^2)\bigl[-\omega^4 + \omega^2(\omega_1^2 + 2\omega_2^2)\bigr] = 0.
+\end{aligned}</span></p>
+</div>
+<h3 id="vlastní-frekvence-a-normální-módy-str.-34">Vlastní frekvence a normální módy <span class="page-ref">str. 34</span></h3>
+<p>Z charakteristické rovnice <span class="math inline">\det M = 0</span> plyne kromě translačního módu <span class="math inline">\Omega_0 = 0</span> dvojice netriviálních vlastních frekvencí:</p>
+<p><span class="math display">\Omega_1 = \omega_1 = \sqrt{\frac{k}{m_{\mathrm{O}}}}, \qquad \Omega_2 = \sqrt{\omega_1^2 + 2\omega_2^2} = \sqrt{k\left(\frac{1}{m_{\mathrm{O}}} + \frac{2}{m_{\mathrm{C}}}\right)}.</span></p>
+<div class="poznamka">
+<p><strong>Poznámka k rukopisu:</strong> V původních poznámkách na str. 33 byla ve třetí rovnici chybně vytknuta dvojka jako <span class="math inline">2(\omega^2 - \omega_2^2)B</span> namísto <span class="math inline">(\omega^2 - 2\omega_2^2)B</span>, což vedlo k <span class="math inline">\Omega_2 = \sqrt{\omega_1^2 + \omega_2^2}</span>. Správná frekvence je <span class="math inline">\Omega_2 = \sqrt{\omega_1^2 + 2\omega_2^2}</span>, pro niž platí přesné zachování polohy těžiště <span class="math inline">2m_{\mathrm{O}}A + m_{\mathrm{C}}B = 0</span>.</p>
+</div>
+<p>Příslušné vlastní vektory určují dva podélné normální módy molekuly <span class="math inline">\mathrm{CO}_2</span>:</p>
+<ol type="1">
+<li><strong>Symetrické natahování (<span class="math inline">\Omega_1 = \omega_1</span>):</strong> Z prvních dvou rovnic plyne <span class="math inline">B = 0</span> a ze třetí <span class="math inline">A_1 = -A_2</span>. Prostřední atom uhlíku zůstává v klidu a oba atomy kyslíku kmitají synchronně proti sobě (oba od uhlíku nebo oba k němu).</li>
+<li><strong>Antisymetrické natahování (<span class="math inline">\Omega_2 = \sqrt{\omega_1^2 + 2\omega_2^2}</span>):</strong> Z prvních dvou rovnic plyne <span class="math inline">A_1 = A_2 = -\frac{\omega_1^2}{2\omega_2^2}B = -\frac{m_{\mathrm{C}}}{2m_{\mathrm{O}}}B \neq 0</span>. Oba atomy kyslíku se pohybují stejným směrem, zatímco atom uhlíku kmitá proti nim tak, že těžiště molekuly zůstává na místě (<span class="math inline">2m_{\mathrm{O}}A_1 + m_{\mathrm{C}}B = 0</span>). <strong>Tento mód je klíčový pro infračervenou (IR) absorpci atmosféry</strong>, neboť při něm dochází ke změně elektrického dipólového momentu molekuly.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 580 230" width="100%" role="img" aria-label="Podélné normální módy molekuly CO2">
+<defs> <marker id="arrow-co2-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/> </marker> <marker id="arrow-co2-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/> </marker> </defs> <!-- Row 1: Equilibrium --> <text x="16" y="47" font-size="12" font-weight="600" fill="currentColor">Rovnovážný stav</text> <path d="M 218 42 L 228 42 L 234 32 L 244 52 L 254 32 L 264 52 L 274 32 L 280 42 L 290 42" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <path d="M 326 42 L 336 42 L 342 32 L 352 52 L 362 32 L 372 52 L 382 32 L 388 42 L 398 42" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <circle cx="200" cy="42" r="17" fill="var(--diagram-muted)" opacity="0.25" stroke="var(--diagram-stroke)" stroke-width="1.8"/> <circle cx="308" cy="42" r="17" fill="var(--diagram-accent)" opacity="0.2" stroke="var(--diagram-stroke)" stroke-width="1.8"/> <circle cx="416" cy="42" r="17" fill="var(--diagram-muted)" opacity="0.25" stroke="var(--diagram-stroke)" stroke-width="1.8"/> <text x="194" y="47" font-size="13" font-weight="600" fill="currentColor">O</text> <text x="303" y="47" font-size="13" font-weight="600" fill="currentColor">C</text> <text x="410" y="47" font-size="13" font-weight="600" fill="currentColor">O</text> <text x="193" y="72" font-size="11" font-style="italic" fill="var(--diagram-muted)">x₁</text> <text x="304" y="72" font-size="11" font-style="italic" fill="var(--diagram-muted)">y</text> <text x="409" y="72" font-size="11" font-style="italic" fill="var(--diagram-muted)">x₂</text> <!-- Row 2: Symmetric mode --> <text x="16" y="119" font-size="12" font-weight="600" fill="var(--diagram-accent)">Symetrický mód Ω₁</text> <text x="16" y="135" font-size="11" fill="var(--diagram-muted)">B = 0, A₁ = −A₂</text> <line x1="178" y1="120" x2="146" y2="120" stroke="var(--diagram-accent)" stroke-width="2.4" marker-end="url(#arrow-co2-a)"/> <line x1="438" y1="120" x2="470" y2="120" stroke="var(--diagram-accent)" stroke-width="2.4" marker-end="url(#arrow-co2-a)"/> <path d="M 218 120 L 228 120 L 234 110 L 244 130 L 254 110 L 264 130 L 274 110 L 280 120 L 290 120" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <path d="M 326 120 L 336 120 L 342 110 L 352 130 L 362 110 L 372 130 L 382 110 L 388 120 L 398 120" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <circle cx="200" cy="120" r="17" fill="var(--diagram-accent)" opacity="0.18" stroke="var(--diagram-accent)" stroke-width="1.9"/> <circle cx="308" cy="120" r="17" fill="var(--diagram-muted)" opacity="0.22" stroke="var(--diagram-stroke)" stroke-width="1.8"/> <circle cx="416" cy="120" r="17" fill="var(--diagram-accent)" opacity="0.18" stroke="var(--diagram-accent)" stroke-width="1.9"/> <text x="194" y="125" font-size="13" font-weight="600" fill="currentColor">O</text> <text x="303" y="125" font-size="13" font-weight="600" fill="currentColor">C</text> <text x="410" y="125" font-size="13" font-weight="600" fill="currentColor">O</text> <text x="296" y="151" font-size="11" fill="var(--diagram-muted)">v klidu</text> <!-- Row 3: Antisymmetric mode --> <text x="16" y="191" font-size="12" font-weight="600" fill="var(--diagram-accent2)">Antisymetrický mód Ω₂</text> <text x="16" y="207" font-size="11" fill="var(--diagram-muted)">IR aktivní (změna dipólu)</text> <line x1="200" y1="168" x2="174" y2="168" stroke="var(--diagram-accent2)" stroke-width="2.3" marker-end="url(#arrow-co2-b)"/> <line x1="308" y1="168" x2="352" y2="168" stroke="var(--diagram-accent2)" stroke-width="2.3" marker-end="url(#arrow-co2-b)"/> <line x1="416" y1="168" x2="390" y2="168" stroke="var(--diagram-accent2)" stroke-width="2.3" marker-end="url(#arrow-co2-b)"/> <path d="M 218 194 L 228 194 L 234 184 L 244 204 L 254 184 L 264 204 L 274 184 L 280 194 L 290 194" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <path d="M 326 194 L 336 194 L 342 184 L 352 204 L 362 184 L 372 204 L 382 184 L 388 194 L 398 194" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <circle cx="200" cy="194" r="17" fill="var(--diagram-accent2)" opacity="0.18" stroke="var(--diagram-accent2)" stroke-width="1.9"/> <circle cx="308" cy="194" r="17" fill="var(--diagram-accent2)" opacity="0.3" stroke="var(--diagram-accent2)" stroke-width="1.9"/> <circle cx="416" cy="194" r="17" fill="var(--diagram-accent2)" opacity="0.18" stroke="var(--diagram-accent2)" stroke-width="1.9"/> <text x="194" y="199" font-size="13" font-weight="600" fill="currentColor">O</text> <text x="303" y="199" font-size="13" font-weight="600" fill="currentColor">C</text> <text x="410" y="199" font-size="13" font-weight="600" fill="currentColor">O</text> <text x="488" y="199" font-size="11" fill="var(--diagram-muted)">​2mₒA + mᶜB = 0</text>
+</svg>
+<figcaption>
+Model spřažených podélných kmitů lineární molekuly <span class="math inline">\mathrm{CO}_2</span>. V rovnovážném stavu jsou oba atomy kyslíku vázány k atomu uhlíku pružinami o tuhosti <span class="math inline">k</span>. V symetrickém módu <span class="math inline">\Omega_1 = \omega_1</span> zůstává uhlík v klidu; v antisymetrickém módu <span class="math inline">\Omega_2 = \sqrt{\omega_1^2 + 2\omega_2^2}</span> se uhlík pohybuje proti oběma kyslíkům, aby těžiště zůstalo zachováno.
+</figcaption>
+</figure>
+<p>Pro typické počáteční podmínky je obecný pohyb lineární kombinací (superpozicí) obou normálních módů:</p>
+<p><span class="math display">\begin{aligned}
+x_1(t) &amp;= A_{11}\cos(\Omega_1 t + \varphi_1) + A_{12}\cos(\Omega_2 t + \varphi_2), \\
+x_2(t) &amp;= -A_{11}\cos(\Omega_1 t + \varphi_1) + A_{12}\cos(\Omega_2 t + \varphi_2), \\
+y(t) &amp;= -\frac{2m_{\mathrm{O}}}{m_{\mathrm{C}}}A_{12}\cos(\Omega_2 t + \varphi_2).
+\end{aligned}</span></p>
+<h3 id="spektrum-pohybu">Spektrum pohybu</h3>
+<p>Vyneseme-li amplitudu odezvy v závislosti na frekvenci, obdržíme <strong>spektrum pohybu</strong> se dvěma ostrými píky na vlastních frekvencích <span class="math inline">\Omega_1</span> a <span class="math inline">\Omega_2</span>. V reálném prostředí nejsou tyto spektrální čáry nekonečně úzké, nýbrž vykazují konečné <strong>rozšíření způsobené interakcí s okolním prostředím</strong> (efektivním „třením“ neboli tlumením, jak jsme viděli u Lorentzovy křivky).</p>
+
+        <nav class="chapter-pager" aria-label="Navigace mezi kapitolami">
+          <a class="pager-card prev" href="kapitola-06-gravitace-centralni-pole.html"><span class="pager-label">← Předchozí kapitola</span><span class="pager-title">6. Gravitace a pohyb v centrálním poli</span></a>
+          <a class="pager-card next" href="kapitola-08-tuhe-teleso.html"><span class="pager-label">Další kapitola →</span><span class="pager-title">8. Soustava částic a tuhé těleso</span></a>
+        </nav>
+      </article>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+    <aside class="toc-aside" aria-label="Na této stránce">
+      <div class="toc-title">Na této stránce</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>

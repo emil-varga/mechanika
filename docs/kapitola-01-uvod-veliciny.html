@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1. Úvod a fyzikální veličiny – Mechanika a kontinuum (NAFY001)</title>
+  <meta name="description" content="Vědecká metoda, rozdělení fyziky, veličiny a jednotky SI, rozměrová analýza a odhady řádů.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class=""><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class="active"><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class=""><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class=""><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class=""><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class=""><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class=""><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class=""><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class=""><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <article class="content">
+        <div class="chapter-meta-bar">
+          <span class="chapter-kicker">Kapitola 1</span>
+          <span class="badge">Skeny: str. 1–3</span>
+          
+        </div>
+        <h1>1. Úvod a fyzikální veličiny</h1>
+<h2 id="fyzika-a-mechanika-str.-1">Fyzika a mechanika <span class="page-ref">str. 1</span></h2>
+<p>Fyzika studuje obecné vlastnosti látek a polí. Protože jde o <strong>empirickou vědu</strong>, všechna její tvrzení musejí být alespoň v principu přímo nebo nepřímo ověřitelná či vyvratitelná experimentem (falzifikovatelná).</p>
+<p>Při tvorbě fyzikálních teorií se řídíme tzv. <strong>Occamovou břitvou</strong>: modely a tvrzení by měly být co nejjednodušší, avšak v souladu se všemi dostupnými pozorováními. Není-li nějaká část teorie nezbytná pro vysvětlení pozorovaných jevů, z teorie se odstraní.</p>
+<p><strong>Mechanika</strong> je odvětví fyziky zabývající se pohybem těles a jejich vzájemným silovým působením. Tradičně ji dělíme na:</p>
+<ul>
+<li><strong>kinematiku</strong> — popis pohybu bez ohledu na jeho příčiny,</li>
+<li><strong>dynamiku</strong> — studium příčin pohybu (jak síly pohyb vyvolávají a mění v čase),</li>
+<li><strong>statiku</strong> — podmínky rovnováhy těles v klidu.</li>
+</ul>
+<p>Podle měřítek a rychlostí rozlišujeme mechaniku <strong>klasickou (newtonovskou)</strong>, <strong>relativistickou</strong> (rychlosti blízké rychlosti světla nebo silná gravitační pole) a <strong>kvantovou</strong> (mikroskopické vzdálenosti a malé hmotnosti, kde pojmy přesné polohy a trajektorie ztrácejí původní smysl). Každý model má své <strong>meze platnosti</strong>.</p>
+<p>Podle druhu studovaného objektu se mechanika dále větví na mechaniku <strong>tuhých těles</strong>, <strong>elastické a plastické deformace</strong> a <strong>hydrodynamiku / aerodynamiku</strong> (mechaniku kapalin a plynů). V přednášce postupujeme podle posloupnosti (hierarchie) aproximací:</p>
+<ol type="1">
+<li><strong>hmotný bod</strong>,</li>
+<li><strong>soustava hmotných bodů</strong>,</li>
+<li><strong>mechanika spojitého prostředí (reologie)</strong>.</li>
+</ol>
+<h3 id="prostor-a-čas-v-klasické-mechanice">Prostor a čas v klasické mechanice</h3>
+<ul>
+<li><strong>Prostor</strong> uvažujeme jako <strong>homogenní a izotropní trojrozměrné (3D) kontinuum</strong> — fyzikální zákony nezávisejí na tom, kde v prostoru se nacházíme (homogenita), ani kterým směrem se díváme (izotropie).</li>
+<li><strong>Čas</strong> je v klasické mechanice <strong>absolutní jednorozměrné (1D) kontinuum</strong>, které plyne rovnoměrně a nezávisle na stavu pozorovatele. Nezávisí na tom, kde si zvolíme počátek měření <span class="math inline">t = 0</span>.</li>
+</ul>
+<h2 id="fyzikální-veličiny-a-soustava-si-str.-1">Fyzikální veličiny a soustava SI <span class="page-ref">str. 1</span></h2>
+<p>Vlastnosti fyzikálních systémů charakterizujeme kvantitativně pomocí fyzikálních veličin. Každá fyzikální veličina <span class="math inline">X</span> má svou <strong>číselnou hodnotu</strong> <span class="math inline">\{X\}</span> a <strong>jednotku</strong> <span class="math inline">[X]</span>:</p>
+<p><span class="math display">X = \{X\}\,[X].</span></p>
+<p>Podle závislosti na velikosti systému (množství látky) rozlišujeme veličiny:</p>
+<ul>
+<li><strong>extenzivní</strong> — závisejí na velikosti systému, pro celý systém se sčítají (např. délka, hmotnost, objem, energie),</li>
+<li><strong>intenzivní</strong> — nezávisejí na velikosti systému, jednotlivé části mají stejnou hodnotu jako celek (např. teplota, hustota, tlak, koncentrace).</li>
+</ul>
+<p>Podle matematického charakteru (tedy kolik čísel je nutných k určení veličiny a jak se mění při transformaci souřadnic) dělíme veličiny na:</p>
+<ul>
+<li><strong>skaláry</strong> — jediné číslo s jednotkou (např. hmotnost, čas, teplota),</li>
+<li><strong>vektory</strong> — mají velikost a směr; ve 3D jsou určeny třemi složkami (např. poloha, rychlost, zrychlení, síla),</li>
+<li><strong>tenzory</strong> — obecnější objekty často reprezentované maticemi, popisující např. směrově závislou odezvu materiálu (tenzor deformace, napětí, setrvačnosti),</li>
+<li><strong>fyzikální pole</strong> — přiřazení hodnoty (skalární, vektorové či tenzorové) každému bodu v prostoru a čase; vyžadují spojitě nekonečně mnoho hodnot.</li>
+</ul>
+<h3 id="základní-jednotky-si-a-předpony">Základní jednotky SI a předpony</h3>
+<p>Mezinárodní soustava jednotek <strong>SI</strong> definuje sedm základních jednotek (redefinice SI z roku 2019), z nichž se všechny ostatní jednotky odvozují (např. <span class="math inline">[f] = \mathrm{Hz} = \mathrm{s}^{-1}</span>, <span class="math inline">[F] = \mathrm{N} = \mathrm{kg\cdot m\cdot s^{-2}}</span>, <span class="math inline">[E] = \mathrm{J} = \mathrm{kg\cdot m^2\cdot s^{-2}}</span>):</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 23%" />
+<col style="width: 29%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: left;">Veličina</th>
+<th style="text-align: left;">Základní jednotka</th>
+<th style="text-align: center;">Značka</th>
+<th style="text-align: left;">Princip definice (SI 2019)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">délka</td>
+<td style="text-align: left;">metr</td>
+<td style="text-align: center;"><span class="math inline">\mathrm{m}</span></td>
+<td style="text-align: left;">fixace rychlosti světla <span class="math inline">c</span> a definice sekundy</td>
+</tr>
+<tr>
+<td style="text-align: left;">hmotnost</td>
+<td style="text-align: left;">kilogram</td>
+<td style="text-align: center;"><span class="math inline">\mathrm{kg}</span></td>
+<td style="text-align: left;">fixace Planckovy konstanty <span class="math inline">h</span> a definic <span class="math inline">\mathrm{s}</span> a <span class="math inline">\mathrm{m}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">čas</td>
+<td style="text-align: left;">sekunda</td>
+<td style="text-align: center;"><span class="math inline">\mathrm{s}</span></td>
+<td style="text-align: left;">fixace frekvence cesiového přechodu <span class="math inline">\Delta\nu_{\mathrm{Cs}}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">elektrický proud</td>
+<td style="text-align: left;">ampér</td>
+<td style="text-align: center;"><span class="math inline">\mathrm{A}</span></td>
+<td style="text-align: left;">fixace elementárního náboje <span class="math inline">e</span> a definice sekundy</td>
+</tr>
+<tr>
+<td style="text-align: left;">termodynamická teplota</td>
+<td style="text-align: left;">kelvin</td>
+<td style="text-align: center;"><span class="math inline">\mathrm{K}</span></td>
+<td style="text-align: left;">fixace Boltzmannovy konstanty <span class="math inline">k_\mathrm{B}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">látkové množství</td>
+<td style="text-align: left;">mol</td>
+<td style="text-align: center;"><span class="math inline">\mathrm{mol}</span></td>
+<td style="text-align: left;">fixace Avogadrovy konstanty <span class="math inline">N_\mathrm{A}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">svítivost</td>
+<td style="text-align: left;">kandela</td>
+<td style="text-align: center;"><span class="math inline">\mathrm{cd}</span></td>
+<td style="text-align: left;">fixace světelné účinnosti monochromatického záření</td>
+</tr>
+</tbody>
+</table>
+<div class="poznamka">
+<p><strong>Poznámka.</strong> Kilogram (<span class="math inline">\mathrm{kg}</span>) je jediná základní jednotka SI, která již ve svém základním názvu obsahuje dekadickou předponu.</p>
+</div>
+<p>K vyjadřování dekadických násobků a dílů slouží standardní <strong>předpony SI</strong>:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Předpona</th>
+<th style="text-align: center;">Značka</th>
+<th style="text-align: center;">Faktor</th>
+<th style="text-align: left;">Předpona</th>
+<th style="text-align: center;">Značka</th>
+<th style="text-align: center;">Faktor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">quetta</td>
+<td style="text-align: center;">Q</td>
+<td style="text-align: center;"><span class="math inline">10^{30}</span></td>
+<td style="text-align: left;">deci</td>
+<td style="text-align: center;">d</td>
+<td style="text-align: center;"><span class="math inline">10^{-1}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">ronna</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><span class="math inline">10^{27}</span></td>
+<td style="text-align: left;">centi</td>
+<td style="text-align: center;">c</td>
+<td style="text-align: center;"><span class="math inline">10^{-2}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">yotta</td>
+<td style="text-align: center;">Y</td>
+<td style="text-align: center;"><span class="math inline">10^{24}</span></td>
+<td style="text-align: left;">mili</td>
+<td style="text-align: center;">m</td>
+<td style="text-align: center;"><span class="math inline">10^{-3}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">zetta</td>
+<td style="text-align: center;">Z</td>
+<td style="text-align: center;"><span class="math inline">10^{21}</span></td>
+<td style="text-align: left;">mikro</td>
+<td style="text-align: center;"><span class="math inline">\mu</span></td>
+<td style="text-align: center;"><span class="math inline">10^{-6}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">exa</td>
+<td style="text-align: center;">E</td>
+<td style="text-align: center;"><span class="math inline">10^{18}</span></td>
+<td style="text-align: left;">nano</td>
+<td style="text-align: center;">n</td>
+<td style="text-align: center;"><span class="math inline">10^{-9}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">peta</td>
+<td style="text-align: center;">P</td>
+<td style="text-align: center;"><span class="math inline">10^{15}</span></td>
+<td style="text-align: left;">piko</td>
+<td style="text-align: center;">p</td>
+<td style="text-align: center;"><span class="math inline">10^{-12}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">tera</td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;"><span class="math inline">10^{12}</span></td>
+<td style="text-align: left;">femto</td>
+<td style="text-align: center;">f</td>
+<td style="text-align: center;"><span class="math inline">10^{-15}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">giga</td>
+<td style="text-align: center;">G</td>
+<td style="text-align: center;"><span class="math inline">10^{9}</span></td>
+<td style="text-align: left;">atto</td>
+<td style="text-align: center;">a</td>
+<td style="text-align: center;"><span class="math inline">10^{-18}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">mega</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;"><span class="math inline">10^{6}</span></td>
+<td style="text-align: left;">zepto</td>
+<td style="text-align: center;">z</td>
+<td style="text-align: center;"><span class="math inline">10^{-21}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">kilo</td>
+<td style="text-align: center;">k</td>
+<td style="text-align: center;"><span class="math inline">10^{3}</span></td>
+<td style="text-align: left;">jokto</td>
+<td style="text-align: center;">y</td>
+<td style="text-align: center;"><span class="math inline">10^{-24}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">hekto</td>
+<td style="text-align: center;">h</td>
+<td style="text-align: center;"><span class="math inline">10^{2}</span></td>
+<td style="text-align: left;">ronto</td>
+<td style="text-align: center;">r</td>
+<td style="text-align: center;"><span class="math inline">10^{-27}</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">deka</td>
+<td style="text-align: center;">da</td>
+<td style="text-align: center;"><span class="math inline">10^{1}</span></td>
+<td style="text-align: left;">kvekto</td>
+<td style="text-align: center;">q</td>
+<td style="text-align: center;"><span class="math inline">10^{-30}</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="přesné-a-fundamentální-konstanty">Přesné a fundamentální konstanty</h3>
+<p>Následující definující konstanty mají v soustavě SI <strong>přesné</strong> (definované) hodnoty:</p>
+<p><span class="math display">\begin{aligned}
+c &amp;= 299\,792\,458\,\mathrm{m/s} &amp;&amp; \text{(rychlost světla ve vakuu)}, \\
+h &amp;= 6{,}626\,070\,15 \times 10^{-34}\,\mathrm{J\cdot s} &amp;&amp; \text{(Planckova konstanta; } \hbar = h/(2\pi) \approx 1{,}054\,57 \times 10^{-34}\,\mathrm{J\cdot s}\text{)}, \\
+k_\mathrm{B} &amp;= 1{,}380\,649 \times 10^{-23}\,\mathrm{J\cdot K^{-1}} &amp;&amp; \text{(Boltzmannova konstanta)}, \\
+N_\mathrm{A} &amp;= 6{,}022\,140\,76 \times 10^{23}\,\mathrm{mol^{-1}} &amp;&amp; \text{(Avogadrova konstanta)}, \\
+e &amp;= 1{,}602\,176\,634 \times 10^{-19}\,\mathrm{C} &amp;&amp; \text{(elementární náboj)}.
+\end{aligned}</span></p>
+<p>K nim přistupuje experimentálně určovaná fundamentální <strong>Newtonova gravitační konstanta</strong>:</p>
+<p><span class="math display">G \approx 6{,}6743 \times 10^{-11}\,\mathrm{m^3\cdot kg^{-1}\cdot s^{-2}}.</span></p>
+<p>Pomocí <span class="math inline">G</span>, <span class="math inline">\hbar</span> a <span class="math inline">c</span> můžeme sestrojit charakteristickou škálu velmi malých délek — <strong>Planckovu délku</strong> — a srovnat ji s velikostí pozorovatelného vesmíru <span class="math inline">L_\mathrm{U}</span>:</p>
+<p><span class="math display">L_\mathrm{P} = \sqrt{\frac{G\hbar}{c^3}} \approx 10^{-35}\,\mathrm{m}, \qquad L_\mathrm{U} \approx 8{,}8 \times 10^{26}\,\mathrm{m}.</span></p>
+<p>Jejich geometrický průměr leží překvapivě přímo v makroskopickém světě, na hranici rozlišení lidského oka:</p>
+<p><span class="math display">\sqrt{L_\mathrm{P} L_\mathrm{U}} \approx 0{,}1\,\mathrm{mm}.</span></p>
+<h3 id="převody-mezi-zdánlivě-různými-jednotkami">Převody mezi zdánlivě různými jednotkami</h3>
+<p>Rozměrové fyzikální konstanty umožňují převádět mezi zdánlivě nesouměřitelnými veličinami. V částicové fyzice se tak díky Einsteinově relaci <span class="math inline">E = mc^2</span> běžně udává klidová hmotnost v jednotkách <span class="math inline">\mathrm{eV}/c^2</span> (v přirozených jednotkách s <span class="math inline">c = 1</span> přímo v <span class="math inline">\mathrm{eV}</span>):</p>
+<p><span class="math display">1\,\mathrm{eV}/c^2 \approx \frac{1{,}602 \times 10^{-19}\,\mathrm{J}}{c^2} \approx 1{,}78 \times 10^{-36}\,\mathrm{kg}.</span></p>
+<p>Pro ilustraci řádových měřítek:</p>
+<ul>
+<li>klidová hmotnost elektronu: <span class="math inline">m_e \approx 511\,\mathrm{keV}/c^2</span>,</li>
+<li>hmotnost octomilky: <span class="math inline">m \approx 1\,\mathrm{mg} \approx 10^{29}\,\mathrm{eV}/c^2</span>.</li>
+</ul>
+<div class="priklad">
+<p><strong>Příklad (Definice parseku).</strong> <span class="page-ref">str. 2</span></p>
+<p>Vzdálenost blízké hvězdy od Země můžeme změřit pomocí tzv. <strong>roční paralaxy</strong>: polohu hvězdy vůči velmi vzdálenému hvězdnému pozadí změříme ve dvou protilehlých bodech oběžné dráhy Země kolem Slunce a určíme úhel <span class="math inline">p</span>. Poloměr dráhy Země kolem Slunce činí jednu astronomickou jednotku (<span class="math inline">1\,\mathrm{au} \approx 1{,}496 \times 10^{11}\,\mathrm{m}</span>).</p>
+<figure class="diagram">
+<svg viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="Roční paralaxa hvězdy a definice parseku">
+<title>
+Definice parseku pomocí roční paralaxy
+</title>
+<ellipse cx="170" cy="175" rx="115" ry="26" fill="none" stroke="var(--diagram-muted)" stroke-width="1.5" stroke-dasharray="5 4"/> <circle cx="170" cy="175" r="10" fill="var(--diagram-accent2)" opacity="0.25" stroke="var(--diagram-accent2)" stroke-width="1.8"/> <text x="170" y="198" text-anchor="middle" font-size="11" fill="var(--diagram-muted)">Slunce</text> <line x1="55" y1="175" x2="170" y2="175" stroke="var(--diagram-accent)" stroke-width="2"/> <text x="112" y="169" text-anchor="middle" font-size="12" font-style="italic" fill="var(--diagram-accent)">1 au</text> <line x1="170" y1="175" x2="170" y2="30" stroke="var(--diagram-stroke)" stroke-width="1.5" stroke-dasharray="4 3"/> <text x="180" y="108" font-size="13" font-style="italic" fill="var(--diagram-stroke)">d</text> <line x1="55" y1="175" x2="170" y2="30" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <line x1="285" y1="175" x2="170" y2="30" stroke="var(--diagram-muted)" stroke-width="1.3" stroke-dasharray="4 3"/> <path d="M 148 58 A 36 36 0 0 0 170 66" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5"/> <text x="150" y="79" font-size="13" font-style="italic" fill="var(--diagram-accent)">p</text> <circle cx="55" cy="175" r="5" fill="var(--diagram-accent)"/> <circle cx="285" cy="175" r="5" fill="var(--diagram-muted)"/> <text x="36" y="180" text-anchor="end" font-size="11" fill="var(--diagram-stroke)">Země</text> <text x="303" y="180" font-size="11" fill="var(--diagram-muted)">Země (+6 měs.)</text> <polygon points="170,22 172.3,27.8 178.5,28.2 173.7,32.2 175.3,38.2 170,34.8 164.7,38.2 166.3,32.2 161.5,28.2 167.7,27.8" fill="var(--diagram-accent2)"/> <text x="185" y="34" font-size="12" fill="var(--diagram-stroke)">hvězda</text> <text x="330" y="65" font-size="12" fill="var(--diagram-stroke)">1″ = (1/60)′</text> <text x="330" y="85" font-size="12" fill="var(--diagram-stroke)">1′ = (1/60)°</text> <text x="330" y="112" font-size="12" fill="var(--diagram-accent)">p = 1″ ⇔ d = 1 pc</text>
+</svg>
+<figcaption>
+Geometrie roční paralaxy: z polohy Země na opačných stranách oběžné dráhy kolem Slunce svírá základna <span class="math inline">1\,\mathrm{au}</span> u hvězdy úhel <span class="math inline">p</span>.
+</figcaption>
+</figure>
+<p>Z pravoúhlého trojúhelníku plyne vzdálenost <span class="math inline">d</span> k hvězdě:</p>
+<p><span class="math display">d = \frac{1\,\mathrm{au}}{\tan p} \approx \frac{1\,\mathrm{au}}{p},</span></p>
+<p>kde přiblížení <span class="math inline">\tan p \approx p</span> platí pro malé úhly <span class="math inline">p \ll 1</span> vyjádřené v radiánech. V astronomii se malé úhly udávají v úhlových minutách (<span class="math inline">1&#39; = (1/60)^\circ</span>) a úhlových vteřinách (<span class="math inline">1&#39;&#39; = (1/60)&#39; = (1/3600)^\circ</span>).</p>
+<p>Jeden <strong>parsek</strong> (<span class="math inline">\mathrm{pc}</span>) je definován jako vzdálenost odpovídající paralaxe <span class="math inline">p = 1&#39;&#39;</span>:</p>
+<p><span class="math display">1\,\mathrm{pc} \approx \frac{1\,\mathrm{au}}{\tan(1&#39;&#39;)} \approx 3{,}1 \times 10^{16}\,\mathrm{m} \approx 3{,}26\,\mathrm{ly},</span></p>
+<p>kde <span class="math inline">\mathrm{ly}</span> značí světelný rok (<em>light-year</em>).</p>
+</div>
+<h2 id="rozměry-fyzikálních-veličin-a-rozměrová-analýza-str.-2">Rozměry fyzikálních veličin a rozměrová analýza <span class="page-ref">str. 2</span></h2>
+<p>Aby měly fyzikální rovnice smysl, musejí mít obě jejich strany <strong>konzistentní jednotky</strong> (stejný fyzikální rozměr). Například pro druhý Newtonův zákon <span class="math inline">F = ma</span> platí</p>
+<p><span class="math display">[F] = \mathrm{N} = \mathrm{kg\cdot m\cdot s^{-2}}, \qquad [m] = \mathrm{kg}, \qquad [a] = \mathrm{m\cdot s^{-2}},</span></p>
+<p>tedy <span class="math inline">[F] = [m][a]</span>. Kontrola rozměrů představuje rychlý a účinný nástroj pro ověřování výpočtů (je to však podmínka nutná, nikoli postačující).</p>
+<p>Z rozměrové konzistence mimo jiné plyne, že do <strong>transcendentních funkcí</strong> (<span class="math inline">\sin</span>, <span class="math inline">\cos</span>, <span class="math inline">\exp</span>, <span class="math inline">\ln</span> apod.) smíme vkládat výhradně <strong>bezrozměrné veličiny</strong>. Je to dobře vidět například na Taylorově rozvoji kosinu:</p>
+<p><span class="math display">\cos(x) = 1 - \frac{1}{2}x^2 + \frac{1}{24}x^4 - \dots</span></p>
+<p>Aby měl součet na pravé straně smysl, musejí mít všechny členy stejný rozměr <span class="math inline">[1]</span> jako první člen <span class="math inline">1</span>. Argument <span class="math inline">x</span> proto musí být bezrozměrný (např. úhel v radiánech).</p>
+<div class="veta">
+<p><strong>Princip rozměrové analýzy (Buckinghamův <span class="math inline">\Pi</span>-teorém).</strong> Předpokládejme, že hledaná veličina <span class="math inline">Y</span> závisí na veličinách <span class="math inline">X_1, X_2, \dots, X_n</span>. V mechanice má rozměr každé veličiny tvar</p>
+<p><span class="math display">[X_k] = \mathrm{kg}^{\alpha_k}\,\mathrm{m}^{\beta_k}\,\mathrm{s}^{\gamma_k}.</span></p>
+<p>Úlohou je najít takové exponenty <span class="math inline">a_1, \dots, a_n</span>, aby platilo <span class="math inline">[Y] = [X_1^{a_1} X_2^{a_2} \cdots X_n^{a_n}]</span>. Potom můžeme hledaný vztah zapsat jako</p>
+<p><span class="math display">Y = C(\Pi_1, \Pi_2, \dots, \Pi_m)\, X_1^{a_1} X_2^{a_2} \cdots X_n^{a_n},</span></p>
+<p>kde <span class="math inline">\Pi_1, \Pi_2, \dots, \Pi_m</span> jsou nezávislé <strong>bezrozměrné skupiny</strong> sestavené z veličin <span class="math inline">X_i</span>. Pokud žádné takové skupiny neexistují, redukuje se neznámá funkce na čisté číslo <span class="math inline">C \approx 1</span> (případně na násobek <span class="math inline">(2\pi)^\nu</span>).</p>
+</div>
+<div class="priklad">
+<p><strong>Příklad (Perioda kmitů kyvadla).</strong> <span class="page-ref">str. 2</span></p>
+<p>Mějme matematické kyvadlo o hmotnosti závaží <span class="math inline">m</span> na závěsu délky <span class="math inline">l</span> v homogenním tíhovém poli s tíhovým zrychlením <span class="math inline">g</span> a počáteční úhlovou výchylkou <span class="math inline">\theta_0</span>. Jaká je perioda <span class="math inline">T</span> jeho kmitů?</p>
+<p>Rozměry zadaných veličin jsou:</p>
+<p><span class="math display">[T] = \mathrm{s}, \qquad [m] = \mathrm{kg}, \qquad [l] = \mathrm{m}, \qquad [g] = \mathrm{m\cdot s^{-2}}, \qquad [\theta_0] = 1.</span></p>
+<p>Z veličin <span class="math inline">m, l, g</span> <strong>nelze sestavit žádnou bezrozměrnou kombinaci</strong> <span class="math inline">\Pi</span> (kilogram se vyskytuje pouze v <span class="math inline">m</span>, sekunda pouze v <span class="math inline">g</span>). Funkce <span class="math inline">C</span> proto může záviset jedině na bezrozměrném úhlu <span class="math inline">\theta_0</span>. Jediná kombinace veličin <span class="math inline">m, l, g</span>, která má rozměr sekundy, je:</p>
+<p><span class="math display">T = C(\theta_0)\, m^0 l^{1/2} g^{-1/2} = C(\theta_0)\sqrt{\frac{l}{g}} \sim \sqrt{\frac{l}{g}}.</span></p>
+<p>Přesný výpočet pro malé výchylky (<span class="math inline">\theta_0 \to 0</span>) dává chybějící bezrozměrný faktor <span class="math inline">C(0) = 2\pi</span>, tedy <span class="math inline">T = 2\pi\sqrt{l/g}</span>.</p>
+</div>
+<div class="priklad">
+<p><strong>Příklad (Energie atomové bomby — test Trinity).</strong> <span class="page-ref">str. 3</span></p>
+<p>Z odtajněné fotografie jaderného výbuchu Trinity (1945) odečteme poloměr ohnivé koule <span class="math inline">R \approx 150\,\mathrm{m}</span> v čase <span class="math inline">t = 0{,}025\,\mathrm{s}</span> (<span class="math inline">25\,\mathrm{ms}</span>). Jaká energie <span class="math inline">E</span> se při výbuchu uvolnila?</p>
+<p>Relevantními veličinami jsou tlak a hustota okolního vzduchu <span class="math inline">(p_0, \rho_0)</span>, tlak a hustota horkého plynu uvnitř ohnivé koule <span class="math inline">(p, \rho)</span>, poloměr čela rázové vlny <span class="math inline">R</span> a čas <span class="math inline">t</span>. Jejich rozměry jsou <span class="math inline">[p] = [p_0] = \mathrm{kg\cdot m^{-1}\cdot s^{-2}}</span>, <span class="math inline">[\rho] = [\rho_0] = \mathrm{kg\cdot m^{-3}}</span>, <span class="math inline">[R] = \mathrm{m}</span>, <span class="math inline">[t] = \mathrm{s}</span> a <span class="math inline">[E] = \mathrm{kg\cdot m^2\cdot s^{-2}}</span>.</p>
+<p>Ze stavových a geometrických veličin lze sestavit tři bezrozměrné skupiny:</p>
+<p><span class="math display">\Pi_1 = \frac{p_0}{p} \ll 1, \qquad \Pi_2 = \frac{\rho}{\rho_0} \ll 1, \qquad \Pi_3 = \frac{p_0 t^2}{\rho_0 R^2}.</span></p>
+<p>Uvnitř ohnivé koule je obrovský tlak (<span class="math inline">p \gg p_0</span>) a plyn je extrémně zahřátý a zředěný (<span class="math inline">\rho \ll \rho_0</span>), takže parametry <span class="math inline">\Pi_1</span> a <span class="math inline">\Pi_2</span> jsou zanedbatelné: šíření rázové vlny je určeno především tím, jak rychle je vlna schopna odsunout okolní vzduch o hustotě <span class="math inline">\rho_0</span>.</p>
+<p>Pro odhad třetí skupiny využijeme vztah pro rychlost zvuku ve vzduchu:</p>
+<p><span class="math display">\frac{p_0}{\rho_0} \approx c_{\mathrm{zvuk}}^2, \qquad c_{\mathrm{zvuk}} \approx 340\,\mathrm{m/s},</span></p>
+<p>odkud po dosazení <span class="math inline">R \approx 150\,\mathrm{m}</span> a <span class="math inline">t = 0{,}025\,\mathrm{s}</span> plyne</p>
+<p><span class="math display">\Pi_3 \approx c_{\mathrm{zvuk}}^2 \frac{t^2}{R^2} \approx (340\,\mathrm{m/s})^2 \frac{(0{,}025\,\mathrm{s})^2}{(150\,\mathrm{m})^2} \approx 3 \times 10^{-3} \ll 1.</span></p>
+<p>Ne všechny veličiny <span class="math inline">p_0, \rho_0, R, t</span> jsou tedy stejně důležité: méně podstatný bude okolní tlak <span class="math inline">p_0</span>, protože čelo ohnivé koule překonává především <strong>setrvačnost</strong> (tj. hustotu <span class="math inline">\rho_0</span>) okolního vzduchu.</p>
+<p>Zapišme formální součin <span class="math inline">E = p_0^a \rho_0^b R^c t^d</span>. Porovnáním exponentů u <span class="math inline">\mathrm{kg}</span>, <span class="math inline">\mathrm{m}</span> a <span class="math inline">\mathrm{s}</span> dostáváme soustavu tří rovnic pro čtyři neznámé:</p>
+<p><span class="math display">\begin{cases}
+a + b = 1 &amp; (\mathrm{kg}), \\
+-a - 3b + c = 2 &amp; (\mathrm{m}), \\
+-2a + d = -2 &amp; (\mathrm{s}).
+\end{cases}</span></p>
+<p><em>(Pozn.: v původním rukopise je v druhé rovnici drobný překlep <span class="math inline">-2a</span> místo <span class="math inline">-a</span> a v následující větě jsou zaměněny indexy <span class="math inline">a</span> a <span class="math inline">b</span>; níže uvádíme algebraicky správné přiřazení.)</em></p>
+<ul>
+<li>Volba <span class="math inline">a = 1,\ b = 0</span> (zachování <span class="math inline">p_0</span>, vypuštění <span class="math inline">\rho_0</span>) vede na <span class="math inline">d = 0</span> a <span class="math inline">c = 3</span>, tj. <span class="math inline">E = C p_0 R^3</span>. To je fyzikálně nesprávně, protože poloměr ohnivé koule by vůbec nezávisel na čase <span class="math inline">t</span>.</li>
+<li>Naopak volba <span class="math inline">a = 0,\ b = 1</span> (zachování <span class="math inline">\rho_0</span>, vypuštění <span class="math inline">p_0</span>) vede na <span class="math inline">d = -2</span> a <span class="math inline">c = 5</span>, tedy</li>
+</ul>
+<p><span class="math display">E = C \frac{\rho_0 R^5}{t^2}.</span></p>
+<p>Přesná hydrodynamická teorie silných rázových vln (G. I. Taylor, 1950) dává pro vzduch bezrozměrný koeficient <span class="math inline">C \approx 1</span>. Dosazením <span class="math inline">\rho_0 \approx 1{,}3\,\mathrm{kg/m^3}</span> <em>(v rukopise přibližně <span class="math inline">1\,\mathrm{kg/m^3}</span>)</em>, <span class="math inline">R \approx 150\,\mathrm{m}</span> a <span class="math inline">t = 0{,}025\,\mathrm{s}</span> dostáváme:</p>
+<p><span class="math display">E \approx 1 \times \frac{1{,}3\,\mathrm{kg/m^3} \times (150\,\mathrm{m})^5}{(0{,}025\,\mathrm{s})^2} \approx 1{,}6 \times 10^{14}\,\mathrm{J} \approx 38\,\mathrm{kt\ TNT},</span></p>
+<p>přičemž <span class="math inline">1\,\mathrm{kt\ TNT} \approx 4{,}2 \times 10^{12}\,\mathrm{J}</span>. Skutečná uvolněná energie testu Trinity činila přibližně <strong><span class="math inline">20\text{–}22\,\mathrm{kt\ TNT}</span></strong> — na pouhý rozměrový odhad z jediné fotografie jde o vynikající shodu.</p>
+</div>
+
+        <nav class="chapter-pager" aria-label="Navigace mezi kapitolami">
+          <a class="pager-card prev" href="index.html"><span class="pager-label">← Zpět</span><span class="pager-title">Přehled kurzu</span></a>
+          <a class="pager-card next" href="kapitola-02-vektory-souradnice.html"><span class="pager-label">Další kapitola →</span><span class="pager-title">2. Vektory a souřadnicové soustavy</span></a>
+        </nav>
+      </article>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+    <aside class="toc-aside" aria-label="Na této stránce">
+      <div class="toc-title">Na této stránce</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>

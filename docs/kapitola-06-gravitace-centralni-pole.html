@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6. Gravitace a pohyb v centrálním poli – Mechanika a kontinuum (NAFY001)</title>
+  <meta name="description" content="Newtonův gravitační zákon, Cavendishův experiment, centrální pole, Keplerovy zákony, kuželosečky, kosmické rychlosti a slapové jevy.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class=""><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class=""><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class=""><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class=""><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class=""><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class=""><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class="active"><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class=""><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class=""><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <article class="content">
+        <div class="chapter-meta-bar">
+          <span class="chapter-kicker">Kapitola 6</span>
+          <span class="badge">Skeny: str. 18–24</span>
+          <a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/10_gravitace.ipynb" target="_blank" rel="noopener">Jupyter: Gravitace a orbity</a><a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/11_slapove_javy.ipynb" target="_blank" rel="noopener">Jupyter: Slapové jevy</a>
+        </div>
+        <h1>6. Gravitace a pohyb v centrálním poli</h1>
+<p><em>Doprovodné notebooky:</em> <a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/10_gravitace.ipynb">10_gravitace.ipynb</a> (numerická simulace oběžných drah a Keplerových zákonů), <a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/11_slapove_javy.ipynb">11_slapove_javy.ipynb</a> (slapové síly a deformace těles v gravitačním poli).</p>
+<h2 id="newtonův-gravitační-zákon-a-cavendishův-experiment">Newtonův gravitační zákon a Cavendishův experiment</h2>
+<p><span class="page-ref">str. 18</span></p>
+<p>Gravitace je <strong>empirický zákon přírody</strong> — nelze ji odvodit z Newtonových pohybových zákonů (NBZ). Mezi dvěma hmotnými body o hmotnostech <span class="math inline">m_1, m_2</span> v polohách <span class="math inline">\vec{r}_1, \vec{r}_2</span> se spojovacím vektorem <span class="math inline">\vec{r}_{12} = \vec{r}_2 - \vec{r}_1</span> působí na těleso <span class="math inline">m_1</span> přitažlivá síla: <span class="math display">
+\vec{F}_G^{(1)} = G\frac{m_1 m_2}{r_{12}^2}\cdot\frac{\vec{r}_{12}}{r_{12}}, \qquad G = 6{,}67 \times 10^{-11}\ \mathrm{N\cdot m^2\cdot kg^{-2}}.
+</span> Na druhé těleso působí opačná síla <span class="math inline">\vec{F}_G^{(2)} = -\vec{F}_G^{(1)}</span> (zákon akce a reakce).</p>
+<p>Podstatným experimentálním faktem je, že hmotnost <span class="math inline">m</span> vystupující v gravitačním zákoně je <strong>totožná</strong> s hmotností v 2. Newtonově zákoně: - <strong>Slabý princip ekvivalence:</strong> gravitační a setrvačná (<em>inerciální</em>) hmotnost jsou si rovny — gravitace působí na všechna hmotná tělesa stejně (nezávisle na jejich složení).</p>
+<h3 id="tíha-na-povrchu-země-a-hmotnost-země">Tíha na povrchu Země a hmotnost Země</h3>
+<p>Pro těleso o hmotnosti <span class="math inline">m</span> na povrchu Země (hmotnost <span class="math inline">M_Z</span>, poloměr <span class="math inline">R_Z</span>) dostáváme: <span class="math display">
+F = G\frac{M_Z m}{R_Z^2} = \left(G\frac{M_Z}{R_Z^2}\right) m = m g \implies G\frac{M_Z}{R_Z^2} = g.
+</span> Poloměr Země <span class="math inline">R_Z</span> znali už staří Egypťané a Řekové (například z pozorování lodí mizejících za obzorem nebo z porovnání délky stínů na dvou místech Země — Eratosthenův odhad). Pro určení samotné hmotnosti Země <span class="math inline">M_Z</span> však bylo nutné nejprve změřit gravitační konstantu <span class="math inline">G</span>.</p>
+<h3 id="cavendishův-experiment">Cavendishův experiment</h3>
+<p>Henry Cavendish změřil konstantu <span class="math inline">G</span> pomocí <strong>torzních vah</strong>: dvě malé koule o hmotnosti <span class="math inline">m</span> jsou zavěšeny na rameni délky <span class="math inline">R</span> od osy torzního vlákna. Přiblížením dvou velkých koulí o hmotnosti <span class="math inline">M</span> do vzdálenosti <span class="math inline">d</span> se rameno pootočí o úhel <span class="math inline">\alpha</span> oproti klidové poloze. Z rovnováhy momentu gravitačních sil a torzního momentu vlákna (<span class="math inline">\tau\alpha</span>) plyne: <span class="math display">
+\tau \alpha = 2 R G \frac{M m}{d^2} \implies G = \frac{d^2 \tau \alpha}{2 R M m}.
+</span> Odtud pak lze určit hmotnost Země: <span class="math display">
+M_Z = \frac{g R_Z^2}{G} \approx 6 \times 10^{24}\ \mathrm{kg}.
+</span></p>
+<div class="poznamka">
+<p><strong>Poznámka k zápisu ve skenu.</strong> V ručně psaných poznámkách vypadlo v momentu síly písmeno pro délku ramene <span class="math inline">R</span> (<span class="math inline">2\vec{r}\times\vec{F}</span> bylo přepsáno jako <span class="math inline">2G\frac{Mm}{d^2}</span>) a ve vyjádření pro <span class="math inline">G</span> se ve jmenovateli omylem objevilo <span class="math inline">G</span> místo <span class="math inline">R</span>. Správný rozměrově souhlasící vztah je <span class="math inline">G = \frac{d^2 \tau \alpha}{2 R M m}</span>.</p>
+</div>
+<h3 id="srovnání-gravitace-a-elektromagnetismu">Srovnání gravitace a elektromagnetismu</h3>
+<p>Gravitační i elektrostatická (Coulombova) síla klesají se čtvercem vzdálenosti: <span class="math display">
+F_G = G\frac{m_1 m_2}{r^2}, \qquad F_e = \frac{1}{4\pi\varepsilon_0}\frac{q_1 q_2}{r^2},
+</span> kde <span class="math inline">q_1, q_2</span> jsou elektrické náboje v coulombech (<span class="math inline">\mathrm{C}</span>) a <span class="math inline">\varepsilon_0</span> je permitivita vakua. Pro dva elektrony (<span class="math inline">e^-</span>) ve vzdálenosti <span class="math inline">1\ \mathrm{nm} = 10^{-9}\ \mathrm{m}</span> vychází: <span class="math display">
+F_G \approx 5{,}5 \times 10^{-53}\ \mathrm{N}, \qquad F_e \approx 2{,}3 \times 10^{-10}\ \mathrm{N} \implies \frac{F_e}{F_G} \approx 4{,}2 \times 10^{42}.
+</span> Na mikroskopické škále je tedy gravitace naprosto zanedbatelná oproti elektromagnetické interakci; v kosmických měřítkách však dominuje, protože makroskopická tělesa jsou elektricky téměř neutrální.</p>
+<h2 id="gravitační-pole-potenciál-a-přiblížení-u-povrchu-země">Gravitační pole, potenciál a přiblížení u povrchu Země</h2>
+<p><span class="page-ref">str. 19</span></p>
+<p>Uvažujme centrální těleso o hmotnosti <span class="math inline">M \gg m</span> umístěné v počátku souřadnicové soustavy. Na testovací částici <span class="math inline">m</span> v poloze <span class="math inline">\vec{r}</span> působí síla <span class="math display">
+\vec{F} = -G\frac{M m}{r^2}\frac{\vec{r}}{r}.
+</span> Zavádíme <strong>intenzitu gravitačního pole</strong> <span class="math inline">\vec{I}</span> a <strong>gravitační potenciál</strong> <span class="math inline">\varphi</span>: <span class="math display">
+\vec{I} = \frac{\vec{F}}{m} = -G\frac{M}{r^2}\vec{e}_r \quad \left(\vec{e}_r = \frac{\vec{r}}{r}\right), \qquad \vec{I} = -\nabla \varphi.
+</span> Odtud dostáváme (v české a slovenské literatuře se pro gravitační konstantu někdy používá i značka <span class="math inline">\kappa \equiv G</span>): <span class="math display">
+\varphi(r) = -G\frac{M}{r} + C, \qquad \vec{F} = -\nabla(\varphi m).
+</span></p>
+<h3 id="práce-proti-gravitační-síle-a-potenciální-energie">Práce proti gravitační síle a potenciální energie</h3>
+<p>Chceme-li těleso <span class="math inline">m</span> přemístit ze vzdálenosti <span class="math inline">r_1</span> do <span class="math inline">r_2</span> (<span class="math inline">r_2 &gt; r_1</span>), musíme vnější silou <span class="math inline">\vec{F}_{\mathrm{ext}} = -\vec{F}</span> vykonat práci: <span class="math display">
+W = \int_{r_1}^{r_2} \vec{F}_{\mathrm{ext}}\cdot d\vec{r} = G M m \int_{r_1}^{r_2} \frac{dr}{r^2} = G M m \left[-\frac{1}{r}\right]_{r_1}^{r_2} = G M m \left(\frac{1}{r_1} - \frac{1}{r_2}\right) = \bigl[\varphi(r_2) - \varphi(r_1)\bigr] m.
+</span> Při standardní volbě nulové hladiny v nekonečnu (<span class="math inline">C = 0</span>, neboť těleso necítí gravitační pole pro <span class="math inline">r \to \infty</span>) má <strong>gravitační potenciální energie</strong> tvar: <span class="math display">
+V(\vec{r}) = -G\frac{M m}{r}.
+</span> Plochy konstantního potenciálu <span class="math inline">V(\vec{r}) = \text{konst.}</span> se nazývají <strong>ekvipotenciální plochy</strong>; gradient <span class="math inline">\nabla V</span> (a tedy i síla <span class="math inline">\vec{F}</span>) je vždy kolmý na ekvipotenciální plochu.</p>
+<h3 id="gravitace-v-blízkosti-povrchu-země">Gravitace v blízkosti povrchu Země</h3>
+<p>Pro výšku <span class="math inline">h \ll R_Z</span> nad povrchem Země (například pro <span class="math inline">h \sim 1\ \mathrm{m}</span> je <span class="math inline">h/R_Z \sim 10^{-6}</span>, takže <span class="math inline">(h/R_Z)^2 \sim 10^{-12}</span>): <span class="math display">
+V(r) = -G\frac{M_Z m}{\bigl|R_Z\vec{e}_r + h\vec{e}_r\bigr|} = -G\frac{M_Z m}{\sqrt{R_Z^2 + 2 R_Z h + h^2}}.
+</span> Rozvojem do prvního řádu v malém parametru <span class="math inline">h/R_Z</span> dostaneme: <span class="math display">
+V \approx -G\frac{M_Z m}{R_Z\sqrt{1 + \frac{2h}{R_Z}}} \approx -G\frac{M_Z m}{R_Z\left(1 + \frac{h}{R_Z}\right)} = -G\frac{M_Z m}{R_Z + h} \approx -G\frac{M_Z m}{R_Z}\left(1 - \frac{h}{R_Z}\right) = \underbrace{-G\frac{M_Z m}{R_Z}}_{\text{konstanta}} + \underbrace{G\frac{M_Z}{R_Z^2}}_{g}\, m h.
+</span> Až na nedůležitou aditivní konstantu se tedy obecný gravitační potenciál u povrchu Země redukuje na známý vztah <span class="math inline">V(h) = mgh</span>.</p>
+<h2 id="tíže-neinerciální-soustavy-a-schwarzschildův-poloměr">Tíže, neinerciální soustavy a Schwarzschildův poloměr</h2>
+<p><span class="page-ref">str. 20</span></p>
+<h3 id="váha-ve-výtahu-a-princip-ekvivalence">Váha ve výtahu a princip ekvivalence</h3>
+<p>Váha neměří přímo hmotnost, ale <strong>sílu</strong>, která na ni působí. Vzhledem k tomu, že je váha zkalibrována na tíhové zrychlení <span class="math inline">g</span> na povrchu Země, registruje ve výtahu zrychlujícím svisle vzhůru se zrychlením <span class="math inline">\vec{a}</span> (kde na člověka kromě tíhy <span class="math inline">mg</span> působí i fiktivní setrvačná síla <span class="math inline">-m\vec{a}</span> směrem dolů) zdánlivou hmotnost <span class="math inline">\mu</span>: <span class="math display">
+\mu g = m g + m a \implies \mu = m\left(1 + \frac{a}{g}\right).
+</span> Na jiné planetě s tíhovým zrychlením <span class="math inline">\tilde{g}</span> by stejná váha ukazovala <span class="math inline">\tilde{\mu} g = m \tilde{g}</span>, tedy <span class="math inline">\tilde{\mu} = m\frac{\tilde{g}}{g}</span>.</p>
+<p>Klíčový případ nastává při <strong>volném pádu</strong> výtahu (<span class="math inline">a = -g</span>): tehdy <span class="math inline">F = \mu g = 0</span> (beztížný stav).</p>
+<div class="definice">
+<p><strong>Silný princip ekvivalence.</strong> Zrychlené (neinerciální) vztažné soustavy se lokálně projevují stejně jako gravitační pole — jde o základní kámen obecné teorie relativity (OTR).</p>
+</div>
+<h3 id="simulace-beztížného-stavu-parabolický-let">Simulace beztížného stavu: parabolický let</h3>
+<p>Chceme-li simulovat beztížný stav bez nebezpečného volného pádu, může letadlo sledovat parabolickou dráhu: <span class="math display">
+z(t) = -a t^2 + b t + c, \qquad x(t) = v_x t.
+</span> Složky zrychlení jsou <span class="math inline">a_z = -2a</span> a <span class="math inline">a_x = 0</span>. Zvolíme-li <span class="math inline">a = \frac{1}{2}g</span>, pak <span class="math inline">a_z = -g</span>: setrvačná síla se vyruší s tíhovou a uvnitř letadla nastává beztížný stav.</p>
+<div class="poznamka">
+<p><strong>Foucaultovo kyvadlo.</strong> Rotace Země se projevuje v neinerciální vztažné soustavě Coriolisovou silou; pohybová rovnice kyvadla obsahuje člen <span class="math inline">-2\vec{\Omega}\times\vec{v}</span> (např. <span class="math inline">\ddot{\vec{r}} = -\omega^2\vec{r} - 2\vec{\Omega}\times\vec{v}</span> pro malé vodorovné výchylky). Kyvadlo kmitá v rovině pevné vůči vzdáleným hvězdám, zatímco Země se pod ním otáčí úhlovou rychlostí <span class="math inline">\frac{360^\circ}{24\ \mathrm{h}}\sin\varphi</span> (pro zeměpisnou šířku <span class="math inline">\varphi \approx 50^\circ</span> asi <span class="math inline">11{,}5^\circ/\mathrm{h}</span>).</p>
+</div>
+<h3 id="schwarzschildův-poloměr">Schwarzschildův poloměr</h3>
+<p>Zeptejme se klasicky, jakou rychlost potřebujeme, abychom z povrchu tělesa o hmotnosti <span class="math inline">M</span> a poloměru <span class="math inline">R</span> unikli do nekonečna: <span class="math display">
+\frac{1}{2} m v^2 - G\frac{M m}{R} = 0.
+</span> (V ručně psaném skenu je před potenciálním členem omylem znaménko plus; fyzikálně správně je mínus.) Dosadíme-li za únikovou rychlost rychlost světla <span class="math inline">v = c</span>, vyjde <strong>Schwarzschildův poloměr</strong>: <span class="math display">
+R_S = \frac{2 G M}{c^2}.
+</span> Pro Slunce (<span class="math inline">M_\odot \approx 2\times 10^{30}\ \mathrm{kg}</span>) vychází <span class="math inline">R_S \approx 3\ \mathrm{km}</span>. Jde o přesný výsledek pro poloměr horizontu událostí nerotující černé díry z obecné teorie relativity — avšak z hlediska klasické fyziky jde víceméně o šťastnou náhodu.</p>
+<h2 id="zákon-zachování-momentu-hybnosti-v-centrálním-poli">Zákon zachování momentu hybnosti v centrálním poli</h2>
+<p><span class="page-ref">str. 21</span></p>
+<p>Pro soustavu částic, mezi nimiž působí vnitřní síly <span class="math inline">\vec{F}_{ij}</span> (síla od částice <span class="math inline">i</span> na <span class="math inline">j</span>), platí: - zákon akce a reakce <span class="math inline">\vec{F}_{ij} = -\vec{F}_{ji} \implies</span> <strong>zákon zachování hybnosti</strong>, - jsou-li navíc síly <strong>centrální</strong>, tedy rovnoběžné se spojnicí částic (<span class="math inline">\vec{F}_{ij} \parallel \vec{r}_{ij}</span>, kde <span class="math inline">\vec{r}_{ij} = \vec{r}_j - \vec{r}_i</span>) <span class="math inline">\implies</span> <strong>zákon zachování momentu hybnosti</strong> (<span class="math inline">\vec{l}_i = \vec{r}_i \times \vec{p}_i</span>, <span class="math inline">\vec{L} = \sum_i \vec{l}_i</span>).</p>
+<h3 id="jednoduchý-příklad-jedna-částice-v-centrálním-poli">Jednoduchý příklad: jedna částice v centrálním poli</h3>
+<p>Nachází-li se pevný zdroj síly <span class="math inline">M</span> v počátku <span class="math inline">\vec{r} = \vec{0}</span>, pak na částici <span class="math inline">m</span> působí <span class="math inline">\vec{F} = -G\frac{Mm}{r^3}\vec{r}</span>, takže: <span class="math display">
+\frac{d\vec{l}}{dt} = \underbrace{\vec{v}\times\vec{p}}_{=\,\vec{0}} + \vec{r}\times\frac{d\vec{p}}{dt} = -G\frac{M m}{r^3}\,\underbrace{\vec{r}\times\vec{r}}_{=\,\vec{0}} = \vec{0}.
+</span></p>
+<h3 id="obecný-důkaz-pro-soustavu-částic">Obecný důkaz pro soustavu částic</h3>
+<p><span class="math display">
+\begin{aligned}
+\frac{d\vec{L}}{dt} &amp;= \sum_i \vec{r}_i \times \frac{d\vec{p}_i}{dt} = \sum_i \vec{r}_i \times \left(\sum_{j \neq i} \vec{F}_{ij}\right) \\
+&amp;= \frac{1}{2}\sum_{i \neq j}\left(\vec{r}_i \times \vec{F}_{ij} + \vec{r}_j \times \vec{F}_{ji}\right)
+\stackrel{\text{3. NZ}}{=} \frac{1}{2}\sum_{i \neq j}\left(\vec{r}_i \times \vec{F}_{ij} - \vec{r}_j \times \vec{F}_{ij}\right) \\
+&amp;= \frac{1}{2}\sum_{i \neq j}(\vec{r}_i - \vec{r}_j) \times \vec{F}_{ij} = \vec{0},
+\end{aligned}
+</span> protože <span class="math inline">(\vec{r}_i - \vec{r}_j) = -\vec{r}_{ij} \parallel \vec{F}_{ij}</span>. <strong>Celkový moment hybnosti izolované soustavy v centrálních silách se nemění.</strong></p>
+<h2 id="keplerovy-zákony">Keplerovy zákony</h2>
+<p>Keplerovy zákony ve skutečnosti nejsou základními přírodními zákony — jsou důsledkem Newtonova gravitačního zákona (<span class="math inline">\propto 1/r^2</span>) a skutečnosti, že Slunce obsahuje drtivou většinu hmotnosti Sluneční soustavy: <span class="math display">
+\frac{M_{\mathrm{Sol}}}{M_{\mathrm{Sol\text{-}syst}}} = 0{,}9986.
+</span></p>
+<h3 id="keplerův-zákon-tvar-trajektorií">1. Keplerův zákon (tvar trajektorií)</h3>
+<p>Planety se pohybují po <strong>elipsách</strong>, v jejichž jednom ohnisku (<em>fokálním bodě</em>) leží Slunce. Označme velkou poloosu <span class="math inline">a</span>, malou poloosu <span class="math inline">b</span> a lineární excentricitu <span class="math inline">e</span>: <span class="math display">
+e^2 = a^2 - b^2, \qquad \text{numerická excentricita } \varepsilon = \frac{e}{a}.
+</span> (Pro Zemi je <span class="math inline">\varepsilon \approx 0{,}017</span> — dráha je téměř kruhová.) Nejmenší a největší vzdálenost od Slunce (<strong>perihelium</strong> a <strong>afelium</strong>) jsou: <span class="math display">
+r_{\min} = a - e = a(1 - \varepsilon), \qquad r_{\max} = a + e = a(1 + \varepsilon),
+</span> odkud obráceně platí <span class="math inline">\frac{r_{\max} + r_{\min}}{2} = a</span> a <span class="math inline">\frac{r_{\max} - r_{\min}}{2} = e</span>.</p>
+<figure class="diagram">
+<svg viewBox="0 0 600 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometrie eliptické dráhy s ohnisky a 2. Keplerův zákon">
+<!-- Elipsa: stred (300,130), a=195, b=112, e=sqrt(195^2-112^2)=159.6 -->
+<!-- Vysetrene vysece pro 2. KZ (od ohniska F1 = (460, 130)) -->
+<!-- Vysec S1 pobliz perihelia (vpravo) -->
+<path d="M 460 130 L 495 130 A 195 112 0 0 0 475 76 Z" fill="var(--diagram-accent2)" fill-opacity="0.24" stroke="var(--diagram-accent2)" stroke-width="1.2"/> <!-- Vysec S2 pobliz afelia (vlevo) --> <path d="M 460 130 L 106 116 A 195 112 0 0 1 114 96 Z" fill="var(--diagram-accent2)" fill-opacity="0.24" stroke="var(--diagram-accent2)" stroke-width="1.2"/> <!-- Elipsa --> <ellipse cx="300" cy="130" rx="195" ry="112" fill="none" stroke="var(--diagram-accent)" stroke-width="2.4"/> <!-- Hlavni a vedlejsi osa --> <line x1="80" y1="130" x2="525" y2="130" stroke="var(--diagram-muted)" stroke-width="1.1" stroke-dasharray="5,4"/> <line x1="300" y1="8" x2="300" y2="252" stroke="var(--diagram-muted)" stroke-width="1.1" stroke-dasharray="5,4"/> <!-- Semilatus rectum l nad ohniskem F1=(460,130): l=b^2/a = 64.3 --> <line x1="460" y1="130" x2="460" y2="65.7" stroke="var(--diagram-accent3)" stroke-width="1.8"/> <text x="451" y="96" font-size="12" fill="var(--diagram-accent3)" text-anchor="end" font-style="italic">l</text> <!-- Pruvodic r a uhel theta --> <line x1="460" y1="130" x2="395" y2="32" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <circle cx="395" cy="32" r="4.5" fill="var(--diagram-accent)"/> <text x="415" y="75" font-size="12" fill="currentColor" font-style="italic">r(θ)</text> <path d="M 480 130 A 20 20 0 0 0 449 113" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.1"/> <text x="441" y="122" font-size="11.5" fill="currentColor" font-style="italic">θ</text> <!-- Ohniska --> <circle cx="460" cy="130" r="6" fill="var(--diagram-accent3)"/> <text x="460" y="150" font-size="11" fill="var(--diagram-accent3)" text-anchor="middle">Slunce (F₁)</text> <circle cx="140" cy="130" r="3.8" fill="var(--diagram-muted)"/> <text x="140" y="150" font-size="11" fill="var(--diagram-muted)" text-anchor="middle">F₂</text> <!-- Poloosy a, b --> <line x1="300" y1="226" x2="495" y2="226" stroke="var(--diagram-stroke)" stroke-width="1.2"/> <text x="398" y="220" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">a</text> <text x="289" y="75" font-size="12" fill="currentColor" text-anchor="end" font-style="italic">b</text> <!-- Popisky S1, S2, afelium, perihelium --> <text x="515" y="114" font-size="11" fill="currentColor">perihelium</text> <text x="515" y="127" font-size="10.5" fill="var(--diagram-muted)" font-style="italic">rₘᵢₙ</text> <text x="86" y="148" font-size="11" fill="currentColor" text-anchor="end">afelium</text> <text x="86" y="161" font-size="10.5" fill="var(--diagram-muted)" text-anchor="end" font-style="italic">rₘₐₓ</text> <text x="488" y="96" font-size="11" fill="var(--diagram-accent2)">S₁</text> <text x="155" y="108" font-size="11" fill="var(--diagram-accent2)">S₂ (= S₁)</text> <text x="300" y="150" font-size="11" fill="var(--diagram-muted)" text-anchor="middle">← e →</text>
+</svg>
+<figcaption>
+Eliptická dráha s ohnisky <span class="math inline">F_1</span> (Slunce) a <span class="math inline">F_2</span>, poloosami <span class="math inline">a, b</span>, parametrem <span class="math inline">l = b^2/a</span> a úhlem <span class="math inline">\theta</span> měřeným od perihelia. Stínované výseče <span class="math inline">S_1</span> a <span class="math inline">S_2</span> ilustrují 2. Keplerův zákon (stejné plochy opsané za stejný čas <span class="math inline">dt</span>).
+</figcaption>
+</figure>
+<p><span class="page-ref">str. 22</span></p>
+<p>První Keplerův zákon neplatí obecně jen pro elipsy — v gravitačním poli existují i <strong>parabolické</strong> (<span class="math inline">\varepsilon = 1</span>) a <strong>hyperbolické</strong> (<span class="math inline">\varepsilon &gt; 1</span>) trajektorie. V polárních souřadnicích s počátkem v ohnisku (a <span class="math inline">\theta = 0</span> v periheliu) popisuje všechny tyto <strong>kuželosečky</strong> jediná rovnice: <span class="math display">
+r(\theta) = \frac{l}{1 + \varepsilon \cos\theta}, \qquad \text{kde pro elipsu } l = \frac{b^2}{a}.
+</span> - <span class="math inline">\varepsilon = 0 \implies r(\theta) = \text{konst.}</span> (<strong>kružnice</strong>), - <span class="math inline">0 &lt; \varepsilon &lt; 1</span>: <strong>elipsa</strong>, - <span class="math inline">\varepsilon = 1</span>: <strong>parabola</strong>, - <span class="math inline">\varepsilon &gt; 1</span>: <strong>hyperbola</strong>.</p>
+<h3 id="efektivní-potenciál-a-typy-drah">Efektivní potenciál a typy drah</h3>
+<p>Rozdělíme-li kinetickou energii částice v centrálním poli na radiální a úhlovou složku pomocí momentu hybnosti <span class="math inline">l = m r^2 \dot{\theta} = \text{konst.}</span>, lze jednorozměrný radiální pohyb popsat pomocí <strong>efektivního potenciálu</strong>: <span class="math display">
+V_{\mathrm{eff}}(r) = -\frac{G M m}{r} + \frac{l^2}{2 m r^2}.
+</span> Celková energie <span class="math inline">E = \frac{1}{2} m \dot{r}^2 + V_{\mathrm{eff}}(r)</span> okamžitě určuje typ dráhy:</p>
+<figure class="diagram">
+<svg viewBox="0 0 600 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Efektivní potenciál Veff(r) a typy drah podle energie E">
+<defs> <marker id="ch6v-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> </defs> <!-- Osy: E=0 je y=110 --> <line x1="60" y1="110" x2="560" y2="110" stroke="var(--diagram-stroke)" stroke-width="1.4" marker-end="url(#ch6v-arrow)"/> <line x1="65" y1="235" x2="65" y2="20" stroke="var(--diagram-stroke)" stroke-width="1.4" marker-end="url(#ch6v-arrow)"/> <text x="568" y="114" font-size="13" fill="currentColor" font-style="italic">r</text> <text x="34" y="25" font-size="13" fill="currentColor" font-style="italic">V<tspan dy="3" font-size="9" font-style="normal">eff</tspan><tspan dy="-3">(r)</tspan></text> <!-- Krivka Veff(r) --> <path d="M 105 22 C 122 140, 145 205, 195 205 C 265 205, 345 142, 540 124" fill="none" stroke="var(--diagram-accent)" stroke-width="2.6"/> <!-- Hyperbola E > 0 --> <line x1="65" y1="70" x2="530" y2="70" stroke="var(--diagram-accent3)" stroke-width="1.4" stroke-dasharray="6,4"/> <text x="455" y="62" font-size="11.5" fill="var(--diagram-accent3)">E &gt; 0: hyperbola (ε &gt; 1)</text> <!-- Parabola E = 0 --> <text x="455" y="102" font-size="11.5" fill="var(--diagram-muted)">E = 0: parabola (ε = 1)</text> <!-- Elipsa Emin < E < 0 --> <line x1="127" y1="162" x2="338" y2="162" stroke="var(--diagram-accent2)" stroke-width="1.8"/> <circle cx="127" cy="162" r="3.5" fill="var(--diagram-accent2)"/> <circle cx="338" cy="162" r="3.5" fill="var(--diagram-accent2)"/> <text x="350" y="166" font-size="11.5" fill="var(--diagram-accent2)">E &lt; 0: elipsa (0 &lt; ε &lt; 1)</text> <text x="127" y="152" font-size="10.5" fill="var(--diagram-muted)" text-anchor="middle">rₘᵢₙ</text> <text x="338" y="152" font-size="10.5" fill="var(--diagram-muted)" text-anchor="middle">rₘₐₓ</text> <!-- Kruznice E = Emin --> <circle cx="195" cy="205" r="4.5" fill="var(--diagram-accent)"/> <line x1="65" y1="205" x2="195" y2="205" stroke="var(--diagram-muted)" stroke-width="1.1" stroke-dasharray="3,3"/> <text x="210" y="218" font-size="11.5" fill="var(--diagram-accent)">E = Eₘᵢₙ: kružnice (ε = 0)</text> <text x="58" y="209" font-size="10.5" fill="var(--diagram-muted)" text-anchor="end">Eₘᵢₙ</text> <text x="58" y="114" font-size="10.5" fill="currentColor" text-anchor="end">0</text>
+</svg>
+<figcaption>
+Efektivní potenciál <span class="math inline">V_{\mathrm{eff}}(r) = -\frac{GMm}{r} + \frac{l^2}{2mr^2}</span> určuje podle celkové energie <span class="math inline">E</span> vázané (kruhové a eliptické) i nevázané (parabolické a hyperbolické) trajektorie.
+</figcaption>
+</figure>
+<h3 id="keplerův-zákon-plochy-opsané-průvodičem">2. Keplerův zákon (plochy opsané průvodičem)</h3>
+<p>Plochy opsané průvodičem planety za stejný časový interval <span class="math inline">\Delta t</span> jsou konstantní (<span class="math inline">S_1 = S_2</span>): <span class="math display">
+S = \frac{1}{2}\int_{t}^{t+\Delta t} |\vec{r}\times\vec{v}|\,dt = \frac{1}{2m}\int_{t}^{t+\Delta t} |\underbrace{\vec{r}\times\vec{p}}_{=\,\vec{l}\,=\,\text{konst.}}|\,dt.
+</span> (V ručně psaném skenu je vynechán faktor <span class="math inline">\frac{1}{2}</span> pro obsah trojúhelníku <span class="math inline">dS = \frac{1}{2}|\vec{r}\times d\vec{r}|</span>.) Druhý Keplerův zákon je tedy <strong>přímým (triviálním) důsledkem zákona zachování momentu hybnosti</strong>.</p>
+<h3 id="keplerův-zákon-oběžná-doba">3. Keplerův zákon (oběžná doba)</h3>
+<p>Odvoďme závislost oběžné doby <span class="math inline">T</span> na hmotnosti Slunce <span class="math inline">M</span>, velké poloose <span class="math inline">a</span> a gravitační konstantě <span class="math inline">G</span> nejprve pomocí <strong>rozměrové analýzy</strong>: <span class="math display">
+[T] = \mathrm{s}, \qquad [M] = \mathrm{kg}, \qquad [a] = \mathrm{m}, \qquad [G] = \mathrm{N\cdot kg^{-2}\cdot m^2} = \mathrm{kg^{-1}\cdot m^3\cdot s^{-2}}.
+</span> Zkusme <span class="math inline">T = C\, M^\alpha a^\beta G^\gamma</span>. Srovnáním mocnin základních jednotek dostaneme: <span class="math display">
+\begin{cases}
+-2\gamma = 1 \implies \gamma = -\frac{1}{2}, \\
+\alpha - \gamma = 0 \implies \alpha = -\frac{1}{2}, \\
+\beta + 3\gamma = 0 \implies \beta = \frac{3}{2},
+\end{cases}
+</span> a tedy <span class="math inline">T = C\, M^{-1/2} a^{3/2} G^{-1/2}</span>, neboli: <span class="math display">
+\frac{T^2}{a^3} \propto \frac{1}{G M} = \text{konst. pro všechny planety ve Sluneční soustavě}.
+</span></p>
+<p>Pro <strong>kruhovou trajektorii</strong> o poloměru <span class="math inline">a</span> můžeme přesnou hodnotu konstanty <span class="math inline">C</span> snadno určit z rovnosti dostředivé a gravitační síly: <span class="math display">
+m \omega^2 a = G\frac{M m}{a^2} \implies \frac{4\pi^2}{T^2} = G\frac{M}{a^3} \implies \frac{T^2}{a^3} = \frac{4\pi^2}{G M}.
+</span> (Týž vztah platí i pro obecné eliptické dráhy s velkou poloosou <span class="math inline">a</span>.)</p>
+<h2 id="oběžné-dráhy-a-kosmické-rychlosti">Oběžné dráhy a kosmické rychlosti</h2>
+<p><span class="page-ref">str. 23</span></p>
+<p>Pro kruhovou oběžnou dráhu o poloměru <span class="math inline">r</span> kolem Země platí: <span class="math display">
+G\frac{M_Z m}{r^2} = m r \left(\frac{2\pi}{T}\right)^2 \implies T = 2\pi\sqrt{\frac{r^3}{G M_Z}},
+</span> kde <span class="math inline">T</span> je oběžná doba (perioda).</p>
+<div class="priklad">
+<p><strong>Příklady družic Země</strong> (<span class="math inline">M_Z = 6\times 10^{24}\ \mathrm{kg}</span>, <span class="math inline">R_Z = 6378\ \mathrm{km}</span>):</p>
+<ul>
+<li><strong>Mezinárodní vesmírná stanice (ISS):</strong> výška nad povrchem <span class="math inline">r - R_Z = 410\ \mathrm{km}</span> <span class="math inline">\implies</span> oběžná doba <span class="math inline">T \approx 93\ \mathrm{min}</span>.</li>
+<li><strong>Geostacionární oběžná dráha:</strong> perioda <span class="math inline">T = 1\ \mathrm{den}</span> (přesněji hvězdný den). Odtud vychází poloměr dráhy: <span class="math display">
+r_{\mathrm{GS}} = \sqrt[3]{\frac{G M_Z T^2}{4\pi^2}} \approx 42\,300\ \mathrm{km},
+</span> tedy přibližně <strong><span class="math inline">36\,000\ \mathrm{km}</span> nad povrchem Země</strong>.</li>
+</ul>
+</div>
+<h3 id="kosmická-rychlost-kruhová">1. kosmická rychlost (kruhová)</h3>
+<p>Oběžná rychlost tělesa těsně u povrchu Země (<span class="math inline">r = R_Z</span>): <span class="math display">
+G\frac{M_Z}{R_Z^2} = \frac{v_1^2}{R_Z} \implies v_1 = \sqrt{\frac{G M_Z}{R_Z}} \approx 7{,}9\ \mathrm{km/s}.
+</span></p>
+<h3 id="kosmická-rychlost-úniková-ze-země">2. kosmická rychlost (úniková ze Země)</h3>
+<p>Minimální rychlost potřebná k úniku z gravitačního pole Země do nekonečna (<span class="math inline">\varphi \to 0</span>, celková energie <span class="math inline">E \ge 0</span>): <span class="math display">
+\frac{1}{2} m v_2^2 - G\frac{M_Z m}{R_Z} = 0 \implies v_2 = \sqrt{\frac{2 G M_Z}{R_Z}} = \sqrt{2}\,v_1 \approx 11{,}2\ \mathrm{km/s}.
+</span></p>
+<h3 id="kosmická-rychlost-únik-ze-sluneční-soustavy">3. kosmická rychlost (únik ze Sluneční soustavy)</h3>
+<p>Stejný princip jako u 2. kosmické rychlosti, ale pro únik z gravitačního pole Slunce ze vzdálenosti oběžné dráhy Země: - Z klidu (<span class="math inline">v_0 = 0</span>) ve vzdálenosti Země od Slunce by byla potřeba rychlost <span class="math inline">42{,}1\ \mathrm{km/s}</span>. - Oběžná rychlost Země kolem Slunce je přibližně <span class="math inline">29{,}8\ \mathrm{km/s}</span>. - Při startu ve směru oběhu Země tak v samotném poli Slunce stačí dodat rozdíl rychlostí <span class="math inline">v_3 \approx 42{,}1 - 29{,}8 \approx 12{,}4\ \mathrm{km/s}</span> (po započtení nutného překonání samotné gravitační jámy Země je třeba u povrchu Země přibližně <span class="math inline">16{,}7\ \mathrm{km/s}</span>).</p>
+<h2 id="gravitační-pole-duté-koule-slupková-věta">Gravitační pole duté koule (slupková věta)</h2>
+<p><span class="page-ref">str. 24</span></p>
+<p>Uvažujme tenkou homogenní kulovou slupku o poloměru <span class="math inline">R</span> a plošné hustotě hmotnosti <span class="math inline">\sigma</span> (hmotnost na jednotku plochy; celková hmotnost <span class="math inline">M = 4\pi R^2 \sigma</span>). Chceme určit gravitační potenciál <span class="math inline">\varphi(\vec{r})</span> v bodě vzdáleném <span class="math inline">r</span> od středu slupky.</p>
+<figure class="diagram">
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Geometrie výpočtu gravitačního potenciálu kulové slupky">
+<!-- Kulova slupka -->
+<circle cx="205" cy="112" r="82" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5"/> <!-- Osa spojujici stred a testovaci bod --> <line x1="95" y1="112" x2="505" y2="112" stroke="var(--diagram-muted)" stroke-width="1.2" stroke-dasharray="5,4"/> <line x1="205" y1="18" x2="205" y2="205" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3,3"/> <!-- Stred a element dm --> <circle cx="205" cy="112" r="3" fill="var(--diagram-stroke)"/> <line x1="205" y1="112" x2="262" y2="53" stroke="var(--diagram-stroke)" stroke-width="1.8"/> <circle cx="262" cy="53" r="4.5" fill="var(--diagram-accent3)"/> <text x="271" y="47" font-size="11.5" fill="var(--diagram-accent3)" font-style="italic">dm</text> <text x="223" y="79" font-size="12" fill="currentColor" font-style="italic">R</text> <!-- Spojnice u do testovaciho bodu --> <line x1="262" y1="53" x2="455" y2="112" stroke="var(--diagram-accent2)" stroke-width="2"/> <text x="366" y="74" font-size="12.5" fill="var(--diagram-accent2)" font-style="italic">u</text> <!-- Testovaci bod --> <circle cx="455" cy="112" r="4.5" fill="var(--diagram-stroke)"/> <text x="455" y="132" font-size="11.5" fill="currentColor" text-anchor="middle">bod r</text> <!-- Uhel theta --> <path d="M 235 112 A 30 30 0 0 0 226 91" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.2"/> <text x="242" y="102" font-size="12" fill="currentColor" font-style="italic">θ</text> <!-- Vzdalenost r --> <line x1="205" y1="158" x2="455" y2="158" stroke="var(--diagram-stroke)" stroke-width="1.1"/> <line x1="205" y1="153" x2="205" y2="163" stroke="var(--diagram-stroke)" stroke-width="1.1"/> <line x1="455" y1="153" x2="455" y2="163" stroke="var(--diagram-stroke)" stroke-width="1.1"/> <text x="330" y="175" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">r</text> <!-- Kosinova veta --> <text x="435" y="45" font-size="12" fill="var(--diagram-muted)" text-anchor="middle">u² = R² + r² − 2Rr cos θ</text>
+</svg>
+<figcaption>
+Výpočet gravitačního potenciálu kulové slupky o poloměru <span class="math inline">R</span> v bodě ve vzdálenosti <span class="math inline">r</span>: vzdálenost <span class="math inline">u</span> k elementu <span class="math inline">dm = \sigma R^2 \sin\theta\,d\varphi\,d\theta</span> určuje kosinová věta.
+</figcaption>
+</figure>
+<p>Z kosinové věty plyne vzdálenost <span class="math inline">u</span> mezi elementem plochy <span class="math inline">dm = \sigma R^2 \sin\theta\,d\varphi\,d\theta</span> a vyšetřovaným bodem: <span class="math display">
+u^2 = R^2 + r^2 - 2 R r \cos\theta.
+</span> Místo přímého integrování vektoru síly je mnohem jednodušší integrovat skalární potenciál <span class="math inline">\varphi(\vec{r}) = \int \frac{-G\,dm}{|\vec{r} - \vec{r}&#39;|}</span>: <span class="math display">
+\varphi(\vec{r}) = -G \sigma \int_0^\pi R\,d\theta \int_0^{2\pi} R\sin\theta\,d\varphi\, \frac{1}{\sqrt{R^2 + r^2 - 2 R r \cos\theta}}.
+</span> Integrace přes azimutální úhel <span class="math inline">\varphi</span> dá faktor <span class="math inline">2\pi</span>. Rozšířením zlomku výrazem <span class="math inline">2r</span> dostaneme: <span class="math display">
+\varphi(r) = -\frac{2\pi G \sigma R}{2r} \int_0^\pi \frac{2 r R \sin\theta\,d\theta}{\sqrt{R^2 + r^2 - 2 R r \cos\theta}}.
+</span> Substitucí <span class="math inline">z = R^2 + r^2 - 2 R r \cos\theta</span>, kde <span class="math inline">dz = 2 R r \sin\theta\,d\theta</span> a <span class="math inline">\int z^{-1/2}\,dz = 2 z^{1/2}</span>, vyjde: <span class="math display">
+\begin{aligned}
+\varphi(r) &amp;= -\pi \frac{G \sigma R}{r}\left[2\sqrt{R^2 + r^2 - 2 R r \cos\theta}\right]_0^\pi \\
+&amp;= -2\pi \sigma G \frac{R}{r}\left(\sqrt{R^2 + r^2 + 2 R r} - \sqrt{R^2 + r^2 - 2 R r}\right) \\
+&amp;= -2\pi \sigma G \frac{R}{r}\bigl(|R + r| - |R - r|\bigr).
+\end{aligned}
+</span></p>
+<div class="veta">
+<p><strong>Slupková věta.</strong> Gravitační potenciál a síla tenké kulové slupky o hmotnosti <span class="math inline">M = 4\pi R^2 \sigma</span> jsou dány dvěma případy:</p>
+<ul>
+<li><strong>Vně slupky (<span class="math inline">r \ge R</span>):</strong> <span class="math inline">|R + r| - |R - r| = 2R</span>, takže <span class="math display">
+\varphi(r) = -4\pi R^2 \sigma G \frac{1}{r} = -G\frac{M}{r}.
+</span> Slupka působí navenek přesně stejně jako <strong>hmotný bod</strong> o hmotnosti <span class="math inline">M</span> umístěný v jejím středu.</li>
+<li><strong>Uvnitř slupky (<span class="math inline">r &lt; R</span>):</strong> <span class="math inline">|R + r| - |R - r| = 2r</span>, takže <span class="math display">
+\varphi(r) = -2\pi \sigma G \frac{R}{r}\cdot 2r = -4\pi \sigma G R = \text{konst.} \implies \vec{F} = -m\nabla\varphi = \vec{0}.
+</span> Uvnitř duté kulové slupky je gravitační síla <strong>nulová</strong>.</li>
+</ul>
+</div>
+<p>Díky linearitě gravitace (princip superpozice) můžeme libovolné <strong>sféricky symetrické</strong> těleso s hustotou <span class="math inline">\rho(R)</span> rozdělit na soustředné tenké slupky s <span class="math inline">\sigma = \rho(R)\,dR</span>; vně tělesa se pak opět chová jako hmotný bod o celkové hmotnosti v jeho středu, zatímco uvnitř přispívají k gravitační síle pouze vrstvy ležící blíže ke středu (<span class="math inline">R &lt; r</span>).</p>
+
+        <nav class="chapter-pager" aria-label="Navigace mezi kapitolami">
+          <a class="pager-card prev" href="kapitola-05-energie-srazky.html"><span class="pager-label">← Předchozí kapitola</span><span class="pager-title">5. Práce, energie, srážky a disipace</span></a>
+          <a class="pager-card next" href="kapitola-07-kmitani.html"><span class="pager-label">Další kapitola →</span><span class="pager-title">7. Kmitání a spřažené oscilátory</span></a>
+        </nav>
+      </article>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+    <aside class="toc-aside" aria-label="Na této stránce">
+      <div class="toc-title">Na této stránce</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>9. Mechanika kontinua a pružnost – Mechanika a kontinuum (NAFY001)</title>
+  <meta name="description" content="Tenzor napětí a deformace, Hookův zákon, moduly pružnosti, Lamého koeficienty, krut, ohyb a energie pružné deformace.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class=""><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class=""><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class=""><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class=""><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class=""><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class=""><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class=""><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class=""><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class="active"><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <article class="content">
+        <div class="chapter-meta-bar">
+          <span class="chapter-kicker">Kapitola 9</span>
+          <span class="badge">Skeny: str. 47–53 (1)</span>
+          
+        </div>
+        <h1>9. Mechanika kontinua a pružnost</h1>
+<p><span class="page-ref">str. 47</span></p>
+<p>Souvislý (kontinuální) systém se pod působením vnějších sil <strong>deformuje</strong> (tuhé látky) nebo <strong>teče</strong> (tekutiny). Síly působící na kontinuum dělíme na dva typy:</p>
+<ul>
+<li><strong>Objemové síly</strong> — působí na každý objemový element tělesa (např. gravitace, ale i zdánlivé síly jako odstředivá síla). Jejich hustotu značíme <span class="math inline">\vec{G}</span>, takže celková objemová síla na těleso o objemu <span class="math inline">V</span> je <span class="math inline">\vec{P} = \int_V \vec{G}\,\mathrm{d}V</span>.</li>
+<li><strong>Plošné síly</strong> — působí na povrch tělesa nebo na myšlené vnitřní řezy (tlak, tah a smyk).</li>
+</ul>
+<h2 id="deformace-kontinua-a-tenzor-napětí">Deformace kontinua a tenzor napětí</h2>
+<p>Při deformaci vznikají v tělese <strong>vnitřní napětí</strong>, která se snaží uvést těleso zpět do původního tvaru. Napětí na elementu plochy <span class="math inline">\mathrm{d}S</span> definujeme jako sílu vztaženou na jednotku plochy:</p>
+<p><span class="math display">\vec{\sigma} = \frac{\mathrm{d}\vec{F}}{\mathrm{d}S}</span></p>
+<p>Rozkládáme jej na složku kolmou k uvažované ploše (<strong>normálové napětí</strong> — tlak a tah) a složku ležící v rovině plochy (<strong>tečné / smykové napětí</strong>):</p>
+<p><span class="math display">\vec{\sigma}_n = \frac{\mathrm{d}\vec{F}_n}{\mathrm{d}S}, \qquad \vec{\sigma}_t = \frac{\mathrm{d}\vec{F}_t}{\mathrm{d}S}</span></p>
+<div class="definice">
+<p><strong>Tenzor napětí.</strong> Uvažujme v tělese myšlenou krychli orientovanou podél kartézských os <span class="math inline">x, y, z</span>. Na stěně kolmé k ose <span class="math inline">x</span> působí vektor napětí <span class="math inline">\vec{\sigma}_x</span>, obdobně na stěnách kolmých k osám <span class="math inline">y</span> a <span class="math inline">z</span> působí vektory <span class="math inline">\vec{\sigma}_y</span> a <span class="math inline">\vec{\sigma}_z</span>. Jejich složky tvoří <strong>tenzor napětí</strong> <span class="math inline">\sigma_{ij}</span>: <span class="math display">\vec{\sigma}_x = (\sigma_{xx},\, \sigma_{xy},\, \sigma_{xz})</span> <span class="math display">\vec{\sigma}_y = (\sigma_{yx},\, \sigma_{yy},\, \sigma_{yz})</span> <span class="math display">\vec{\sigma}_z = (\sigma_{zx},\, \sigma_{zy},\, \sigma_{zz})</span> První index určuje orientaci plochy (směr její normály) a druhý směr složky síly. Diagonální prvky <span class="math inline">\sigma_{xx}, \sigma_{yy}, \sigma_{zz}</span> jsou normálová napětí (kladná pro tah, záporná pro tlak), mimodiagonální prvky jsou smyková napětí.</p>
+</div>
+<figure class="diagram">
+<svg viewBox="0 0 640 270" width="640" height="270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Infinitezimální krychle se složkami tenzoru napětí a Cauchyův čtyřstěn">
+<defs> <marker id="arr-stress" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/></marker> <marker id="arr-shear" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/></marker> <marker id="arr-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-muted)"/></marker> <marker id="arr-norm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent3)"/></marker> </defs> <!-- Left: Stress cube --> <g transform="translate(20,10)"> <text x="130" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Složky tenzoru napětí na krychli</text> <!-- Back edges --> <line x1="95" y1="80" x2="95" y2="170" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="4 3"/> <line x1="95" y1="170" x2="185" y2="170" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="4 3"/> <line x1="95" y1="170" x2="55" y2="205" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="4 3"/> <!-- Front, top, right faces --> <polygon points="55,115 145,115 145,205 55,205" fill="var(--diagram-accent)" fill-opacity="0.06" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <polygon points="55,115 95,80 185,80 145,115" fill="var(--diagram-accent)" fill-opacity="0.10" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <polygon points="145,115 185,80 185,170 145,205" fill="var(--diagram-accent)" fill-opacity="0.08" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <!-- Axes --> <line x1="55" y1="205" x2="18" y2="237" stroke="var(--diagram-muted)" stroke-width="1.2" marker-end="url(#arr-axis)"/> <text x="10" y="246" font-size="12" font-style="italic" fill="var(--diagram-muted)">x</text> <line x1="185" y1="170" x2="235" y2="170" stroke="var(--diagram-muted)" stroke-width="1.2" marker-end="url(#arr-axis)"/> <text x="240" y="174" font-size="12" font-style="italic" fill="var(--diagram-muted)">y</text> <line x1="95" y1="80" x2="95" y2="38" stroke="var(--diagram-muted)" stroke-width="1.2" marker-end="url(#arr-axis)"/> <text x="86" y="34" font-size="12" font-style="italic" fill="var(--diagram-muted)">z</text> <!-- Front face (x-face) arrows --> <line x1="100" y1="160" x2="72" y2="185" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-stress)"/> <text x="58" y="198" font-size="11" font-weight="600" fill="var(--diagram-accent)">σₓₓ</text> <line x1="100" y1="160" x2="136" y2="160" stroke="var(--diagram-accent2)" stroke-width="1.6" marker-end="url(#arr-shear)"/> <text x="122" y="153" font-size="11" fill="var(--diagram-accent2)">σₓᵧ</text> <line x1="100" y1="160" x2="100" y2="124" stroke="var(--diagram-accent2)" stroke-width="1.6" marker-end="url(#arr-shear)"/> <text x="105" y="132" font-size="11" fill="var(--diagram-accent2)">σₓ𝓏</text> <!-- Top face (z-face) arrows --> <line x1="120" y1="98" x2="120" y2="54" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-stress)"/> <text x="126" y="60" font-size="11" font-weight="600" fill="var(--diagram-accent)">σ𝓏𝓏</text> <line x1="120" y1="98" x2="156" y2="98" stroke="var(--diagram-accent2)" stroke-width="1.6" marker-end="url(#arr-shear)"/> <text x="148" y="92" font-size="11" fill="var(--diagram-accent2)">σ𝓏ᵧ</text> <line x1="120" y1="98" x2="96" y2="112" stroke="var(--diagram-accent2)" stroke-width="1.6" marker-end="url(#arr-shear)"/> <text x="72" y="106" font-size="11" fill="var(--diagram-accent2)">σ𝓏ₓ</text> <!-- Right face (y-face) arrows --> <line x1="165" y1="143" x2="215" y2="143" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr-stress)"/> <text x="206" y="135" font-size="11" font-weight="600" fill="var(--diagram-accent)">σᵧᵧ</text> <line x1="165" y1="143" x2="165" y2="108" stroke="var(--diagram-accent2)" stroke-width="1.6" marker-end="url(#arr-shear)"/> <text x="170" y="114" font-size="11" fill="var(--diagram-accent2)">σᵧ𝓏</text> <line x1="165" y1="143" x2="148" y2="162" stroke="var(--diagram-accent2)" stroke-width="1.6" marker-end="url(#arr-shear)"/> <text x="153" y="176" font-size="11" fill="var(--diagram-accent2)">σᵧₓ</text> </g> <!-- Right: Cauchy tetrahedron --> <g transform="translate(340,10)"> <text x="135" y="16" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Cauchyův čtyřstěn</text> <!-- Axes --> <line x1="90" y1="165" x2="25" y2="225" stroke="var(--diagram-muted)" stroke-width="1.2" marker-end="url(#arr-axis)"/> <text x="15" y="232" font-size="12" font-style="italic" fill="var(--diagram-muted)">x</text> <line x1="90" y1="165" x2="230" y2="165" stroke="var(--diagram-muted)" stroke-width="1.2" marker-end="url(#arr-axis)"/> <text x="236" y="169" font-size="12" font-style="italic" fill="var(--diagram-muted)">y</text> <line x1="90" y1="165" x2="90" y2="42" stroke="var(--diagram-muted)" stroke-width="1.2" marker-end="url(#arr-axis)"/> <text x="80" y="38" font-size="12" font-style="italic" fill="var(--diagram-muted)">z</text> <!-- Hidden back edges --> <line x1="90" y1="165" x2="50" y2="202" stroke="var(--diagram-stroke)" stroke-width="1.3" stroke-dasharray="4 3"/> <line x1="90" y1="165" x2="188" y2="165" stroke="var(--diagram-stroke)" stroke-width="1.3" stroke-dasharray="4 3"/> <line x1="90" y1="165" x2="90" y2="75" stroke="var(--diagram-stroke)" stroke-width="1.3" stroke-dasharray="4 3"/> <!-- Oblique face dS --> <polygon points="50,202 188,165 90,75" fill="var(--diagram-accent3)" fill-opacity="0.14" stroke="var(--diagram-stroke)" stroke-width="1.7"/> <!-- Labels for intercepts --> <text x="36" y="200" font-size="11" fill="currentColor">dx</text> <text x="184" y="182" font-size="11" fill="currentColor">dy</text> <text x="72" y="78" font-size="11" fill="currentColor">dz</text> <!-- Area labels --> <text x="58" y="150" font-size="10.5" fill="var(--diagram-muted)">dSᵧ</text> <text x="108" y="190" font-size="10.5" fill="var(--diagram-muted)">dS𝓏</text> <text x="102" y="128" font-size="10.5" fill="var(--diagram-muted)">dSₓ</text> <text x="135" y="138" font-size="11" font-weight="600" fill="var(--diagram-accent3)">dS</text> <!-- Normal vector --> <line x1="115" y1="145" x2="165" y2="102" stroke="var(--diagram-accent3)" stroke-width="2" marker-end="url(#arr-norm)"/> <text x="169" y="99" font-size="12" font-weight="600" fill="var(--diagram-accent3)">ν⃗ (|ν⃗| = 1)</text> <!-- Equilibrium label --> <text x="135" y="242" text-anchor="middle" font-size="11" fill="currentColor">σ⃗ᵥ dS = σ⃗ₓ dSₓ + σ⃗ᵧ dSᵧ + σ⃗𝓏 dS𝓏</text> </g>
+</svg>
+<figcaption>
+Složky tenzoru napětí na elementární krychli (vlevo; modře normálová napětí, zeleně/oranžově smyková napětí) a Cauchyův čtyřstěn pro výpočet napětí na obecně orientované ploše s normálou <span class="math inline">\vec{\nu}</span> (vpravo).
+</figcaption>
+</figure>
+<h3 id="síla-v-obecném-směru-cauchyův-vztah">Síla v obecném směru (Cauchyův vztah)</h3>
+<p>Vyřízněme z kontinua infinitezimální čtyřstěn s hranami <span class="math inline">\mathrm{d}x, \mathrm{d}y, \mathrm{d}z</span> podél souřadných os a šikmou stěnou o obsahu <span class="math inline">\mathrm{d}S</span> s vnějším jednotkovým normálovým vektorem <span class="math inline">\vec{\nu}</span> (<span class="math inline">|\vec{\nu}| = 1</span>). Vektorová plocha šikmé stěny je dána vektorovým součinem dvou jejích hran:</p>
+<p><span class="math display">\mathrm{d}\vec{S} = \mathrm{d}S\,\vec{\nu} = \frac{1}{2}(-\mathrm{d}x, \mathrm{d}y, 0) \times (-\mathrm{d}x, 0, \mathrm{d}z) = \frac{1}{2}(\mathrm{d}y\,\mathrm{d}z,\, \mathrm{d}x\,\mathrm{d}z,\, \mathrm{d}x\,\mathrm{d}y)</span></p>
+<p>Jednotkový normálový vektor tedy má tvar:</p>
+<p><span class="math display">\vec{\nu} = \frac{1}{\sqrt{\dfrac{1}{\mathrm{d}x^2} + \dfrac{1}{\mathrm{d}y^2} + \dfrac{1}{\mathrm{d}z^2}}}\left(\frac{1}{\mathrm{d}x},\, \frac{1}{\mathrm{d}y},\, \frac{1}{\mathrm{d}z}\right)</span></p>
+<p>Průměty šikmé stěny do souřadných rovin jsou <span class="math inline">\mathrm{d}S_k = \mathrm{d}S\,\nu_k</span>. Z podmínky silové rovnováhy čtyřstěnu (objemové síly jsou řádu <span class="math inline">\mathrm{d}V \propto \mathrm{d}l^3</span> a v limitě vymizí rychleji než plošné síly <span class="math inline">\propto \mathrm{d}l^2</span>) dostáváme:</p>
+<p><span class="math display">\vec{\sigma}_\nu\,\mathrm{d}S = \vec{\sigma}_x\,\mathrm{d}S_x + \vec{\sigma}_y\,\mathrm{d}S_y + \vec{\sigma}_z\,\mathrm{d}S_z</span></p>
+<p>Po vydělení <span class="math inline">\mathrm{d}S</span> plyne <strong>Cauchyův vztah</strong>:</p>
+<p><span class="math display">\vec{\sigma}_\nu = \vec{\sigma}_x\,\nu_x + \vec{\sigma}_y\,\nu_y + \vec{\sigma}_z\,\nu_z, \qquad \text{ve složkách } \sigma_{\nu,i} = \sum_k \sigma_{ik}\,\nu_k</span></p>
+<div class="veta">
+<p><strong>Symetrie tenzoru napětí.</strong> Z podmínky rovnováhy momentů sil působících na infinitezimální krychli (jinak by elementární krychle získala nekonečné úhlové zrychlení) plyne, že tenzor napětí je symetrický: <span class="math display">\sigma_{ik} = \sigma_{ki}</span> Má tedy pouze 6 nezávislých složek místo 9.</p>
+</div>
+<hr />
+<p><span class="page-ref">str. 48</span></p>
+<h3 id="hlavní-směry-napětí">Hlavní směry napětí</h3>
+<p>Podobně jako u tenzoru setrvačnosti <span class="math inline">I_{ik}</span> existují i pro symetrický tenzor napětí <span class="math inline">\sigma_{ik}</span> tři vzájemně kolmé směry <span class="math inline">\vec{\nu}</span>, v nichž je vektor napětí rovnoběžný s normálou (tzn. napětí je čistě normálové, smykové složky mizí):</p>
+<p><span class="math display">\sigma_{ik}\,\nu_k = \sigma_\nu\,\nu_i</span></p>
+<p>Tato homogenní soustava má netriviální řešení právě tehdy, když je determinant nulový:</p>
+<p><span class="math display">\begin{vmatrix}
+\sigma_{xx} - \sigma &amp; \sigma_{xy} &amp; \sigma_{xz} \\
+\sigma_{xy} &amp; \sigma_{yy} - \sigma &amp; \sigma_{yz} \\
+\sigma_{xz} &amp; \sigma_{yz} &amp; \sigma_{zz} - \sigma
+\end{vmatrix} = 0</span></p>
+<p>Rozvinutím determinantu dostaneme charakteristický polynom 3. stupně v <span class="math inline">\sigma</span>. Jeho tři reálné kořeny <span class="math inline">\sigma_1, \sigma_2, \sigma_3</span> nazýváme <strong>hlavní napětí</strong>. Odpovídající vlastní vektory <span class="math inline">\vec{\nu}_1, \vec{\nu}_2, \vec{\nu}_3</span> (jednoznačně určené až na orientaci) určují <strong>hlavní směry napětí</strong> a k nim kolmé roviny jsou <strong>hlavní roviny napětí</strong>.</p>
+<h2 id="popis-deformace">Popis deformace</h2>
+<p>Označme polohu bodu tělesa před deformací <span class="math inline">\vec{r}</span> a po deformaci <span class="math inline">\vec{r}&#39;</span>. <strong>Vektor posunutí</strong> je definován jako:</p>
+<p><span class="math display">\vec{u} = \vec{r}&#39; - \vec{r}</span></p>
+<p>Pro relativní prodloužení krátké úsečky původní délky <span class="math inline">l_{x0}</span> (která se prodloužila na <span class="math inline">l_x</span>) podél osy <span class="math inline">x</span> platí:</p>
+<p><span class="math display">\varepsilon_{xx} = \frac{l_x - l_{x0}}{l_{x0}} = \frac{u_x(x+\mathrm{d}x) - u_x(x)}{\mathrm{d}x} = \frac{\partial u_x}{\partial x}</span></p>
+<p>Obdobně definujeme <span class="math inline">\varepsilon_{yy} = \frac{\partial u_y}{\partial y}</span> a <span class="math inline">\varepsilon_{zz} = \frac{\partial u_z}{\partial z}</span>.</p>
+<p>Pro <strong>smykové komponenty</strong> posunuje změna <span class="math inline">u_x(y)</span> svislou hranu o úhel <span class="math inline">\alpha</span>, takže platí <span class="math inline">\frac{\partial u_x}{\partial y} = \tan\alpha \approx \alpha</span>.</p>
+<p>Všechny první derivace posunutí skládáme do <strong>tenzoru gradientu posunutí</strong>:</p>
+<p><span class="math display">(\nabla\vec{u})_{ij} = \frac{\partial u_i}{\partial x_j}</span></p>
+<p>Tuto matici lze jednoznačně rozložit na symetrickou část (čistá deformace) a antisymetrickou část (infinitesimální rotace jako tuhé těleso). Protože samotné pootočení tělesa bez změny tvaru nechceme považovat za deformaci, provádíme symetrizaci:</p>
+<div class="definice">
+<p><strong>Tenzor malých deformací a tenzor rotace.</strong> - Symetrický <strong>tenzor malých deformací</strong> (<span class="math inline">\varepsilon_{ij} = \varepsilon_{ji}</span>): <span class="math display">\varepsilon_{ij} = \frac{1}{2}\left(\frac{\partial u_i}{\partial x_j} + \frac{\partial u_j}{\partial x_i}\right)</span> - Antisymetrický <strong>tenzor rotace</strong>: <span class="math display">\Omega_{ij} = \frac{\partial u_i}{\partial x_j} - \frac{\partial u_j}{\partial x_i}</span> (V některých učebnicích se zavádí s faktorem <span class="math inline">\frac{1}{2}</span>.) Příslušný vektor rotace souvisí s rotací pole posunutí: <span class="math display">\Omega_i = \sum_{j,k} \epsilon_{ijk}\,\frac{\partial u_k}{\partial x_j} = (\nabla \times \vec{u})_i</span></p>
+</div>
+<div class="poznamka">
+<p>V rukopise na str. 48 je pořadí indexů u vektoru rotace zapsáno jako <span class="math inline">\Omega_i = \sum_{jk} \epsilon_{ijk}\frac{\partial u_j}{\partial x_k}</span>, což se od standardního značení <span class="math inline">(\nabla\times\vec{u})_i</span> liší pouze celkovým znaménkem.</p>
+</div>
+<p>Obecně tenzor <span class="math inline">\varepsilon_{ij}(\vec{r})</span> závisí na poloze. Pokud je <span class="math inline">\varepsilon_{ij}</span> konstantní v celém tělese (tedy <span class="math inline">u_k = \sum_i \varepsilon_{ki} r_i</span>), mluvíme o <strong>homogenní deformaci</strong>.</p>
+<p>Časovou derivací tenzoru deformace dostáváme <strong>tenzor rychlosti deformace</strong> (významný zejména v mechanice tekutin):</p>
+<p><span class="math display">D_{ij} = \frac{\partial \varepsilon_{ij}}{\partial t} = \frac{1}{2}\left(\frac{\partial v_i}{\partial x_j} + \frac{\partial v_j}{\partial x_i}\right)</span></p>
+<hr />
+<p><span class="page-ref">str. 49</span></p>
+<h2 id="pohybová-rovnice-kontinua">Pohybová rovnice kontinua</h2>
+<p>Vyřízněme uvnitř kontinua malý kvádr o hranách <span class="math inline">\mathrm{d}x, \mathrm{d}y, \mathrm{d}z</span> a objemu <span class="math inline">\mathrm{d}V = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z</span>. Kromě povrchových napětí na něj působí objemová síla o hustotě <span class="math inline">\vec{G}</span>. Výsledná síla ve směru osy <span class="math inline">x</span> je dána rozdíly napětí na protilehlých stěnách plus objemovou silou:</p>
+<p><span class="math display">\begin{aligned}
+F_x &amp;= \left[\sigma_{xx}(\mathrm{d}x) - \sigma_{xx}(0)\right]\mathrm{d}y\,\mathrm{d}z \\
+    &amp;\quad + \left[\sigma_{yx}(\mathrm{d}y) - \sigma_{yx}(0)\right]\mathrm{d}x\,\mathrm{d}z \\
+    &amp;\quad + \left[\sigma_{zx}(\mathrm{d}z) - \sigma_{zx}(0)\right]\mathrm{d}x\,\mathrm{d}y \\
+    &amp;\quad + G_x\,\mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z
+\end{aligned}</span></p>
+<p>Po vydělení objemem <span class="math inline">\mathrm{d}V</span> a přechodu k limitě dostáváme hustotu síly:</p>
+<p><span class="math display">\frac{1}{\mathrm{d}V} F_x = \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{yx}}{\partial y} + \frac{\partial \sigma_{zx}}{\partial z} + G_x</span></p>
+<p>Obecně pro libovolnou složku <span class="math inline">i</span> (s využitím symetrie <span class="math inline">\sigma_{ik} = \sigma_{ki}</span>):</p>
+<p><span class="math display">\frac{1}{\mathrm{d}V} F_i = \sum_k \frac{\partial \sigma_{ik}}{\partial x_k} + G_i</span></p>
+<div class="veta">
+<p><strong>Rovnice rovnováhy a pohybová rovnice kontinua.</strong> - Ve <strong>statické rovnováze</strong> (<span class="math inline">\vec{F} = 0</span>) platí: <span class="math display">\sum_k \frac{\partial \sigma_{ik}}{\partial x_k} + G_i = 0 \qquad \forall i</span> - Pro <strong>časový průběh deformace</strong> (Newtonův 2. zákon <span class="math inline">\mathrm{d}m\,\frac{\partial^2 u_i}{\partial t^2} = F_i</span>, vydělený objemem <span class="math inline">\mathrm{d}V</span>): <span class="math display">\rho\,\frac{\partial^2 u_i}{\partial t^2} = \sum_k \frac{\partial \sigma_{ik}}{\partial x_k} + G_i</span> Aby deformace nerostla do nekonečna, musí ji zastavit vnitřní reakce materiálu — například pružnost. Úlohu uzavírají <strong>okrajové podmínky</strong>, tj. předepsané hodnoty napětí <span class="math inline">\sigma_{ij}</span> (nebo posunutí) na povrchu tělesa.</p>
+</div>
+<h2 id="hookeův-zákon-a-materiálové-konstanty">Hookeův zákon a materiálové konstanty</h2>
+<p>Pro jednoosý tah (nebo tlak) tyče původní délky <span class="math inline">l_0</span> a průřezu <span class="math inline">S</span> působí normálové napětí <span class="math inline">\sigma_n = \frac{F}{S}</span> (v tahu <span class="math inline">\sigma_n &gt; 0</span>, v tlaku <span class="math inline">\sigma_n &lt; 0</span>). Pro <strong>malé, vratné (elastické) deformace</strong> platí <strong>Hookeův zákon</strong>:</p>
+<p><span class="math display">\varepsilon = \frac{l - l_0}{l_0} = \frac{\sigma_n}{E}</span></p>
+<p>kde konstanta <span class="math inline">E</span> je <strong>Youngův modul</strong> (modul pružnosti v tahu).</p>
+<p>Pro větší, ale stále elastické deformace (logaritmická deformace) lze uvažovat diferenciální tvar:</p>
+<p><span class="math display">\frac{\mathrm{d}l}{l} = k\,\mathrm{d}\sigma_n \implies \ln\!\left(\frac{l}{l_0}\right) = k\,\sigma_n \implies l = l_0\,\mathrm{e}^{k\sigma_n} \approx l_0 + l_0 k\sigma_n + \mathcal{O}(k\sigma_n)^2</span></p>
+<p>Odtud pro malé deformace opět plyne <span class="math inline">\frac{l - l_0}{l_0} \approx k\,\sigma_n</span>, kde <span class="math inline">k = \frac{1}{E}</span> se nazývá <strong>poddajnost</strong>.</p>
+<h3 id="příčná-kontrakce-a-poissonův-poměr">Příčná kontrakce a Poissonův poměr</h3>
+<p>Při protažení tyče v jednom směru dochází k jejímu zúžení ve směrech kolmých (a při stlačení naopak k rozšíření). Pro původní příčný rozměr <span class="math inline">a_0</span> a nový rozměr <span class="math inline">a</span> definujeme příčnou deformaci:</p>
+<p><span class="math display">\eta = \frac{a_0 - a}{a_0} = \frac{1}{\mu_p E}\,\sigma_n \qquad \Longleftrightarrow \qquad \varepsilon_{yy} = -\frac{\nu}{E}\,\sigma_{xx}</span></p>
+<p>Dvojice základních materiálových konstant pro izotropní látku je buď <span class="math inline">(E, \mu_p)</span>, nebo častěji <span class="math inline">(E, \nu)</span>, kde:</p>
+<ul>
+<li><span class="math inline">\mu_p</span> je <strong>Poissonova konstanta</strong>,</li>
+<li><span class="math inline">\nu = \dfrac{1}{\mu_p}</span> je <strong>Poissonův poměr</strong>.</li>
+</ul>
+<hr />
+<p><span class="page-ref">str. 50</span></p>
+<h3 id="izotropně-stlačovaný-kvádr-hydrostatické-namáhání">Izotropně stlačovaný kvádr (hydrostatické namáhání)</h3>
+<p>Uvažujme kvádr o hranách <span class="math inline">a_0, b_0, c_0</span> vystavený ze všech stran stejnému tlakovému napětí o velikosti <span class="math inline">\sigma_n = P</span>. Označme podélné zkrácení <span class="math inline">\varepsilon = \frac{l_0 - l}{l_0} = \frac{\sigma_n}{E}</span> a příčné rozšíření <span class="math inline">\eta = \frac{a - a_0}{a_0} = \frac{\sigma_n}{\mu_p E}</span>.</p>
+<p>Jednotlivé účinky podél os dávají:</p>
+<ul>
+<li>podél osy <span class="math inline">x</span>: <span class="math inline">a = a_0(1 - \varepsilon)</span>,</li>
+<li>podél osy <span class="math inline">y</span>: <span class="math inline">a = a_0(1 + \eta)</span>, <span class="math inline">b = b_0(1 + \eta)</span>,</li>
+<li>podél osy <span class="math inline">z</span>: <span class="math inline">c = c_0(1 + \eta)</span>.</li>
+</ul>
+<p>Superpozicí pro malé <span class="math inline">\varepsilon, \eta</span> (zanedbáním členů vyššího řádu) dostaneme změnu hrany <span class="math inline">a</span> (a analogicky <span class="math inline">b, c</span>):</p>
+<p><span class="math display">a = a_0(1 - \varepsilon)(1 + \eta)^2 \approx a_0(1 - \varepsilon + 2\eta)</span></p>
+<p>Nový objem kvádru je tedy:</p>
+<p><span class="math display">V = a_0 b_0 c_0 (1 - \varepsilon + 2\eta)^3 \approx V_0\left[1 - 3(\varepsilon - 2\eta)\right]</span></p>
+<p>Relativní změna objemu vychází:</p>
+<p><span class="math display">\frac{\Delta V}{V_0} = \frac{V - V_0}{V_0} = -3(\varepsilon - 2\eta) = -3\left(\frac{1}{E} - \frac{2}{\mu_p E}\right)\sigma_n = -\frac{3(\mu_p - 2)}{\mu_p E}\,\sigma_n</span></p>
+<div class="definice">
+<p><strong>Objemová stlačitelnost a objemový modul pružnosti.</strong> - <strong>Objemová stlačitelnost</strong> <span class="math inline">\varkappa</span>: <span class="math display">\varkappa = -\frac{\Delta V}{V_0\,\sigma_n} = 3\,\frac{\mu_p - 2}{\mu_p E} = \frac{3(1 - 2\nu)}{E}</span> - <strong>Objemový modul pružnosti</strong> <span class="math inline">K</span>: <span class="math display">K = \frac{1}{\varkappa} = \frac{E}{3(1 - 2\nu)}</span></p>
+<p>Pro <span class="math inline">\nu = \frac{1}{2}</span> vychází <span class="math inline">\varkappa = 0</span> — těleso se chová jako <strong>nestlačitelné</strong>.</p>
+</div>
+<p>Obecně platí pro normálovou deformaci podél osy <span class="math inline">x</span> v trojosém napětí:</p>
+<p><span class="math display">\frac{a - a_0}{a_0} = \frac{\sigma_{xx}}{E} - \frac{\nu}{E}(\sigma_{yy} + \sigma_{zz})</span></p>
+<p>Pro hydrostatický tlak <span class="math inline">\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = -P</span> to dává <span class="math inline">\frac{a - a_0}{a_0} = -\frac{P}{E}(1 - 2\nu)</span>.</p>
+<h3 id="deformace-ve-smyku">Deformace ve smyku</h3>
+<p>Působí-li na horní podstavu krychle o obsahu <span class="math inline">S</span> tečná síla <span class="math inline">F_t</span>, vyvolá smykové napětí <span class="math inline">\sigma_t = \frac{F_t}{S}</span>, které zkosí krychli o malý úhel <span class="math inline">\alpha</span>:</p>
+<p><span class="math display">\alpha = \frac{1}{G}\,\sigma_t</span></p>
+<p>kde <span class="math inline">G</span> je <strong>modul pružnosti ve smyku</strong> (modul tuhosti). U izotropního tělesa není <span class="math inline">G</span> nezávislou konstantou — souvisí s <span class="math inline">E</span> a <span class="math inline">\nu</span> vztahem:</p>
+<p><span class="math display">G = \frac{E}{2(1 + \nu)}</span></p>
+<p>Pro běžné materiály platí meze <span class="math inline">0 \le \nu \le \frac{1}{2}</span> (pozn.: v rukopise je omylem otočená nerovnost <span class="math inline">0 \ge \nu \ge \frac{1}{2}</span>), z čehož plyne:</p>
+<p><span class="math display">\frac{E}{3} \le G \le \frac{E}{2}</span></p>
+<table>
+<colgroup>
+<col style="width: 15%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th>Materiál</th>
+<th style="text-align: right;"><span class="math inline">E</span> [GPa]</th>
+<th style="text-align: right;"><span class="math inline">G</span> [GPa]</th>
+<th style="text-align: right;"><span class="math inline">\nu</span></th>
+<th style="text-align: right;"><span class="math inline">\varkappa</span> [<span class="math inline">\mathrm{Pa}^{-1}</span>]</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hliník (Al)</td>
+<td style="text-align: right;"><span class="math inline">72</span></td>
+<td style="text-align: right;"><span class="math inline">27</span></td>
+<td style="text-align: right;"><span class="math inline">0{,}34</span></td>
+<td style="text-align: right;"><span class="math inline">1{,}3 \times 10^{-11}</span></td>
+</tr>
+<tr>
+<td>Železo (Fe)</td>
+<td style="text-align: right;"><span class="math inline">210</span></td>
+<td style="text-align: right;"><span class="math inline">78</span></td>
+<td style="text-align: right;"><span class="math inline">0{,}28</span></td>
+<td style="text-align: right;"><span class="math inline">6{,}3 \times 10^{-12}</span></td>
+</tr>
+</tbody>
+</table>
+<div class="poznamka">
+<p>U hodnot stlačitelnosti <span class="math inline">\varkappa</span> v tabulce na str. 50 je v rukopise hůře čitelný exponent (připomíná <span class="math inline">-7</span>); přímým výpočtem ze vzorce <span class="math inline">\varkappa = \frac{3(1-2\nu)}{E}</span> vychází pro Al <span class="math inline">1{,}33 \times 10^{-11}\ \mathrm{Pa}^{-1}</span> a pro Fe <span class="math inline">6{,}29 \times 10^{-12}\ \mathrm{Pa}^{-1}</span>.</p>
+</div>
+<hr />
+<p><span class="page-ref">str. 51</span></p>
+<h3 id="zobecněný-hookeův-zákon">Zobecněný Hookeův zákon</h3>
+<p>Nejobecnější lineární vztah mezi tenzorem napětí a tenzorem malých deformací má tvar:</p>
+<p><span class="math display">\sigma_{ij} = \sum_{k,l} C_{ijkl}\,\varepsilon_{kl}</span></p>
+<p>Tenzor elastických konstant (tuhosti) <span class="math inline">C_{ijkl}</span> má obecně <span class="math inline">3^4 = 81</span> složek. Využitím symetrie <span class="math inline">\sigma_{ij}</span> a <span class="math inline">\varepsilon_{ij}</span>, existence elastické potenciální energie a krystalové symetrie se počet nezávislých složek výrazně snižuje:</p>
+<ul>
+<li>triklinická krystalová soustava <span class="math inline">\Rightarrow</span> <span class="math inline">21</span> složek,</li>
+<li>kubická krystalová soustava <span class="math inline">\Rightarrow</span> <span class="math inline">3</span> složky,</li>
+<li><strong>izotropní těleso</strong> <span class="math inline">\Rightarrow</span> pouze <span class="math inline">2</span> nezávislé složky.</li>
+</ul>
+<p>Pro izotropní těleso zapisujeme zobecněný Hookeův zákon pomocí <strong>Lamého koeficientů</strong> <span class="math inline">\lambda</span> a <span class="math inline">\mu</span>:</p>
+<p><span class="math display">\sigma_{ij} = \lambda\,\delta_{ij}\,\varepsilon_I + 2\mu\,\varepsilon_{ij}</span></p>
+<p>kde <span class="math inline">\varepsilon_I = \mathrm{Tr}\,\varepsilon_{ij} = \sum_k \varepsilon_{kk}</span> je první invariant (stopa) tenzoru deformace (fyzikálně vyjadřuje relativní změnu objemu <span class="math inline">\frac{\Delta V}{V_0}</span>).</p>
+<p>Vyjádření Lamého koeficientů pomocí <span class="math inline">G</span> a <span class="math inline">E</span>:</p>
+<p><span class="math display">\sigma_{ij} = \underbrace{\frac{G(E - 2G)}{3G - E}}_{\lambda}\,\delta_{ij}\,\varepsilon_I + 2\underbrace{G}_{\mu}\,\varepsilon_{ij}</span></p>
+<h3 id="deformační-křivka-tahový-diagram">Deformační křivka (tahový diagram)</h3>
+<p>Závislost normálového napětí <span class="math inline">\sigma_{xx} = \frac{F}{S}</span> na relativním prodloužení <span class="math inline">\varepsilon = \frac{l - l_0}{l_0}</span> vykazuje několik charakteristických oblastí:</p>
+<ol type="1">
+<li><strong>Oblast elastické deformace</strong> — až po <strong>mez úměrnosti</strong> platí lineární Hookeův zákon; deformace je plně vratná.</li>
+<li><strong>Mez pružnosti</strong> — maximální napětí, po jehož odlehčení se těleso ještě zcela vrátí do původního tvaru (i když závislost už nemusí být přesně lineární).</li>
+<li><strong>Oblast plastické deformace</strong> — dochází k trvalé změně tvaru.</li>
+<li><strong>Mez pevnosti</strong> — maximální napětí, které těleso snese před přetržením.</li>
+</ol>
+<figure class="diagram">
+<svg viewBox="0 0 640 245" width="640" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Deformační křivka a disipace energie při plastické deformaci">
+<defs> <marker id="arr-diag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor"/></marker> <pattern id="hatch" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--diagram-accent2)" stroke-width="1.2" stroke-opacity="0.55"/></pattern> </defs> <!-- Left: Stress-strain curve --> <g transform="translate(30,15)"> <text x="140" y="12" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Tahový diagram (σₓₓ – ε)</text> <!-- Axes --> <line x1="35" y1="190" x2="290" y2="190" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-diag)"/> <line x1="35" y1="190" x2="35" y2="26" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-diag)"/> <text x="294" y="194" font-size="12" font-style="italic" fill="currentColor">ε</text> <text x="16" y="34" font-size="12" font-style="italic" fill="currentColor">σₓₓ</text> <!-- Curve --> <path d="M 35,190 L 95,88 Q 108,68 122,63 Q 158,52 205,46 Q 225,44 238,52" fill="none" stroke="var(--diagram-accent)" stroke-width="2.4"/> <!-- Rupture cross --> <circle cx="238" cy="52" r="3.5" fill="var(--diagram-accent2)"/> <text x="245" y="49" font-size="10.5" fill="var(--diagram-accent2)">přetržení</text> <!-- Guide lines --> <line x1="95" y1="88" x2="95" y2="190" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3 3"/> <line x1="35" y1="88" x2="95" y2="88" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3 3"/> <line x1="35" y1="63" x2="122" y2="63" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3 3"/> <line x1="35" y1="46" x2="205" y2="46" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3 3"/> <!-- Labels --> <circle cx="95" cy="88" r="3" fill="var(--diagram-stroke)"/> <text x="103" y="96" font-size="10" fill="currentColor">mez úměrnosti</text> <circle cx="122" cy="63" r="3" fill="var(--diagram-stroke)"/> <text x="128" y="74" font-size="10" fill="currentColor">mez pružnosti</text> <circle cx="205" cy="46" r="3" fill="var(--diagram-stroke)"/> <text x="166" y="37" font-size="10" fill="currentColor">mez pevnosti</text> <!-- Brackets/annotations --> <text x="65" y="208" text-anchor="middle" font-size="10" fill="var(--diagram-accent)">elastická</text> <text x="175" y="208" text-anchor="middle" font-size="10" fill="var(--diagram-accent2)">plastická deformace</text> <line x1="37" y1="196" x2="93" y2="196" stroke="var(--diagram-accent)" stroke-width="1.5"/> <line x1="122" y1="196" x2="238" y2="196" stroke="var(--diagram-accent2)" stroke-width="1.5"/> </g> <!-- Right: Work / dissipation --> <g transform="translate(360,15)"> <text x="125" y="12" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">Práce a disipace energie</text> <line x1="35" y1="190" x2="245" y2="190" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-diag)"/> <line x1="35" y1="190" x2="35" y2="26" stroke="currentColor" stroke-width="1.4" marker-end="url(#arr-diag)"/> <text x="249" y="194" font-size="12" font-style="italic" fill="currentColor">l</text> <text x="22" y="34" font-size="12" font-style="italic" fill="currentColor">F</text> <!-- Shaded dissipated area --> <path d="M 35,190 L 85,102 Q 110,64 175,54 L 118,190 Z" fill="url(#hatch)" stroke="none"/> <!-- Loading curve --> <path d="M 35,190 L 85,102 Q 110,64 175,54" fill="none" stroke="var(--diagram-accent)" stroke-width="2.2"/> <!-- Unloading curve --> <line x1="175" y1="54" x2="118" y2="190" stroke="var(--diagram-accent2)" stroke-width="2" stroke-dasharray="5 3"/> <text x="115" y="122" font-size="10.5" fill="var(--diagram-accent2)" font-weight="600">disipovaná</text> <text x="122" y="135" font-size="10.5" fill="var(--diagram-accent2)" font-weight="600">energie</text> <text x="118" y="208" text-anchor="middle" font-size="10" fill="currentColor">trvalá deformace</text> <text x="175" y="208" text-anchor="middle" font-size="10" fill="var(--diagram-muted)">Δl</text> <line x1="175" y1="54" x2="175" y2="190" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="2 3"/> </g>
+</svg>
+<figcaption>
+Tahový diagram s vyznačenými charakteristickými mezemi (vlevo) a plocha představující energii disipovanou při cyklu zatížení a odlehčení s plastickou deformací (vpravo).
+</figcaption>
+</figure>
+<p><strong>Práce při deformaci a odlehčení</strong> na cyklu <span class="math inline">0 \to \Delta l \to 0</span>:</p>
+<p><span class="math display">W = \int_0^{\Delta l} F\,\mathrm{d}l + \int_{\Delta l}^0 F\,\mathrm{d}l</span></p>
+<p>U čistě elastické deformace je tato práce nulová. Při plastické deformaci (nebo u <strong>gumičky vlivem vnitřního tření</strong>, kde vzniká elastická hysterezní smyčka) zůstává plocha uzavřená mezi křivkami zatížení a odlehčení rovna energii disipované v materiálu.</p>
+<p>Základní úloha teorie pružnosti tedy zní: najít taková pole <span class="math inline">\sigma_{ij}(\vec{r})</span> a <span class="math inline">\varepsilon_{ij}(\vec{r})</span>, aby bylo těleso v rovnováze a zároveň byly splněny materiálové vztahy a okrajové podmínky.</p>
+<hr />
+<p><span class="page-ref">str. 52</span></p>
+<h2 id="příklady">Příklady</h2>
+<div class="priklad">
+<p><strong>Příklad 1: Nepružné srážky.</strong></p>
+<p>Uvažujme srážku dvou těles <span class="math inline">A</span> a <span class="math inline">B</span>. Bez vnějších sil se vždy zachovává celková hybnost: <span class="math display">\vec{p}_A^i + \vec{p}_B^i = \vec{p}_A^f + \vec{p}_B^f</span> (u dokonale nepružné srážky je pravá strana rovna <span class="math inline">\vec{p}_{A+B}^f</span>).</p>
+<ul>
+<li>Při <strong>dokonale pružné srážce</strong> se zachovává i mechanická energie: <span class="math display">\frac{(p_A^i)^2}{2m_A} + \frac{(p_B^i)^2}{2m_B} = \frac{(p_A^f)^2}{2m_A} + \frac{(p_B^f)^2}{2m_B} \quad \left(+\,\tfrac{1}{2} I_{kl}^A \omega_k^{Ai}\omega_l^{Ai} + \dots\right)</span></li>
+<li><strong>Obecně</strong> platí: <span class="math display">E^i = E^f + E^D</span> kde <span class="math inline">E^D</span> je energie disipovaná neelastickou deformací těles.</li>
+</ul>
+</div>
+<div class="priklad">
+<p><strong>Příklad 2: Jednoosý tah válcové tyče.</strong></p>
+<p>Uvažujme svislou válcovou tyč orientovanou podél osy <span class="math inline">x</span>, zatíženou na horní podstavě (s normálou <span class="math inline">\vec{\nu} = (1, 0, 0)</span>) silou <span class="math inline">F</span> (napětí <span class="math inline">F/S</span>). Objemovou sílu (tíhu) zanedbáváme: <span class="math inline">G_i = 0</span>.</p>
+<ol type="1">
+<li><strong>Rovnováha:</strong> <span class="math inline">\sum_j \frac{\partial \sigma_{ij}}{\partial x_j} = 0</span>. Hledáme homogenní řešení <span class="math inline">\sigma_{ij} = \mathrm{konst.}</span> všude.</li>
+<li><strong>Okrajové podmínky:</strong>
+<ul>
+<li>Horní stěna, <span class="math inline">\vec{\nu} = (1, 0, 0)</span>: <span class="math inline">\sigma_{xx} = \frac{F}{S}</span>.</li>
+<li>Dolní řez (průřez), <span class="math inline">\vec{\nu} = (-1, 0, 0)</span>: vnější síla <span class="math inline">-\frac{F}{S} = \sigma_{xx}\cdot(-1) \implies \sigma_{xx} = \frac{F}{S}</span> (kompatibilní s <span class="math inline">\sigma_{xx} = \mathrm{konst.}</span>).</li>
+<li>Volný plášť válce, <span class="math inline">\vec{\nu} = (0, \nu_y, \nu_z)</span>: musí platit <span class="math inline">\sum_j \sigma_{ij}\nu_j = 0</span>:
+<ul>
+<li>pro <span class="math inline">(0, 1, 0) \implies \sigma_{yy} = 0</span> (a <span class="math inline">\sigma_{xy} = \sigma_{zy} = 0</span>),</li>
+<li>pro <span class="math inline">(0, 0, 1) \implies \sigma_{zz} = 0</span> (a <span class="math inline">\sigma_{xz} = \sigma_{yz} = 0</span>),</li>
+<li>pro <span class="math inline">(0, \frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}) \implies \sigma_{yz} = 0</span>.</li>
+</ul></li>
+</ul></li>
+<li><strong>Deformace</strong> (z Lamého tvaru Hookeova zákona <span class="math inline">\sigma_{ij} = \lambda\delta_{ij}\varepsilon_I + 2\mu\varepsilon_{ij}</span>):
+<ul>
+<li>Pro mimodiagonální prvky (<span class="math inline">i \ne j</span>): <span class="math inline">0 = 2\mu\varepsilon_{ij} \implies \varepsilon_{ij} = 0</span>.</li>
+<li>Pro diagonální prvky: <span class="math display">\sigma_{xx} = \lambda\varepsilon_I + 2\mu\varepsilon_{xx}, \qquad 0 = \lambda\varepsilon_I + 2\mu\varepsilon_{yy}, \qquad 0 = \lambda\varepsilon_I + 2\mu\varepsilon_{zz}</span></li>
+<li>Sečtením všech tří rovnic získáme stopu tenzoru deformace: <span class="math display">\sigma_{xx} = (3\lambda + 2\mu)\varepsilon_I \implies \varepsilon_I = \frac{\sigma_{xx}}{3\lambda + 2\mu}</span></li>
+<li>Dosazením zpět do první rovnice: <span class="math display">\sigma_{xx}\underbrace{\left(1 - \frac{\lambda}{3\lambda + 2\mu}\right)}_{\frac{2(\lambda + \mu)}{3\lambda + 2\mu}} = 2\mu\varepsilon_{xx} \implies \sigma_{xx} = \frac{F}{S} = \frac{\mu(3\lambda + 2\mu)}{\lambda + \mu}\,\varepsilon_{xx}</span></li>
+<li>Odtud okamžitě vidíme vyjádření Youngova modulu pomocí Lamého koeficientů: <span class="math display">E = \frac{\mu(3\lambda + 2\mu)}{\lambda + \mu}</span></li>
+<li>Příčné složky deformace jsou: <span class="math display">\varepsilon_{yy} = \varepsilon_{zz} = -\frac{\lambda}{2\mu}\,\varepsilon_I = -\frac{\lambda}{2\mu(3\lambda + 2\mu)}\,\sigma_{xx}</span></li>
+</ul></li>
+</ol>
+</div>
+<hr />
+<p><span class="page-ref">str. 53 (1)</span></p>
+<p>Dosazením <span class="math inline">\sigma_{xx} = E\varepsilon_{xx}</span> do výrazů z předchozího příkladu dostáváme přehledné vztahy pro jednoosý tah:</p>
+<p><span class="math display">\varepsilon_{xx} = \frac{\sigma_{xx}}{E}, \qquad \varepsilon_I = \frac{\mu}{\lambda + \mu}\,\varepsilon_{xx}</span></p>
+<p><span class="math display">\varepsilon_{yy} = \varepsilon_{zz} = -\frac{\lambda}{2(\lambda + \mu)}\,\varepsilon_{xx} = -\frac{\nu}{E}\,\sigma_{xx}</span></p>
+<h3 id="vektor-posunutí-při-homogenní-deformaci">Vektor posunutí při homogenní deformaci</h3>
+<p>Pro homogenní diagonální deformaci platí <span class="math inline">u_i = \varepsilon_{ik} x_k</span> (což přímo splňuje <span class="math inline">\varepsilon_{ii} = \frac{\partial u_i}{\partial x_i}</span>). V našem případě jednoosého tahu podél osy <span class="math inline">x</span> má pole posunutí tvar:</p>
+<p><span class="math display">u_x = \frac{\sigma_{xx}}{E}\,x, \qquad u_y = \varepsilon_{yy}\,y = -\frac{\nu}{E}\,\sigma_{xx}\,y, \qquad u_z = \varepsilon_{zz}\,z = -\frac{\nu}{E}\,\sigma_{xx}\,z</span></p>
+<p><em>(Pozn.: v rukopise je na str. 53 (1) u složky <span class="math inline">u_y</span> přepsaná souřadnice <span class="math inline">z</span> místo <span class="math inline">y</span>.)</em></p>
+
+        <nav class="chapter-pager" aria-label="Navigace mezi kapitolami">
+          <a class="pager-card prev" href="kapitola-08-tuhe-teleso.html"><span class="pager-label">← Předchozí kapitola</span><span class="pager-title">8. Soustava částic a tuhé těleso</span></a>
+          <a class="pager-card next" href="kapitola-10-tekutiny.html"><span class="pager-label">Další kapitola →</span><span class="pager-title">10. Mechanika tekutin</span></a>
+        </nav>
+      </article>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+    <aside class="toc-aside" aria-label="Na této stránce">
+      <div class="toc-title">Na této stránce</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>

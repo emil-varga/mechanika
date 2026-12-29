@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mechanika a kontinuum (NAFY001) – Přednáškové poznámky</title>
+  <meta name="description" content="Přednáškové poznámky k předmětu Mechanika a kontinuum (NAFY001) na MFF UK v češtině.">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout no-toc">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class="active"><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class=""><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class=""><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class=""><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class=""><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class=""><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class=""><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class=""><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class=""><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <div class="content">
+        <section class="hero">
+          <div class="hero-kicker">NAFY001 · Univerzita Karlova, MFF</div>
+          <h1>Mechanika a kontinuum</h1>
+          <p class="hero-lead">Přednáškové poznámky ke klasické mechanice hmotného bodu, soustavy částic, tuhého tělesa, pružnosti, mechaniky tekutin a vlnění. Všechny kapitoly jsou přepsány a přeloženy do češtiny z původních ručně psaných poznámek a doplněny interaktivními ilustracemi.</p>
+          <p class="hero-meta">Přednášející: <strong>Emil Varga</strong> · <code>emil.varga@matfyz.cuni.cz</code> · Akademický rok 2026/2027</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="kapitola-01-uvod-veliciny.html">Začít číst od 1. kapitoly →</a>
+            <a class="btn" href="mechanika_poznamky.pdf" download>↓ Stáhnout skeny poznámek PDF (26.6 MB, 67 stran)</a>
+          </div>
+        </section>
+
+        <h2>Obsah kapitol</h2>
+        <div class="chapter-grid">
+          <a class="chapter-card" href="kapitola-01-uvod-veliciny.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 1</span><span>str. 1–3</span></div><div class="chapter-card-title">Úvod a fyzikální veličiny</div><div class="chapter-card-desc">Vědecká metoda, rozdělení fyziky, veličiny a jednotky SI, rozměrová analýza a odhady řádů.</div></a>
+          <a class="chapter-card" href="kapitola-02-vektory-souradnice.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 2</span><span>str. 4–6</span></div><div class="chapter-card-title">Vektory a souřadnicové soustavy</div><div class="chapter-card-desc">Kartézské, cylindrické a sférické souřadnice, Kroneckerův a Levi-Civitův symbol, rotace a transformace souřadnic.</div><div class="chapter-card-nbs">📓 1 interaktivní notebook</div></a>
+          <a class="chapter-card" href="kapitola-03-kinematika.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 3</span><span>str. 7–9</span></div><div class="chapter-card-title">Kinematika hmotného bodu</div><div class="chapter-card-desc">Trajektorie, rychlost a zrychlení, tečná a normálová složka, pohyb po kružnici, polární souřadnice a plošná rychlost.</div><div class="chapter-card-nbs">📓 2 interaktivní notebooky</div></a>
+          <a class="chapter-card" href="kapitola-04-dynamika.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 4</span><span>str. 10–14</span></div><div class="chapter-card-title">Dynamika a neinerciální soustavy</div><div class="chapter-card-desc">Newtonovy pohybové zákony, inerciální a rotující soustavy, Coriolisova a odstředivá síla, moment síly a hybnosti.</div><div class="chapter-card-nbs">📓 3 interaktivní notebooky</div></a>
+          <a class="chapter-card" href="kapitola-05-energie-srazky.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 5</span><span>str. 15–17 + dodatky</span></div><div class="chapter-card-title">Práce, energie, srážky a disipace</div><div class="chapter-card-desc">Práce a kinetická energie, konzervativní pole a potenciál, srážky, nekonzervativní síly, tření a odpor prostředí.</div><div class="chapter-card-nbs">📓 2 interaktivní notebooky</div></a>
+          <a class="chapter-card" href="kapitola-06-gravitace-centralni-pole.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 6</span><span>str. 18–24</span></div><div class="chapter-card-title">Gravitace a pohyb v centrálním poli</div><div class="chapter-card-desc">Newtonův gravitační zákon, Cavendishův experiment, centrální pole, Keplerovy zákony, kuželosečky, kosmické rychlosti a slapové jevy.</div><div class="chapter-card-nbs">📓 2 interaktivní notebooky</div></a>
+          <a class="chapter-card" href="kapitola-07-kmitani.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 7</span><span>str. 25–34</span></div><div class="chapter-card-title">Kmitání a spřažené oscilátory</div><div class="chapter-card-desc">Úloha dvou těles, malé kmity, harmonický oscilátor, tlumené a buzené kmity, rezonance, spřažené oscilátory a normální módy.</div><div class="chapter-card-nbs">📓 3 interaktivní notebooky</div></a>
+          <a class="chapter-card" href="kapitola-08-tuhe-teleso.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 8</span><span>str. 35–46</span></div><div class="chapter-card-title">Soustava částic a tuhé těleso</div><div class="chapter-card-desc">Těžiště, Königovy věty, raketová rovnice, moment setrvačnosti, Steinerova věta, tenzor setrvačnosti, Eulerovy rovnice a setrvačník.</div></a>
+          <a class="chapter-card" href="kapitola-09-kontinuum-pruznost.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 9</span><span>str. 47–53 (1)</span></div><div class="chapter-card-title">Mechanika kontinua a pružnost</div><div class="chapter-card-desc">Tenzor napětí a deformace, Hookův zákon, moduly pružnosti, Lamého koeficienty, krut, ohyb a energie pružné deformace.</div></a>
+          <a class="chapter-card" href="kapitola-10-tekutiny.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 10</span><span>str. 53–60</span></div><div class="chapter-card-title">Mechanika tekutin</div><div class="chapter-card-desc">Hydrostatika, Pascalův a Archimedův zákon, rovnice kontinuity, Eulerova a Bernoulliho rovnice, viskozita a Navierovy–Stokesovy rovnice.</div></a>
+          <a class="chapter-card" href="kapitola-11-vlneni.html"><div class="chapter-card-top"><span class="chapter-card-num">Kapitola 11</span><span>str. 61–64</span></div><div class="chapter-card-title">Vlnění a akustika</div><div class="chapter-card-desc">Vlnová rovnice, zvuk a decibely, Dopplerův jev, odraz vlnění, stojaté vlnění na struně a ve vzduchových sloupcích.</div></a>
+        </div>
+
+        <h2>Interaktivní Jupyter notebooky</h2>
+        <p>Součástí repozitáře jsou doprovodné Python/Jupyter notebooky demonstrující numerické simulace a vizualizace k jednotlivým tématům přednášek.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Notebook</th>
+              <th>Téma</th>
+              <th>Související kapitola</th>
+            </tr>
+          </thead>
+          <tbody>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/02_souradnice.ipynb" target="_blank" rel="noopener"><code>02_souradnice.ipynb</code></a></td><td>Cylindrické a sférické souřadnice</td><td><a href="kapitola-02-vektory-souradnice.html">Kap. 2: Vektory a souřadnice</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/03_kinematika.ipynb" target="_blank" rel="noopener"><code>03_kinematika.ipynb</code></a></td><td>Kinematika a trajektorie</td><td><a href="kapitola-03-kinematika.html">Kap. 3: Kinematika</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/04_rotacni_pohyb.ipynb" target="_blank" rel="noopener"><code>04_rotacni_pohyb.ipynb</code></a></td><td>Rotační pohyb</td><td><a href="kapitola-03-kinematika.html">Kap. 3: Kinematika</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/05_numericka_integrace.ipynb" target="_blank" rel="noopener"><code>05_numericka_integrace.ipynb</code></a></td><td>Numerická integrace pohybových rovnic</td><td><a href="kapitola-04-dynamika.html">Kap. 4: Dynamika a neinerciální</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/06_sikmy_vrh_analyticky.ipynb" target="_blank" rel="noopener"><code>06_sikmy_vrh_analyticky.ipynb</code></a></td><td>Šikmý vrh – analytické řešení</td><td><a href="kapitola-04-dynamika.html">Kap. 4: Dynamika a neinerciální</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/07_sikmy_vrh_numericky.ipynb" target="_blank" rel="noopener"><code>07_sikmy_vrh_numericky.ipynb</code></a></td><td>Šikmý vrh – numerické řešení s odporem</td><td><a href="kapitola-04-dynamika.html">Kap. 4: Dynamika a neinerciální</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/08_gradient.ipynb" target="_blank" rel="noopener"><code>08_gradient.ipynb</code></a></td><td>Gradient a potenciální pole</td><td><a href="kapitola-05-energie-srazky.html">Kap. 5: Energie a srážky</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/09_pruzna_zrazka.ipynb" target="_blank" rel="noopener"><code>09_pruzna_zrazka.ipynb</code></a></td><td>Pružná srážka</td><td><a href="kapitola-05-energie-srazky.html">Kap. 5: Energie a srážky</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/10_gravitace.ipynb" target="_blank" rel="noopener"><code>10_gravitace.ipynb</code></a></td><td>Pohyb v gravitačním poli</td><td><a href="kapitola-06-gravitace-centralni-pole.html">Kap. 6: Gravitace a Kepler</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/11_slapove_javy.ipynb" target="_blank" rel="noopener"><code>11_slapove_javy.ipynb</code></a></td><td>Slapové jevy</td><td><a href="kapitola-06-gravitace-centralni-pole.html">Kap. 6: Gravitace a Kepler</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/12_amoniak.ipynb" target="_blank" rel="noopener"><code>12_amoniak.ipynb</code></a></td><td>Dvojitá potenciálová jáma (molekula amoniaku)</td><td><a href="kapitola-07-kmitani.html">Kap. 7: Kmitání a oscilátory</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/13_tlumene_kmity.ipynb" target="_blank" rel="noopener"><code>13_tlumene_kmity.ipynb</code></a></td><td>Tlumené a buzené kmity</td><td><a href="kapitola-07-kmitani.html">Kap. 7: Kmitání a oscilátory</a></td></tr>
+              <tr><td><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/14_Lissajousove_obrazce.ipynb" target="_blank" rel="noopener"><code>14_Lissajousove_obrazce.ipynb</code></a></td><td>Lissajousovy obrazce</td><td><a href="kapitola-07-kmitani.html">Kap. 7: Kmitání a oscilátory</a></td></tr>
+          </tbody>
+        </table>
+
+        <h2>O těchto materiálech</h2>
+        <div class="poznamka">
+          <p><strong>Poznámka k číslování skenů:</strong> V každé kapitole jsou uvedeny odkazy ve tvaru <span class="page-ref">str. 18</span> odpovídající původním číslům v pravém horním rohu ručně psaných poznámek (včetně vložených dodatků <span class="page-ref">Dodatek 17</span>, <span class="page-ref">Dodatek 17-2</span> a obou stran označených číslem <span class="page-ref">str. 53</span>). Skeny byly sjednoceny na rozlišení 200 DPI (formát A4) a sloučeny do jediného souboru <a href="mechanika_poznamky.pdf" download><code>mechanika_poznamky.pdf</code></a>.</p>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

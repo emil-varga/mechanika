@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>4. Dynamika a neinerciální soustavy – Mechanika a kontinuum (NAFY001)</title>
+  <meta name="description" content="Newtonovy pohybové zákony, inerciální a rotující soustavy, Coriolisova a odstředivá síla, moment síly a hybnosti.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class=""><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class=""><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class=""><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class=""><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class="active"><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class=""><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class=""><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class=""><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class=""><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <article class="content">
+        <div class="chapter-meta-bar">
+          <span class="chapter-kicker">Kapitola 4</span>
+          <span class="badge">Skeny: str. 10–14</span>
+          <a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/05_numericka_integrace.ipynb" target="_blank" rel="noopener">Jupyter: Numerická integrace</a><a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/06_sikmy_vrh_analyticky.ipynb" target="_blank" rel="noopener">Jupyter: Šikmý vrh analyticky</a><a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/07_sikmy_vrh_numericky.ipynb" target="_blank" rel="noopener">Jupyter: Šikmý vrh numericky</a>
+        </div>
+        <h1>4. Dynamika a neinerciální soustavy</h1>
+<p><span class="page-ref">str. 10</span></p>
+<p>Dynamika zkoumá příčiny pohybu — tedy vztah mezi působícími silami a změnou pohybového stavu tělesa — a zabývá se také tím, jak se pohybové zákony mění při přechodu mezi různými vztažnými soustavami.</p>
+<h2 id="galileův-princip-relativity-a-inerciální-soustavy">Galileův princip relativity a inerciální soustavy</h2>
+<p>Uvažujme dvě kartézské vztažné soustavy <span class="math inline">S</span> (osy <span class="math inline">x, y, z</span>, počátek <span class="math inline">O</span>) a <span class="math inline">S&#39;</span> (osy <span class="math inline">x&#39;, y&#39;, z&#39;</span>, počátek <span class="math inline">O&#39;</span>), které se vůči sobě posuvně pohybují. Poloha počátku <span class="math inline">O&#39;</span> vůči <span class="math inline">O</span> je dána vektorem <span class="math inline">\vec{R}(t)</span>. V klasické (nerelativistické) mechanice je <strong>čas absolutní</strong>: <span class="math inline">t&#39; = t</span>.</p>
+<figure class="diagram">
+<svg viewBox="0 0 500 220" width="500" height="220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Inerciální soustava S a pohybující se soustava S&#39;, polohové vektory r = R + r&#39;">
+<defs> <marker id="arr4a-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> <marker id="arr4a-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/> </marker> <marker id="arr4a-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/> </marker> <marker id="arr4a-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent3)"/> </marker> </defs> <line x1="85" y1="165" x2="185" y2="165" stroke="var(--diagram-stroke)" stroke-width="1.6" marker-end="url(#arr4a-s)"/> <line x1="85" y1="165" x2="85" y2="68" stroke="var(--diagram-stroke)" stroke-width="1.6" marker-end="url(#arr4a-s)"/> <line x1="85" y1="165" x2="40" y2="205" stroke="var(--diagram-stroke)" stroke-width="1.6" marker-end="url(#arr4a-s)"/> <text x="68" y="182" fill="currentColor" font-size="13" font-style="italic">O</text> <text x="190" y="170" fill="currentColor" font-size="13" font-style="italic">x</text> <text x="72" y="64" fill="currentColor" font-size="13" font-style="italic">y</text> <text x="27" y="210" fill="currentColor" font-size="13" font-style="italic">z</text> <text x="48" y="50" fill="var(--diagram-muted)" font-size="13" font-weight="600">S</text> <line x1="255" y1="115" x2="365" y2="115" stroke="var(--diagram-accent)" stroke-width="1.6" marker-end="url(#arr4a-a)"/> <line x1="255" y1="115" x2="255" y2="28" stroke="var(--diagram-accent)" stroke-width="1.6" marker-end="url(#arr4a-a)"/> <line x1="255" y1="115" x2="215" y2="152" stroke="var(--diagram-accent)" stroke-width="1.6" marker-end="url(#arr4a-a)"/> <text x="237" y="131" fill="var(--diagram-accent)" font-size="13" font-style="italic">O′</text> <text x="370" y="120" fill="var(--diagram-accent)" font-size="13" font-style="italic">x′</text> <text x="240" y="25" fill="var(--diagram-accent)" font-size="13" font-style="italic">y′</text> <text x="202" y="156" fill="var(--diagram-accent)" font-size="13" font-style="italic">z′</text> <text x="218" y="26" fill="var(--diagram-accent)" font-size="13" font-weight="600">S′</text> <line x1="85" y1="165" x2="251" y2="116" stroke="var(--diagram-accent3)" stroke-width="2" marker-end="url(#arr4a-a3)"/> <line x1="85" y1="165" x2="334" y2="48" stroke="var(--diagram-accent2)" stroke-width="2.2" marker-end="url(#arr4a-a2)"/> <line x1="255" y1="115" x2="334" y2="50" stroke="var(--diagram-accent2)" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr4a-a2)"/> <circle cx="338" cy="46" r="4" fill="var(--diagram-accent2)"/> <text x="348" y="47" fill="currentColor" font-size="13" font-style="italic">M</text> <text x="158" y="155" fill="var(--diagram-accent3)" font-size="14" font-style="italic">R⃗</text> <text x="188" y="96" fill="var(--diagram-accent2)" font-size="14" font-style="italic">r⃗</text> <text x="303" y="92" fill="var(--diagram-accent2)" font-size="14" font-style="italic">r⃗′</text> <text x="372" y="55" fill="var(--diagram-muted)" font-size="12">t′ = t</text> <text x="372" y="73" fill="var(--diagram-muted)" font-size="12">r⃗ = R⃗ + r⃗′</text>
+</svg>
+<figcaption>
+Obr. 4.1: Vztažné soustavy <span class="math inline">S</span> a <span class="math inline">S&#39;</span> v relativním posuvném pohybu. Poloha bodu <span class="math inline">M</span> splňuje <span class="math inline">\vec{r} = \vec{R} + \vec{r}&#39;</span>.
+</figcaption>
+</figure>
+<p>Pro polohu, rychlost a zrychlení bodu <span class="math inline">M</span> v obou soustavách platí:</p>
+<p><span class="math display">\begin{aligned}
+\vec{r} &amp;= \vec{R} + \vec{r}&#39;, \\
+\vec{v} &amp;= \vec{u} + \vec{v}&#39;, &amp; \text{kde } \vec{u} &amp;= \frac{\mathrm{d}\vec{R}}{\mathrm{d}t} \text{ je \textbf{unášivá rychlost}}, \\
+\vec{a} &amp;= \vec{a}_u + \vec{a}&#39;, &amp; \text{kde } \vec{a}_u &amp;= \frac{\mathrm{d}^2\vec{R}}{\mathrm{d}t^2} \text{ je \textbf{unášivé zrychlení}}.
+\end{aligned}</span></p>
+<p>Zde <span class="math inline">\vec{v}&#39;</span> a <span class="math inline">\vec{a}&#39;</span> označují relativní rychlost a relativní zrychlení bodu <span class="math inline">M</span> vůči soustavě <span class="math inline">S&#39;</span>.</p>
+<div class="definice">
+<p><strong>Inerciální soustava.</strong> Vztažná soustava, ve které se těleso (hmotný bod), jež s ničím neinteraguje, pohybuje rovnoměrně a přímočaře (nebo zůstává v klidu), se nazývá <strong>inerciální soustava</strong>.</p>
+</div>
+<h2 id="newtonovy-pohybové-zákony">Newtonovy pohybové zákony</h2>
+<div class="veta">
+<p><strong>Newtonův 1. zákon (zákon setrvačnosti).</strong> Inerciální vztažné soustavy existují.</p>
+</div>
+<div class="veta">
+<p><strong>Galileův princip relativity.</strong> Zákony mechaniky jsou stejné ve všech inerciálních vztažných soustavách.</p>
+</div>
+<p>Všechny soustavy <span class="math inline">S</span> spojené s inerciální soustavou <span class="math inline">S&#39;</span> <strong>Galileovou transformací</strong> (<span class="math inline">\vec{u} = \mathrm{d}\vec{R}/\mathrm{d}t = \text{konst.}</span>) jsou tedy rovněž inerciální:</p>
+<p><span class="math display">\begin{aligned}
+\vec{r} &amp;= \vec{r}&#39; + \vec{u} t, \\
+\vec{v} &amp;= \vec{v}&#39; + \vec{u}, \\
+\vec{a} &amp;= \vec{a}&#39;.
+\end{aligned}</span></p>
+<p>(Čas přitom volíme tak, aby v <span class="math inline">t = 0</span> bylo <span class="math inline">\vec{r} = \vec{r}&#39;</span>, i když to obecně není nutné.)</p>
+<p>Pohybový stav hmotného bodu charakterizujeme <strong>hybností</strong> <span class="math inline">\vec{p} = m\vec{v}</span>.</p>
+<div class="veta">
+<p><strong>Newtonův 2. zákon (zákon síly).</strong> Časová změna pohybového stavu je dána působící silou: <span class="math display">\frac{\mathrm{d}\vec{p}}{\mathrm{d}t} = \vec{F}.</span> Pro těleso s <strong>konstantní hmotností</strong> <span class="math inline">m</span> přechází tento zákon na tvar <span class="math display">m\frac{\mathrm{d}\vec{v}}{\mathrm{d}t} = m\vec{a} = \vec{F}.</span></p>
+</div>
+<blockquote>
+<p><strong>Poznámka:</strong> Rozdíl mezi obecným tvarem <span class="math inline">\mathrm{d}\vec{p}/\mathrm{d}t = \vec{F}</span> a zjednodušeným <span class="math inline">m\vec{a} = \vec{F}</span> je zásadní u systémů s proměnnou hmotností — například pro <strong>reaktivní (raketové) pohony</strong>.</p>
+</blockquote>
+<h3 id="aditivnost-hybnosti-a-sil-newtonův-3.-zákon">Aditivnost hybnosti a sil, Newtonův 3. zákon</h3>
+<p><span class="page-ref">str. 11</span></p>
+<p>Jak hybnost <span class="math inline">\vec{p}</span>, tak síla <span class="math inline">\vec{F}</span> jsou <strong>vektorové, aditivní veličiny</strong> — mají velikost, směr a působiště (polohu hmotného bodu).</p>
+<p>Pro soustavu <span class="math inline">N</span> hmotných bodů je <strong>celková hybnost</strong> součtem hybností jednotlivých částic:</p>
+<p><span class="math display">\vec{P} = \sum_{i=1}^{N} \vec{p}_i, \qquad \frac{\mathrm{d}\vec{P}}{\mathrm{d}t} = \sum_{i=1}^{N} \frac{\mathrm{d}\vec{p}_i}{\mathrm{d}t} = \sum_{i=1}^{N} \vec{F}_i.</span></p>
+<p>Síly <span class="math inline">\vec{F}_i</span> působící na <span class="math inline">i</span>-tou částici se skládají z:</p>
+<ul>
+<li><strong>vnějších (externích) sil</strong> <span class="math inline">\vec{F}_i^{\mathrm{EXT}}</span> (např. vnější gravitační nebo elektrické pole),</li>
+<li><strong>vnitřních (vzájemných) sil</strong> <span class="math inline">\vec{F}_{ij}</span>, kterými částice <span class="math inline">j</span> působí na částici <span class="math inline">i</span>.</li>
+</ul>
+<p>Díky aditivnosti sil platí (běžné vektorové sčítání):</p>
+<p><span class="math display">\vec{F}_i = \vec{F}_i^{\mathrm{EXT}} + \sum_{j \neq i} \vec{F}_{ij}.</span></p>
+<p>Dosazením do rovnice pro celkovou hybnost a seskupením vzájemných sil do dvojic dostaneme:</p>
+<p><span class="math display">\frac{\mathrm{d}\vec{P}}{\mathrm{d}t} = \sum_{i=1}^{N} \vec{F}_i^{\mathrm{EXT}} + \sum_{i &lt; j} \bigl(\vec{F}_{ij} + \vec{F}_{ji}\bigr)</span></p>
+<p>(ekvivalentně s <span class="math inline">\frac{1}{2}\sum_{i \neq j}(\vec{F}_{ij} + \vec{F}_{ji})</span>, sčítáme přes všechny dvojice <span class="math inline">i, j = 1, \dots, N</span> s vynecháním <span class="math inline">i = j</span>).</p>
+<p>Pro <strong>izolovaný systém</strong> (<span class="math inline">\vec{F}_i^{\mathrm{EXT}} = \vec{0}</span> pro všechna <span class="math inline">i</span>) dostáváme z druhého Newtonova zákona:</p>
+<p><span class="math display">\frac{\mathrm{d}\vec{P}}{\mathrm{d}t} = \sum_{i &lt; j} \bigl(\vec{F}_{ij} + \vec{F}_{ji}\bigr).</span></p>
+<div class="veta">
+<p><strong>Zákon zachování hybnosti a Newtonův 3. zákon (akce a reakce).</strong> Celková hybnost izolovaného systému se zachovává právě tehdy, když se vzájemné síly mezi každými dvěma částicemi ruší: <span class="math display">\text{Zákon zachování hybnosti } (\vec{P} = \text{konst.}) \;\Longleftrightarrow\; \vec{F}_{ij} = -\vec{F}_{ji}.</span> Například u dvou dotýkajících se kvádrů <span class="math inline">m_1</span> a <span class="math inline">m_2</span> na podložce působí kvádr <span class="math inline">1</span> na kvádr <span class="math inline">2</span> silou <span class="math inline">\vec{F}_{21}</span> a kvádr <span class="math inline">2</span> na kvádr <span class="math inline">1</span> stejně velkou opačně orientovanou silou <span class="math inline">\vec{F}_{12} = -\vec{F}_{21}</span>.</p>
+</div>
+<div class="poznamka">
+<p><strong>Dodatek — Integrální působení síly (impulz síly).</strong> Integrací druhého Newtonova zákona od času <span class="math inline">t_1</span> do času <span class="math inline">t_2</span> dostáváme <strong>impulz síly</strong>: <span class="math display">\vec{I} = \Delta\vec{p} = \int_{t_1}^{t_2} \vec{F}\,\mathrm{d}t.</span></p>
+</div>
+<h2 id="neinerciální-rotující-soustavy">Neinerciální (rotující) soustavy</h2>
+<p><span class="page-ref">str. 12</span></p>
+<div class="priklad">
+<p><strong>Rotující vztažná soustava — výpočet po složkách.</strong> Uvažujme inerciální soustavu <span class="math inline">S = (x, y, z)</span> a soustavu <span class="math inline">S&#39; = (x&#39;, y&#39;, z&#39;)</span>, která se vůči <span class="math inline">S</span> rovnoměrně otáčí kolem společné osy <span class="math inline">z = z&#39;</span> úhlovou rychlostí <span class="math inline">\vec{\Omega} = (0, 0, \omega)</span>, kde <span class="math inline">|\vec{\Omega}| = \omega = \text{konst.}</span></p>
+<p>Transformace souřadnic z <span class="math inline">S</span> do <span class="math inline">S&#39;</span> je dána rotací o úhel <span class="math inline">\omega t</span>: <span class="math display">\begin{aligned}
+x&#39; &amp;= x\cos\omega t + y\sin\omega t, \\
+y&#39; &amp;= -x\sin\omega t + y\cos\omega t, \\
+z&#39; &amp;= z.
+\end{aligned}</span></p>
+<p>První časovou derivací získáme složky rychlosti v rotující soustavě: <span class="math display">\begin{aligned}
+v_x&#39; &amp;= v_x\cos\omega t + v_y\sin\omega t \;\underbrace{-\omega x\sin\omega t + \omega y\cos\omega t}_{+\omega y&#39;}, \\
+v_y&#39; &amp;= -v_x\sin\omega t + v_y\cos\omega t \;\underbrace{-\omega x\cos\omega t - \omega y\sin\omega t}_{-\omega x&#39;}, \\
+v_z&#39; &amp;= v_z.
+\end{aligned}</span></p>
+<p>Druhou časovou derivací dostáváme složky zrychlení: <span class="math display">\begin{aligned}
+a_x&#39; &amp;= a_x\cos\omega t + a_y\sin\omega t \;\underbrace{-2\omega v_x\sin\omega t + 2\omega v_y\cos\omega t}_{+2\omega(v_y&#39; + \omega x&#39;)} \;\underbrace{-\omega^2 x\cos\omega t - \omega^2 y\sin\omega t}_{-\omega^2 x&#39;}, \\
+a_y&#39; &amp;= -a_x\sin\omega t + a_y\cos\omega t \;\underbrace{-2\omega v_x\cos\omega t - 2\omega v_y\sin\omega t}_{-2\omega(v_x&#39; - \omega y&#39;)} \;\underbrace{+\omega^2 x\sin\omega t - \omega^2 y\cos\omega t}_{-\omega^2 y&#39;}, \\
+a_z&#39; &amp;= a_z.
+\end{aligned}</span></p>
+<p>Po sloučení členů s <span class="math inline">\omega^2 x&#39;</span> a <span class="math inline">\omega^2 y&#39;</span> vyjde přehledný výsledek: <span class="math display">\begin{aligned}
+a_x&#39; &amp;= (a_x\cos\omega t + a_y\sin\omega t) + 2\omega v_y&#39; + \omega^2 x&#39;, \\
+a_y&#39; &amp;= (-a_x\sin\omega t + a_y\cos\omega t) - 2\omega v_x&#39; + \omega^2 y&#39;, \\
+a_z&#39; &amp;= a_z.
+\end{aligned}</span></p>
+<p>Výraz v závorce je inerciální zrychlení <span class="math inline">\vec{a}</span> vyjádřené v bázových vektorech rotující soustavy <span class="math inline">S&#39;</span>. K němu přibývají dva dodatečné členy:</p>
+<ul>
+<li><strong>Coriolisovo zrychlení:</strong> <span class="math inline">\vec{a}_C = -2\vec{\Omega}\times\vec{v}&#39; = (2\omega v_y&#39;,\; -2\omega v_x&#39;,\; 0)</span>,</li>
+<li><strong>Odstředivé zrychlení:</strong> <span class="math inline">\vec{a}_o = -\vec{\Omega}\times(\vec{\Omega}\times\vec{r}&#39;) = (\omega^2 x&#39;,\; \omega^2 y&#39;,\; 0)</span>.</li>
+</ul>
+<p>V neinerciálních soustavách se tyto členy (vynásobené hmotností <span class="math inline">m</span>) projevují jako <strong>fiktivní (setrvačné) síly</strong> — Coriolisova a odstředivá síla.</p>
+</div>
+<h3 id="vektorové-odvození-pomocí-rotující-báze">Vektorové odvození pomocí rotující báze</h3>
+<p><span class="page-ref">str. 13</span></p>
+<p>Totéž odvození lze provést elegantně vektorově. Jednotkové bázové vektory rotující soustavy <span class="math inline">S&#39;</span> vyjádřené v inerciální soustavě <span class="math inline">S</span> jsou:</p>
+<p><span class="math display">\begin{aligned}
+\vec{e}_x&#39; &amp;= \bigl(\cos(\omega t),\; \sin(\omega t),\; 0\bigr), \\
+\vec{e}_y&#39; &amp;= \bigl(-\sin(\omega t),\; \cos(\omega t),\; 0\bigr), \\
+\vec{e}_z&#39; &amp;= (0,\; 0,\; 1),
+\end{aligned}</span></p>
+<p>přičemž <span class="math inline">\vec{\Omega} = \omega\vec{e}_z&#39; = \omega\vec{e}_z</span>. Jejich časové derivace splňují:</p>
+<p><span class="math display">\begin{aligned}
+\frac{\mathrm{d}\vec{e}_x&#39;}{\mathrm{d}t} &amp;= \omega\bigl(-\sin(\omega t),\; \cos(\omega t),\; 0\bigr) = \omega\vec{e}_y&#39; = \vec{\Omega}\times\vec{e}_x&#39;, \\
+\frac{\mathrm{d}\vec{e}_y&#39;}{\mathrm{d}t} &amp;= -\omega\bigl(\cos(\omega t),\; \sin(\omega t),\; 0\bigr) = -\omega\vec{e}_x&#39; = \vec{\Omega}\times\vec{e}_y&#39;, \\
+\frac{\mathrm{d}\vec{e}_z&#39;}{\mathrm{d}t} &amp;= \vec{0} = \vec{\Omega}\times\vec{e}_z&#39;.
+\end{aligned}</span></p>
+<p>Pro libovolný vektor <span class="math inline">\vec{u}</span>, který je <strong>konstantní v rotující soustavě <span class="math inline">S&#39;</span></strong>, tedy platí</p>
+<p><span class="math display">\frac{\mathrm{d}\vec{u}}{\mathrm{d}t} = \vec{\Omega}\times\vec{u}.</span></p>
+<div class="veta">
+<p><strong>Vztah mezi časovou derivací v inerciální a rotující soustavě.</strong> Pro libovolný vektor <span class="math inline">\vec{f} = f_x\vec{e}_x&#39; + f_y\vec{e}_y&#39; + f_z\vec{e}_z&#39;</span> vyjádřený v <span class="math inline">S&#39;</span> platí: <span class="math display">\frac{\mathrm{d}\vec{f}}{\mathrm{d}t} = \left(\frac{\mathrm{d}\vec{f}}{\mathrm{d}t}\right)_R + \vec{\Omega}\times\vec{f},</span> kde index <span class="math inline">R</span> označuje časovou derivaci v <strong>rotující soustavě</strong> (tj. derivujeme pouze složky <span class="math inline">f_x, f_y, f_z</span>, zatímco bázové vektory <span class="math inline">\vec{e}_i&#39;</span> považujeme za stálé).</p>
+</div>
+<p>Aplikujeme tento vztah dvakrát na polohový vektor <span class="math inline">\vec{r}</span> (pro konstantní <span class="math inline">\vec{\Omega}</span>):</p>
+<ol type="1">
+<li><strong>Inerciální rychlost:</strong> <span class="math display">\vec{v}_I = \frac{\mathrm{d}\vec{r}}{\mathrm{d}t} = \left(\frac{\mathrm{d}\vec{r}}{\mathrm{d}t}\right)_R + \vec{\Omega}\times\vec{r} = \vec{v}_R + \vec{\Omega}\times\vec{r}.</span></li>
+<li><strong>Inerciální zrychlení:</strong> <span class="math display">\begin{aligned}
+\vec{a}_I = \frac{\mathrm{d}\vec{v}_I}{\mathrm{d}t} &amp;= \left(\frac{\mathrm{d}\vec{v}_I}{\mathrm{d}t}\right)_R + \vec{\Omega}\times\vec{v}_I \\
+&amp;= \left(\frac{\mathrm{d}}{\mathrm{d}t}\bigl(\vec{v}_R + \vec{\Omega}\times\vec{r}\bigr)\right)_R + \vec{\Omega}\times\bigl(\vec{v}_R + \vec{\Omega}\times\vec{r}\bigr) \\
+&amp;= \vec{a}_R + \vec{\Omega}\times\vec{v}_R + \vec{\Omega}\times\vec{v}_R + \vec{\Omega}\times(\vec{\Omega}\times\vec{r}).
+\end{aligned}</span></li>
+</ol>
+<p>Vyjádřením zrychlení v rotující soustavě <span class="math inline">\vec{a}_R</span> získáme základní vztah pro neinerciální rotující soustavu:</p>
+<p><span class="math display">\vec{a}_R = \vec{a}_I \;\underbrace{- 2\vec{\Omega}\times\vec{v}_R}_{\text{Coriolisovo zr.}} \;\underbrace{- \vec{\Omega}\times(\vec{\Omega}\times\vec{r})}_{\text{odstředivé zr.}}.</span></p>
+<p>(Pokud by se v čase měnila i samotná úhlová rychlost <span class="math inline">\vec{\Omega}(t)</span>, přibyl by navíc člen Eulerova zrychlení <span class="math inline">-\dot{\vec{\Omega}}\times\vec{r}</span>.)</p>
+<figure class="diagram">
+<svg viewBox="0 0 470 215" width="470" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pohled shora na rotující soustavu: odstředivá a Coriolisova síla při pohybu rychlostí v_R">
+<defs> <marker id="arr4b-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> <marker id="arr4b-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/> </marker> <marker id="arr4b-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/> </marker> <marker id="arr4b-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent3)"/> </marker> </defs> <circle cx="170" cy="112" r="88" fill="none" stroke="var(--diagram-muted)" stroke-width="1.3" stroke-dasharray="5,4"/> <path d="M 103 48 A 94 94 0 0 0 82 78" fill="none" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#arr4b-a)"/> <circle cx="170" cy="112" r="9" fill="none" stroke="var(--diagram-accent)" stroke-width="1.6"/> <circle cx="170" cy="112" r="2.6" fill="var(--diagram-accent)"/> <text x="148" y="138" fill="var(--diagram-accent)" font-size="13" font-style="italic">Ω⃗ (ven)</text> <line x1="170" y1="112" x2="233" y2="62" stroke="var(--diagram-stroke)" stroke-width="1.8" marker-end="url(#arr4b-s)"/> <circle cx="236" cy="59" r="4.2" fill="var(--diagram-stroke)"/> <line x1="236" y1="59" x2="288" y2="18" stroke="var(--diagram-accent3)" stroke-width="2.4" marker-end="url(#arr4b-a3)"/> <line x1="236" y1="59" x2="279" y2="112" stroke="var(--diagram-accent2)" stroke-width="2.4" marker-end="url(#arr4b-a2)"/> <line x1="236" y1="59" x2="294" y2="64" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#arr4b-a)"/> <text x="197" y="81" fill="currentColor" font-size="13" font-style="italic">r⃗</text> <text x="294" y="22" fill="var(--diagram-accent3)" font-size="13" font-style="italic">F⃗ₒ (odstředivá)</text> <text x="285" y="121" fill="var(--diagram-accent2)" font-size="13" font-style="italic">F⃗_C (Coriolisova)</text> <text x="299" y="69" fill="var(--diagram-accent)" font-size="13" font-style="italic">v⃗_R</text> <text x="58" y="47" fill="var(--diagram-accent)" font-size="12">rotace Ω</text> <text x="260" y="176" fill="var(--diagram-muted)" font-size="11">při pohledu ze strany +Ω⃗</text> <text x="260" y="191" fill="var(--diagram-muted)" font-size="11">stáčí F⃗_C pohyb vpravo od v⃗_R</text>
+</svg>
+<figcaption>
+Obr. 4.2: Setrvačné síly v rotující soustavě (pohled shora, <span class="math inline">\vec{\Omega}</span> míří k pozorovateli). Odstředivá síla <span class="math inline">\vec{F}_o = -m\vec{\Omega}\times(\vec{\Omega}\times\vec{r})</span> míří ven od osy, Coriolisova síla <span class="math inline">\vec{F}_C = -2m\vec{\Omega}\times\vec{v}_R</span> je kolmá na <span class="math inline">\vec{v}_R</span> a stáčí pohyb vpravo.
+</figcaption>
+</figure>
+<h2 id="šikmý-vrh">Šikmý vrh</h2>
+<p><span class="page-ref">str. 14</span></p>
+<p>Klasickým příkladem aplikace Newtonových pohybových zákonů je <strong>šikmý vrh</strong> v homogenním tíhovém poli — jak jeho analytické řešení, tak numerická integrace pohybových rovnic (např. s odporem vzduchu) v přiložených Jupyter notebookech uvedených na konci kapitoly.</p>
+<h2 id="otáčivý-ekvivalent-newtonových-zákonů">Otáčivý ekvivalent Newtonových zákonů</h2>
+<p>Pro popis otáčivého pohybu hmotného bodu (nebo tuhého tělesa) kolem pevného bodu nebo osy zavádíme rotační analogie síly, hybnosti a hmotnosti:</p>
+<ul>
+<li><strong>Moment síly:</strong> <span class="math display">\vec{M} = \vec{r} \times \vec{F}.</span></li>
+<li><strong>Moment hybnosti:</strong> <span class="math display">\vec{b} = \vec{r} \times \vec{p}.</span> Pro hmotný bod obíhající po kružnici v rovině kolmé k ose rotace (<span class="math inline">\vec{r} \perp \vec{\Omega}</span>, tedy <span class="math inline">\vec{r}\cdot\vec{\Omega} = 0</span>) platí s využitím <span class="math inline">\vec{v} = \vec{\Omega}\times\vec{r}</span>: <span class="math display">\vec{b} = m\,\vec{r}\times(\vec{\Omega}\times\vec{r}) = m(\vec{r}\cdot\vec{r})\vec{\Omega} = m r^2 \vec{\Omega} = I\vec{\Omega},</span> kde <span class="math inline">I = m r^2</span> je <strong>moment setrvačnosti</strong> hmotného bodu vůči ose otáčení (obecně pro spojité těleso s hustotou <span class="math inline">\rho(\vec{r})</span> platí <span class="math inline">I = \int_V \rho(\vec{r})\,r_\perp^2\,\mathrm{d}V</span>, kde <span class="math inline">r_\perp</span> je kolmá vzdálenost od osy rotace).</li>
+<li><strong>Druhá impulsová věta (otáčivý ekvivalent 2. Newtonova zákona):</strong> <span class="math display">\frac{\mathrm{d}\vec{b}}{\mathrm{d}t} = \vec{M}.</span></li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 440 215" width="440" height="215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Moment síly M = r x F a moment hybnosti b = r x p při otáčivém pohybu">
+<defs> <marker id="arr4c-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> <marker id="arr4c-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/> </marker> <marker id="arr4c-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/> </marker> <marker id="arr4c-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent3)"/> </marker> </defs> <ellipse cx="195" cy="142" rx="108" ry="30" fill="none" stroke="var(--diagram-muted)" stroke-width="1.5"/> <line x1="195" y1="142" x2="195" y2="28" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arr4c-a)"/> <line x1="195" y1="142" x2="195" y2="188" stroke="var(--diagram-muted)" stroke-width="1.2" stroke-dasharray="4,3"/> <path d="M 176 62 A 20 7 0 1 0 214 62" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arr4c-a)"/> <line x1="195" y1="142" x2="298" y2="142" stroke="var(--diagram-stroke)" stroke-width="2" marker-end="url(#arr4c-s)"/> <circle cx="303" cy="142" r="4.5" fill="var(--diagram-stroke)"/> <line x1="303" y1="142" x2="275" y2="92" stroke="var(--diagram-accent2)" stroke-width="2.3" marker-end="url(#arr4c-a2)"/> <line x1="303" y1="142" x2="345" y2="105" stroke="var(--diagram-accent3)" stroke-width="2.1" marker-end="url(#arr4c-a3)"/> <circle cx="195" cy="142" r="3" fill="var(--diagram-stroke)"/> <text x="208" y="34" fill="var(--diagram-accent)" font-size="14" font-style="italic">Ω⃗, b⃗</text> <text x="208" y="51" fill="var(--diagram-accent)" font-size="12" font-style="italic">(b⃗ = r⃗ × p⃗)</text> <text x="242" y="135" fill="currentColor" font-size="14" font-style="italic">r⃗</text> <text x="178" y="156" fill="currentColor" font-size="12" font-style="italic">O</text> <text x="262" y="88" fill="var(--diagram-accent2)" font-size="14" font-style="italic">p⃗ = mv⃗</text> <text x="350" y="106" fill="var(--diagram-accent3)" font-size="14" font-style="italic">F⃗</text> <text x="32" y="114" fill="var(--diagram-muted)" font-size="12">M⃗ = r⃗ × F⃗</text> <text x="32" y="132" fill="var(--diagram-muted)" font-size="12">db⃗/dt = M⃗</text>
+</svg>
+<figcaption>
+Obr. 4.3: Moment hybnosti <span class="math inline">\vec{b} = \vec{r}\times\vec{p}</span> a moment síly <span class="math inline">\vec{M} = \vec{r}\times\vec{F}</span> při otáčivém pohybu hmotného bodu.
+</figcaption>
+</figure>
+<h2 id="úvod-do-energie-volný-pád">Úvod do energie: volný pád</h2>
+<div class="priklad">
+<p><strong>Volný pád a zákon zachování mechanické energie.</strong> Hmotný bod o hmotnosti <span class="math inline">m</span> pustíme v čase <span class="math inline">t_0 = 0</span> z výšky <span class="math inline">h</span> bez počáteční rychlosti v homogenním tíhovém poli (<span class="math inline">\vec{g}</span> míří svisle dolů). Počáteční podmínky jsou <span class="math inline">z(0) = h</span> a <span class="math inline">\dot{z}(0) = 0</span>.</p>
+<p>Pohybová rovnice a její integrace: <span class="math display">\begin{aligned}
+\ddot{z} &amp;= -g, \\
+\dot{z} &amp;= v_0 - gt = -gt, \\
+z &amp;= -\frac{1}{2}gt^2 + h.
+\end{aligned}</span></p>
+<p>Z posledního vztahu vyjádříme časový člen a postupně rovnici upravíme: <span class="math display">\begin{aligned}
+\frac{1}{2}gt^2 + z &amp;= h \qquad &amp;&amp;/\cdot g, \\
+\frac{1}{2}g^2 t^2 + gz &amp;= gh \qquad &amp;&amp;/\cdot m, \\
+\frac{1}{2}mg^2 t^2 + mgz &amp;= mgh.
+\end{aligned}</span> Protože <span class="math inline">v = |\dot{z}| = gt</span>, dostáváme <strong>zákon zachování mechanické energie (ZZME)</strong>: <span class="math display">\frac{1}{2}mv^2 + mgz = mgh = \text{konst.}</span></p>
+</div>
+<p>Zavádíme zde základní pojmy energetického popisu pohybu:</p>
+<ul>
+<li><strong>Kinetická energie:</strong> <span class="math inline">E_k = \frac{1}{2}mv^2</span>.</li>
+<li><strong>Potenciální energie:</strong> <span class="math inline">V(z)</span> (pro homogenní tíhové pole <span class="math inline">V(z) = mgz</span>).</li>
+<li><strong>Celková mechanická energie:</strong> <span class="math inline">E = E_k + V(z)</span>.</li>
+<li><strong>Souvislost se silou</strong> (konzervativní pole): <span class="math display">F = -mg = -\frac{\partial V}{\partial z}.</span></li>
+</ul>
+<h2 id="doprovodné-jupyter-notebooky">Doprovodné Jupyter notebooky</h2>
+<ul>
+<li><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/05_numericka_integrace.ipynb"><code>05_numericka_integrace.ipynb</code></a> — úvod do numerické integrace pohybových rovnic</li>
+<li><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/06_sikmy_vrh_analyticky.ipynb"><code>06_sikmy_vrh_analyticky.ipynb</code></a> — analytické řešení šikmého vrhu</li>
+<li><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/07_sikmy_vrh_numericky.ipynb"><code>07_sikmy_vrh_numericky.ipynb</code></a> — numerická simulace šikmého vrhu s odporem vzduchu</li>
+</ul>
+
+        <nav class="chapter-pager" aria-label="Navigace mezi kapitolami">
+          <a class="pager-card prev" href="kapitola-03-kinematika.html"><span class="pager-label">← Předchozí kapitola</span><span class="pager-title">3. Kinematika hmotného bodu</span></a>
+          <a class="pager-card next" href="kapitola-05-energie-srazky.html"><span class="pager-label">Další kapitola →</span><span class="pager-title">5. Práce, energie, srážky a disipace</span></a>
+        </nav>
+      </article>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+    <aside class="toc-aside" aria-label="Na této stránce">
+      <div class="toc-title">Na této stránce</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>

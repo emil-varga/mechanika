@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5. Práce, energie, srážky a disipace – Mechanika a kontinuum (NAFY001)</title>
+  <meta name="description" content="Práce a kinetická energie, konzervativní pole a potenciál, srážky, nekonzervativní síly, tření a odpor prostředí.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class=""><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class=""><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class=""><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class=""><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class=""><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class="active"><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class=""><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class=""><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class=""><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <article class="content">
+        <div class="chapter-meta-bar">
+          <span class="chapter-kicker">Kapitola 5</span>
+          <span class="badge">Skeny: str. 15–17 + dodatky</span>
+          <a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/08_gradient.ipynb" target="_blank" rel="noopener">Jupyter: Gradient a potenciál</a><a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/09_pruzna_zrazka.ipynb" target="_blank" rel="noopener">Jupyter: Pružná srážka</a>
+        </div>
+        <h1>5. Práce, energie, srážky a disipace</h1>
+<p><em>Doprovodné notebooky:</em> <a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/08_gradient.ipynb">08_gradient.ipynb</a> (gradient, konzervativní pole a ekvipotenciální plochy), <a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/09_pruzna_zrazka.ipynb">09_pruzna_zrazka.ipynb</a> (simulace pružných a nepružných srážek).</p>
+<h2 id="konzervativní-síly-gradient-a-potenciál">Konzervativní síly, gradient a potenciál</h2>
+<p><span class="page-ref">str. 15</span></p>
+<p>Uvažujme nejprve obecně jednorozměrný pohyb částice o hmotnosti <span class="math inline">m</span> s celkovou mechanickou energií <span class="math display">
+E = \frac{1}{2} m v^2 + V(x).
+</span> Časovou derivací dostaneme <span class="math display">
+\frac{dE}{dt} = m v \frac{dv}{dt} + \frac{dV}{dx}\frac{dx}{dt} = v\left[m \frac{dv}{dt} + \frac{dV}{dx}\right].
+</span> Pokud na částici působí síla tvaru <span class="math display">
+F(x) = -\frac{dV}{dx},
+</span> pak podle 2. Newtonova zákona platí <span class="math inline">m \frac{dv}{dt} = F = -\frac{dV}{dx}</span>, takže <span class="math inline">\frac{dE}{dt} = 0</span> — <strong>mechanická energie se zachovává</strong>. V jedné dimenzi (1D) můžeme k libovolné síle <span class="math inline">F(x)</span> závislé jen na poloze vždy sestrojit potenciální energii: <span class="math display">
+V(x) = -\int_{x_0}^{x} F(x&#39;)\,dx&#39; + C,
+</span> kde <span class="math inline">C</span> je libovolná aditivní konstanta (volba nulové hladiny potenciální energie).</p>
+<div class="poznamka">
+<p><strong>Poznámka k zápisu v poznámkách.</strong> V ručně psaném skenu je u jednorozměrného vztahu pro <span class="math inline">V(x)</span> omylem vynecháno znaménko mínus; vzhledem k definici <span class="math inline">F = -dV/dx</span> musí být správně <span class="math inline">V(x) = -\int_{x_0}^{x} F(x&#39;)\,dx&#39; + C</span>.</p>
+</div>
+<h3 id="zobecnění-do-tří-dimenzí">Zobecnění do tří dimenzí</h3>
+<p>Ve 3D zůstává mechanická energie zachována pro <strong>konzervativní síly</strong>, které lze vyjádřit jako záporný gradient skalární potenciální energie <span class="math inline">V(x,y,z)</span>: <span class="math display">
+\vec{F} = -\nabla V = \left(-\frac{\partial V}{\partial x},\ -\frac{\partial V}{\partial y},\ -\frac{\partial V}{\partial z}\right).
+</span> Operátor <span class="math inline">\nabla</span> (<em>nabla</em>) vytváří ze skalární funkce vektorové pole zvané <strong>gradient</strong>. Jednotlivé složky tvoří <strong>parciální derivace</strong>, definované například pro souřadnici <span class="math inline">x</span> jako <span class="math display">
+\frac{\partial V(x,y,z)}{\partial x} = \lim_{h \to 0} \frac{V(x+h,y,z) - V(x,y,z)}{h}.
+</span></p>
+<p>Užitečné identity pro radiální vzdálenost <span class="math inline">r = |\vec{r}| = \sqrt{x^2 + y^2 + z^2}</span>: <span class="math display">
+\nabla r = \frac{\vec{r}}{r}, \qquad \nabla \left(\frac{1}{r}\right) = -\frac{\vec{r}}{r^3}.
+</span></p>
+<div class="veta">
+<p><strong>Podmínka konzervativnosti silového pole.</strong> Aby k silovému poli <span class="math inline">\vec{F}(\vec{r})</span> existovala skalární potenciální energie <span class="math inline">V(\vec{r})</span> taková, že <span class="math inline">\vec{F} = -\nabla V</span>, musí platit rovnost křížových parciálních derivací: <span class="math display">
+\frac{\partial F_i}{\partial x_j} = \frac{\partial F_j}{\partial x_i} \qquad \left(= -\frac{\partial^2 V}{\partial x_i \partial x_j} = -\frac{\partial^2 V}{\partial x_j \partial x_i}\right).
+</span> Ekvivalentně (na jednoduše souvislé oblasti) musí mít silové pole nulovou rotaci: <span class="math display">
+\nabla \times \vec{F} = \vec{0}, \qquad \text{kde}\quad
+\nabla \times \vec{F} =
+\begin{vmatrix}
+\vec{i} &amp; \vec{j} &amp; \vec{k} \\
+\partial_x &amp; \partial_y &amp; \partial_z \\
+F_x &amp; F_y &amp; F_z
+\end{vmatrix}.
+</span></p>
+</div>
+<p>Typické příklady konzervativních sil:</p>
+<ul>
+<li><strong>Pružina (Hookův zákon):</strong> <span class="math inline">V(x) = \frac{1}{2} k x^2</span>,</li>
+<li><strong>Gravitační a elektrostatické pole:</strong> <span class="math inline">V(r) \propto \frac{1}{r}</span>,</li>
+<li><strong>Homogenní tíhové pole:</strong> <span class="math inline">V(\vec{r}) = m g z</span>.</li>
+</ul>
+<h2 id="práce-a-okamžitý-výkon">Práce a okamžitý výkon</h2>
+<p>Pro obecné síly (i nekonzervativní) dostáváme časovou derivací kinetické energie <span class="math inline">E_k = \frac{1}{2} m \vec{v}\cdot\vec{v}</span>: <span class="math display">
+\frac{dE_k}{dt} = \vec{v}\cdot\left(m\frac{d\vec{v}}{dt}\right) = \vec{F}\cdot\vec{v} = P,
+</span> což je <strong>okamžitý výkon</strong> síly <span class="math inline">\vec{F}</span>. Integrací přes časový interval <span class="math inline">[t_1, t_2]</span> získáme <strong>práci</strong> (jednotkou je joule, <span class="math inline">\mathrm{J}</span>): <span class="math display">
+W = \Delta E_k = \int_{t_1}^{t_2} \vec{F}\cdot\vec{v}\,dt = \int_{A}^{B} \vec{F}\cdot d\vec{s} \quad [\mathrm{J}].
+</span></p>
+<p>Platí-li <span class="math inline">\nabla \times \vec{F} = \vec{0}</span>, pak vykonaná práce <strong>nezávisí na tvaru trajektorie</strong> (například mezi body <span class="math inline">A</span> a <span class="math inline">B</span> po křivkách <span class="math inline">s_1</span> a <span class="math inline">s_2</span>), ale pouze na koncových bodech: <span class="math display">
+W_{AB}^{(1)} = W_{AB}^{(2)} = V(A) - V(B) = -\bigl(V(B) - V(A)\bigr).
+</span> Jde o trojrozměrnou obdobu základní věty integrálního počtu <span class="math inline">\int_a^b \frac{df}{dx}\,dx = f(b) - f(a)</span>. (V ručně psaném skenu je u <span class="math inline">W_{AB}</span> opět vynecháno záporné znaménko před <span class="math inline">V(B)-V(A)</span>.)</p>
+<h2 id="kvalitativní-vlastnosti-jednorozměrného-pohybu">Kvalitativní vlastnosti jednorozměrného pohybu</h2>
+<p><span class="page-ref">str. 16</span></p>
+<p>Znalost průběhu potenciální energie <span class="math inline">V(x)</span> umožňuje okamžitě popsat pohyb částice bez přímého řešení pohybové rovnice. Představme si například kuličku valící se po zvlněném profilu <span class="math inline">z(x)</span> bez opuštění povrchu („nemůže vyletět“), kde <span class="math inline">V(x) = mgz(x)</span> a <span class="math display">
+E = \frac{1}{2} m v^2 + mgz(x) = \text{konst.}
+</span> V místech, kde celková energie protíná křivku <span class="math inline">V(x)</span>, je kinetická energie nulová (<span class="math inline">v = 0</span>) — jde o <strong>body obratu</strong>. Pohyb je možný pouze tam, kde <span class="math inline">V(x) \le E</span>.</p>
+<figure class="diagram">
+<svg viewBox="0 0 600 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jednorozměrná potenciální energie V(x) s body obratu, stabilní a nestabilní rovnováhou">
+<defs> <marker id="ch5-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> <marker id="ch5-arrow-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/> </marker> </defs> <!-- Osy --> <line x1="55" y1="230" x2="565" y2="230" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#ch5-arrow)"/> <line x1="65" y1="240" x2="65" y2="25" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#ch5-arrow)"/> <text x="572" y="234" font-size="13" fill="currentColor" font-style="italic">x</text> <text x="36" y="30" font-size="13" fill="currentColor" font-style="italic">V(x)</text> <!-- Potencialni krivka --> <path d="M 75 215 C 125 140, 155 72, 200 72 C 250 72, 285 190, 355 190 C 425 190, 465 110, 515 35" fill="none" stroke="var(--diagram-accent)" stroke-width="2.6"/> <!-- Hladina energie E --> <line x1="65" y1="115" x2="520" y2="115" stroke="var(--diagram-stroke)" stroke-width="1.4" stroke-dasharray="6,4"/> <text x="48" y="119" font-size="13" fill="currentColor" font-style="italic">E</text> <!-- Oscilacni oblast --> <path d="M 275 130 C 310 205, 405 205, 435 130" fill="none" stroke="var(--diagram-accent2)" stroke-width="1.6" stroke-dasharray="3,3" marker-start="url(#ch5-arrow-acc)" marker-end="url(#ch5-arrow-acc)"/> <text x="355" y="140" font-size="12" fill="var(--diagram-accent2)" text-anchor="middle">oscilace</text> <!-- Unik do -inf --> <path d="M 140 120 Q 112 152 88 188" fill="none" stroke="var(--diagram-accent3)" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ch5-arrow)"/> <text x="115" y="218" font-size="11.5" fill="var(--diagram-accent3)" text-anchor="middle">únik do −∞</text> <!-- Body obratu --> <circle cx="145" cy="115" r="3.8" fill="var(--diagram-stroke)"/> <circle cx="261" cy="115" r="3.8" fill="var(--diagram-stroke)"/> <circle cx="457" cy="115" r="3.8" fill="var(--diagram-stroke)"/> <text x="261" y="103" font-size="11" fill="var(--diagram-muted)" text-anchor="middle">bod obratu</text> <text x="457" y="103" font-size="11" fill="var(--diagram-muted)" text-anchor="middle">bod obratu</text> <!-- Rovnovazne body --> <circle cx="200" cy="72" r="4.5" fill="var(--diagram-accent3)"/> <line x1="200" y1="77" x2="200" y2="230" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="2,3"/> <text x="200" y="50" font-size="11.5" fill="var(--diagram-accent3)" text-anchor="middle">nestabilní</text> <text x="200" y="63" font-size="11.5" fill="var(--diagram-accent3)" text-anchor="middle">rovnováha</text> <circle cx="355" cy="190" r="4.5" fill="var(--diagram-accent2)"/> <line x1="355" y1="195" x2="355" y2="230" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="2,3"/> <text x="355" y="248" font-size="11.5" fill="var(--diagram-accent2)" text-anchor="middle">stabilní rovnováha</text> <text x="200" y="248" font-size="11.5" fill="var(--diagram-muted)" text-anchor="middle">dV/dx = 0</text> <!-- Kulicka --> <circle cx="385" cy="183" r="6" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.8"/>
+</svg>
+<figcaption>
+Kvalitativní rozbor 1D pohybu v potenciálu <span class="math inline">V(x)</span>: při dané energii <span class="math inline">E</span> koná částice v potenciálové jámě oscilace mezi body obratu; vlevo od bariéry uniká do <span class="math inline">-\infty</span>.
+</figcaption>
+</figure>
+<p><strong>Rovnovážný bod</strong> nastává tam, kde je částice v klidu (<span class="math inline">v = 0</span>) a výsledná síla je nulová: <span class="math display">
+F = 0 \iff \frac{dV}{dx} = 0.
+</span> - <strong>Lokální minimum</strong> (<span class="math inline">d^2V/dx^2 &gt; 0</span>): <strong>stabilní</strong> rovnovážný bod — malá výchylka vede k oscilacím kolem rovnováhy. - <strong>Lokální maximum</strong> (<span class="math inline">d^2V/dx^2 &lt; 0</span>): <strong>nestabilní</strong> rovnovážný bod — nepatrná výchylka způsobí vzdalování částice od rovnováhy.</p>
+<h2 id="srážky-těles-a-zpětný-ráz">Srážky těles a zpětný ráz</h2>
+<div class="priklad">
+<p><strong>Příklad: Pružná srážka.</strong> Označme veličiny po srážce čárkou (<span class="math inline">&#39;</span>). Při dokonale pružné srážce dvou izolovaných těles o hmotnostech <span class="math inline">m_1</span> a <span class="math inline">m_2</span> platí jak <strong>zákon zachování hybnosti (ZZH)</strong>, tak <strong>zákon zachování mechanické energie (ZZE)</strong>: <span class="math display">
+\begin{aligned}
+m_1 \vec{v}_1 + m_2 \vec{v}_2 &amp;= m_1 \vec{v}_1&#39; + m_2 \vec{v}_2&#39;, \\
+\frac{1}{2} m_1 v_1^2 + \frac{1}{2} m_2 v_2^2 &amp;= \frac{1}{2} m_1 v_1&#39;^2 + \frac{1}{2} m_2 v_2&#39;^2.
+\end{aligned}
+</span> V rovině (2D) máme <strong>4 neznámé</strong> složky rychlostí (<span class="math inline">\vec{v}_1&#39;, \vec{v}_2&#39;</span>), ale jen <strong>3 skalární rovnice</strong>; v prostoru (3D) máme <strong>6 neznámých</strong> a jen <strong>4 rovnice</strong>. Pro obecné řešení potřebujeme ještě <strong>zákon zachování momentu hybnosti</strong> — jsou-li známé polohy <span class="math inline">\vec{r}_1, \vec{r}_2</span> v okamžiku kontaktu, platí: <span class="math display">
+\vec{r}_1 \times \vec{p}_1 + \vec{r}_2 \times \vec{p}_2 = \vec{r}_1 \times \vec{p}_1&#39; + \vec{r}_2 \times \vec{p}_2&#39;.
+</span> (U hladkých koulí navíc směr předaného impulzu určuje spojnice jejich středů.)</p>
+</div>
+<h3 id="pružná-srážka-v-1d">Pružná srážka v 1D</h3>
+<p>V jednorozměrném případě se rovnice zjednoduší na soustavu pro hybnosti <span class="math inline">p_i = m_i v_i</span>: <span class="math display">
+\begin{aligned}
+p_1 + p_2 &amp;= p_1&#39; + p_2&#39;, \\
+\frac{p_1^2}{m_1} + \frac{p_2^2}{m_2} &amp;= \frac{p_1&#39;^2}{m_1} + \frac{p_2&#39;^2}{m_2}.
+\end{aligned}
+</span> Přímé dosazení <span class="math inline">p_2&#39; = p_1 + p_2 - p_1&#39;</span> do energetické rovnice vede na <span class="math display">
+\frac{p_1^2}{m_1} + \frac{p_2^2}{m_2} = \frac{p_1&#39;^2}{m_1} + \frac{1}{m_2}\left(p_1^2 + p_2^2 + p_1&#39;^2 + 2p_1 p_2 - 2p_1 p_1&#39; - 2p_2 p_1&#39;\right),
+</span> tedy na kvadratickou rovnici pro <span class="math inline">p_1&#39;</span>: <span class="math display">
+\left(\frac{1}{m_1} + \frac{1}{m_2}\right) p_1&#39;^2 - \frac{2}{m_2}(p_1 + p_2)\,p_1&#39; - \frac{p_1^2}{m_1} + \frac{2 p_1 p_2}{m_2} + \frac{p_1^2}{m_2} = 0.
+</span> Tato cesta pomocí kvadratického vzorce „jde, ale je to ošklivé“.</p>
+<p><span class="page-ref">str. 17</span></p>
+<p>Mnohem elegantnější je rozložit rozdíl čtverců v energetické rovnici: <span class="math display">
+\begin{aligned}
+\frac{1}{m_1}\left(p_1^2 - p_1&#39;^2\right) &amp;= \frac{1}{m_2}\left(p_2&#39;^2 - p_2^2\right), \\
+\frac{1}{m_1}(p_1 - p_1&#39;)(p_1 + p_1&#39;) &amp;= \frac{1}{m_2}(p_2&#39; - p_2)(p_2&#39; + p_2).
+\end{aligned}
+</span> Ze zákona zachování hybnosti víme, že <span class="math inline">p_1 - p_1&#39; = p_2&#39; - p_2</span> a <span class="math inline">p_2&#39; = p_1 + p_2 - p_1&#39;</span>. Pro netriviální srážku (<span class="math inline">p_1&#39; \neq p_1</span>) můžeme tento faktor vykrátit: <span class="math display">
+\begin{aligned}
+\frac{1}{m_1}(p_1 + p_1&#39;) &amp;= \frac{1}{m_2}(p_2&#39; + p_2), \\
+\frac{m_2}{m_1}(p_1 + p_1&#39;) &amp;= 2p_2 + p_1 - p_1&#39;, \\
+p_1&#39;\left(1 + \frac{m_2}{m_1}\right) &amp;= 2p_2 + p_1\left(1 - \frac{m_2}{m_1}\right).
+\end{aligned}
+</span> Odtud získáme výsledné hybnosti po pružné srážce v 1D: <span class="math display">
+p_1&#39; = \frac{p_1(m_1 - m_2) + 2 m_1 p_2}{m_1 + m_2},
+</span> a dosazením do <span class="math inline">p_2&#39; = p_1 + p_2 - p_1&#39;</span>: <span class="math display">
+p_2&#39; = \frac{p_1(m_1+m_2) + p_2(m_1+m_2) - p_1(m_1-m_2) - 2m_1 p_2}{m_1 + m_2} = \frac{2 m_2 p_1 + (m_2 - m_1) p_2}{m_1 + m_2}.
+</span></p>
+<h3 id="speciální-případy">Speciální případy</h3>
+<ul>
+<li><strong>Stejné hmotnosti, druhý terč v klidu</strong> (<span class="math inline">m_1 = m_2</span>, <span class="math inline">p_2 = 0</span>): <span class="math display">
+p_1&#39; = 0, \qquad p_2&#39; = p_1.
+</span> První těleso se zastaví a předá veškerou hybnost i energii druhému (princip Newtonovy kolébky).</li>
+<li><strong>Odraz od mnohem těžšího tělesa v klidu</strong> (<span class="math inline">p_2 = 0</span>, <span class="math inline">m_2 \gg m_1</span>): <span class="math display">
+p_1&#39; = \frac{-p_1\left(1 - \frac{m_1}{m_2}\right)}{1 + \frac{m_1}{m_2}} \xrightarrow{\;m_1/m_2 \ll 1\;} -p_1.
+</span> Lehké těleso se odrazí zpět téměř se stejnou velikostí hybnosti a obráceným směrem (jako míček od zdi).</li>
+</ul>
+<div class="poznamka">
+<p><strong>Pozor: nepružná srážka.</strong> Při nepružné srážce <strong>neplatí zákon zachování mechanické energie</strong> — část kinetické energie se přemění na vnitřní energii (teplo, deformaci, vazební energii). Například u „lepkavých koulí“ (dokonale nepružná srážka), které se po srážce spojí, zůstává však <strong>zákon zachování hybnosti</strong> nadále v platnosti (nejsou-li přítomny vnější síly): <span class="math display">
+m_1 \vec{v}_1 + m_2 \vec{v}_2 = (m_1 + m_2)\vec{v}.
+</span></p>
+</div>
+<div class="priklad">
+<p><strong>Příklad: Zpětný ráz.</strong> Dělo (nebo puška) o hmotnosti <span class="math inline">M</span> vystřelí projektil o hmotnosti <span class="math inline">m</span>, přičemž se uvolní mechanická energie <span class="math inline">E</span>. Soustava je zpočátku v klidu. Najděme rychlost projektilu <span class="math inline">v</span> a rychlost zpětného rázu <span class="math inline">V</span> (<span class="math inline">v &gt; 0</span>, <span class="math inline">V &lt; 0</span>).</p>
+<p>Ze zákona zachování hybnosti a energie platí: <span class="math display">
+M V + m v = 0 \implies M^2 V^2 = m^2 v^2, \qquad \frac{1}{2} M V^2 + \frac{1}{2} m v^2 = E.
+</span> Dosazením <span class="math inline">V^2 = \frac{m^2}{M^2} v^2</span> do energetické rovnice dostaneme <span class="math display">
+\frac{1}{2}\frac{m^2 v^2}{M} + \frac{1}{2} m v^2 = E \implies \frac{1}{2} v^2 \left(m + \frac{m^2}{M}\right) = E,
+</span> a tedy <span class="math display">
+v^2 = \frac{2 M E}{m(M + m)} \implies v = \sqrt{\frac{2 M E}{m(M + m)}}.
+</span> (Vidíme, že <span class="math inline">E = \frac{1}{2}mv^2\left(1 + \frac{m}{M}\right)</span>; pro <span class="math inline">M \gg m</span> získá téměř veškerou energii lehký projektil.)</p>
+</div>
+<h2 id="nekonzervativní-síly-tření-a-odpor-prostředí">Nekonzervativní síly: tření a odpor prostředí</h2>
+<p><span class="page-ref">Dodatek 17</span></p>
+<p>Nekonzervativní (disipativní) síly <strong>nezachovávají mechanickou energii</strong> — převádějí ji například na teplo.</p>
+<h3 id="suché-tření-coulombův-model">„Suché tření“ (Coulombův model)</h3>
+<p>Uvažujme kvádr tažený po vodorovné podložce silou <span class="math inline">\vec{F}</span>. Velikost přítlačné (normálové) síly podložky označme <span class="math inline">N</span> (na vodorovné podložce <span class="math inline">N = F_p = Mg</span>). Rozlišujeme:</p>
+<ul>
+<li><strong>Statické (klidové) tření:</strong> dokud je těleso v klidu (<span class="math inline">v = 0</span>), brání rozjezdu síla až do maximální hodnoty <span class="math display">
+F_{ts,\max} = \mu_s N \qquad (\text{pro } F &lt; \mu_s N \text{ zůstává } v = 0,\ f_t = F).
+</span></li>
+<li><strong>Dynamické (kinetické) tření:</strong> při pohybu (<span class="math inline">v &gt; 0</span>) působí proti směru rychlosti síla <span class="math display">
+F_{td} = \mu_k N,
+</span> která v základním modelu <strong>nezávisí na rychlosti</strong>.</li>
+</ul>
+<p>Součinitele tření jsou bezrozměrné (<span class="math inline">[\mu] = 1</span>) a experimentálně platí <span class="math inline">\mu_k &lt; \mu_s</span>.</p>
+<figure class="diagram">
+<svg viewBox="0 0 600 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafy suchého tření: zrychlení a(F) a třecí síla ft(v)">
+<defs> <marker id="ch5f-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> </defs> <!-- Levy graf: a(F) --> <line x1="45" y1="165" x2="275" y2="165" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#ch5f-arrow)"/> <line x1="55" y1="175" x2="55" y2="25" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#ch5f-arrow)"/> <text x="280" y="169" font-size="13" fill="currentColor" font-style="italic">F</text> <text x="36" y="30" font-size="13" fill="currentColor" font-style="italic">a</text> <!-- nulove zrychleni do mu_s N --> <line x1="55" y1="165" x2="155" y2="165" stroke="var(--diagram-accent)" stroke-width="2.6"/> <!-- extrapolace od mu_k N --> <line x1="115" y1="165" x2="155" y2="132" stroke="var(--diagram-muted)" stroke-width="1.3" stroke-dasharray="4,3"/> <line x1="155" y1="165" x2="155" y2="132" stroke="var(--diagram-muted)" stroke-width="1.1" stroke-dasharray="2,3"/> <!-- linearni rust pro F > mu_s N --> <line x1="155" y1="132" x2="258" y2="48" stroke="var(--diagram-accent)" stroke-width="2.6"/> <circle cx="155" cy="132" r="3.5" fill="var(--diagram-accent)"/> <text x="115" y="185" font-size="11.5" fill="currentColor" text-anchor="middle">μₖN</text> <text x="155" y="185" font-size="11.5" fill="currentColor" text-anchor="middle">μₛN</text> <text x="205" y="72" font-size="11.5" fill="var(--diagram-accent)" text-anchor="middle">(F − Fₖ) / m</text> <!-- Pravy graf: f_t(v) --> <line x1="345" y1="165" x2="565" y2="165" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#ch5f-arrow)"/> <line x1="355" y1="175" x2="355" y2="25" stroke="var(--diagram-stroke)" stroke-width="1.5" marker-end="url(#ch5f-arrow)"/> <text x="571" y="169" font-size="13" fill="currentColor" font-style="italic">v</text> <text x="333" y="30" font-size="13" fill="currentColor" font-style="italic">fₜ</text> <!-- staticky bod s --> <circle cx="355" cy="65" r="4.2" fill="var(--diagram-accent3)"/> <text x="370" y="69" font-size="11.5" fill="var(--diagram-accent3)">s (μₛN)</text> <!-- kineticka konstantni krivka k --> <line x1="355" y1="102" x2="545" y2="102" stroke="var(--diagram-accent2)" stroke-width="2.6"/> <circle cx="355" cy="102" r="3.5" fill="none" stroke="var(--diagram-accent2)" stroke-width="1.8"/> <text x="530" y="92" font-size="11.5" fill="var(--diagram-accent2)">k (μₖN)</text> <text x="450" y="140" font-size="11" fill="var(--diagram-muted)" text-anchor="middle">nezávisí na rychlosti</text>
+</svg>
+<figcaption>
+Model suchého tření: vlevo závislost zrychlení <span class="math inline">a</span> na tažné síle <span class="math inline">F</span>, vpravo závislost třecí síly <span class="math inline">f_t</span> na rychlosti <span class="math inline">v</span> (skok ze statické hodnoty <span class="math inline">\mu_s N</span> na nižší kinetickou hodnotu <span class="math inline">\mu_k N</span>).
+</figcaption>
+</figure>
+<div class="priklad">
+<p><strong>Příklad: Nakloněná rovina s třením.</strong> Těleso o hmotnosti <span class="math inline">M</span> spočívá na nakloněné rovině se sklonem <span class="math inline">\alpha</span>. Tíhová síla <span class="math inline">F_g = Mg</span> se rozkládá na normálovou složku <span class="math inline">N = F_g \cos\alpha</span> a tečnou složku <span class="math inline">F = F_g \sin\alpha</span>. Jaký je <strong>kritický úhel</strong>, při kterém těleso začne klouzat?</p>
+<p>Podmínka rozjezdu zní: <span class="math display">
+F &gt; \mu_s N \implies F_g \sin\alpha &gt; \mu_s F_g \cos\alpha \implies \tan\alpha &gt; \mu_s \implies \alpha &gt; \arctan \mu_s.
+</span> (Pro úhly <span class="math inline">\alpha \in [0, \pi/2)</span> funkce <span class="math inline">\tan\alpha</span> monotónně roste od <span class="math inline">0</span> do <span class="math inline">+\infty</span>, takže průsečík s vodorovnou přímkou <span class="math inline">\mu_s</span> určuje jediný kritický úhel <span class="math inline">\alpha_{\mathrm{krit}} = \arctan\mu_s</span>.)</p>
+</div>
+<h3 id="mokré-tření-viskózní-odpor">„Mokré tření“ (viskózní odpor)</h3>
+<p>Při <strong>malých rychlostech</strong> (přesněji při malém Reynoldsově čísle <span class="math inline">\mathrm{Re}</span>) v kapalině nebo plynu je odporová síla úměrná rychlosti: <span class="math display">
+\vec{F} = -\gamma \vec{v},
+</span> kde <span class="math inline">\gamma &gt; 0</span> je koeficient viskózního odporu. Pohybová rovnice tělesa o hmotnosti <span class="math inline">m</span> s počáteční podmínkou <span class="math inline">v(0) = v_0</span> (bez dalších sil) zní: <span class="math display">
+\dot{v} = -\frac{\gamma}{m} v \iff \frac{dv}{dt} = -\frac{\gamma}{m} v.
+</span> Jde o <strong>lineární, obyčejnou, homogenní diferenciální rovnici s konstantními koeficienty</strong>. Zkusíme řešení ve tvaru <span class="math inline">v(t) = a e^{bt}</span> a dosadíme: <span class="math display">
+a b e^{bt} = -\frac{\gamma}{m} a e^{bt} \implies b = -\frac{\gamma}{m}.
+</span> Z počáteční podmínky <span class="math inline">v(0) = a = v_0</span> plyne exponenciální útlum rychlosti: <span class="math display">
+v(t) = v_0 e^{-\frac{\gamma}{m} t}.
+</span></p>
+<h2 id="síla-zachovávající-energii-bez-potenciálu-lorentzova-síla">Síla zachovávající energii bez potenciálu: Lorentzova síla</h2>
+<p><span class="page-ref">Dodatek 17-2</span></p>
+<p>V přednáškových poznámkách je tato část nadepsána jako <em>„konzervativní síla, která nemá potenciál“</em>. Přesněji řečeno: magnetická část Lorentzovy síly závisí na rychlosti, nelze ji tedy zapsat jako <span class="math inline">-\nabla V(\vec{r})</span>, přesto však <strong>zachovává kinetickou energii částice</strong>.</p>
+<p>Na částici s nábojem <span class="math inline">q</span> pohybující se rychlostí <span class="math inline">\vec{v}</span> v magnetickém poli <span class="math inline">\vec{B}</span> (bez elektrického pole) působí <strong>Lorentzova síla</strong>: <span class="math display">
+\vec{F}_L = q\,\vec{v} \times \vec{B}.
+</span> Její okamžitý výkon je nulový, protože vektorový součin <span class="math inline">\vec{v} \times \vec{B}</span> je vždy kolmý na <span class="math inline">\vec{v}</span>: <span class="math display">
+P = \vec{F}_L \cdot \vec{v} = q(\vec{v} \times \vec{B})\cdot\vec{v} = 0.
+</span> Magnetické pole tedy <strong>nemění kinetickou energii</strong> (ani velikost rychlosti <span class="math inline">v</span>), mění pouze směr pohybu. (Oproti tomu elektrické pole působí silou <span class="math inline">\vec{F} = q\vec{E}</span>, která práci konat může.)</p>
+<div class="priklad">
+<p><strong>Příklad: Hmotnostní spektrometr.</strong> Ionty vzniklé žhavením a ionizací jsou nejprve urychleny homogenním elektrickým polem <span class="math inline">\vec{E}</span> na dráze <span class="math inline">d</span> (urychlovací napětí <span class="math inline">U = Ed</span>). Poté vstoupí kolmo do homogenního magnetického pole <span class="math inline">\vec{B}</span> (směřujícího z nákresny), kde opíší půlkružnici o poloměru <span class="math inline">R</span> a dopadnou na detektor (měření proudu) ve vzdálenosti <span class="math inline">2R</span> od vstupního otvoru.</p>
+<figure class="diagram">
+<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma hmotnostního spektrometru">
+<defs> <marker id="ch5m-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/> </marker> <marker id="ch5m-arrow-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> </defs> <!-- Urychlovaci prostor --> <line x1="90" y1="138" x2="210" y2="138" stroke="var(--diagram-stroke)" stroke-width="2.2"/> <line x1="90" y1="178" x2="210" y2="178" stroke="var(--diagram-stroke)" stroke-width="2.2"/> <!-- sterbina --> <line x1="142" y1="138" x2="158" y2="138" stroke="var(--diagram-bg, white)" stroke-width="4"/> <line x1="150" y1="174" x2="150" y2="142" stroke="var(--diagram-accent2)" stroke-width="1.8" marker-end="url(#ch5m-arrow-s)"/> <text x="115" y="162" font-size="12" fill="var(--diagram-accent2)" font-style="italic">E</text> <!-- vzdalenost d --> <line x1="196" y1="138" x2="196" y2="178" stroke="var(--diagram-muted)" stroke-width="1.2" marker-start="url(#ch5m-arrow-s)" marker-end="url(#ch5m-arrow-s)"/> <text x="206" y="162" font-size="12" fill="currentColor" font-style="italic">d</text> <text x="150" y="198" font-size="11.5" fill="var(--diagram-muted)" text-anchor="middle">žhavení a ionizace</text> <!-- Magneticke pole B ven z nakresny --> <circle cx="80" cy="60" r="10" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.5"/> <circle cx="80" cy="60" r="2.2" fill="var(--diagram-stroke)"/> <text x="54" y="65" font-size="14" fill="currentColor" font-style="italic">B</text> <!-- Pulkruznice iontu --> <path d="M 150 138 A 115 115 0 0 1 380 138" fill="none" stroke="var(--diagram-accent)" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#ch5m-arrow)"/> <!-- Vektor rychlosti --> <line x1="150" y1="138" x2="150" y2="96" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#ch5m-arrow)"/> <text x="160" y="108" font-size="12.5" fill="var(--diagram-accent)" font-style="italic">v</text> <!-- Detektor --> <line x1="250" y1="138" x2="495" y2="138" stroke="var(--diagram-stroke)" stroke-width="2.4"/> <path d="M 280 138 q -5 10 0 20 t 0 20" fill="none" stroke="var(--diagram-muted)" stroke-width="1.3"/> <path d="M 315 138 q -5 10 0 20 t 0 20" fill="none" stroke="var(--diagram-muted)" stroke-width="1.3"/> <path d="M 350 138 q -5 10 0 20 t 0 20" fill="none" stroke="var(--diagram-muted)" stroke-width="1.3"/> <path d="M 380 138 q -5 10 0 20 t 0 20" fill="none" stroke="var(--diagram-muted)" stroke-width="1.3"/> <path d="M 415 138 q -5 10 0 20 t 0 20" fill="none" stroke="var(--diagram-muted)" stroke-width="1.3"/> <path d="M 450 138 q -5 10 0 20 t 0 20" fill="none" stroke="var(--diagram-muted)" stroke-width="1.3"/> <text x="380" y="198" font-size="11.5" fill="var(--diagram-muted)" text-anchor="middle">detektor (měření proudu)</text> <!-- Stred a polomer R --> <circle cx="265" cy="138" r="3" fill="var(--diagram-stroke)"/> <line x1="150" y1="138" x2="265" y2="138" stroke="var(--diagram-muted)" stroke-width="1.1" stroke-dasharray="3,2"/> <text x="208" y="130" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">R</text> <text x="322" y="130" font-size="12" fill="currentColor" text-anchor="middle" font-style="italic">R</text>
+</svg>
+<figcaption>
+Princip hmotnostního spektrometru: ionty urychlené polem <span class="math inline">\vec{E}</span> na dráze <span class="math inline">d</span> opisují v kolmém magnetickém poli <span class="math inline">\vec{B}</span> půlkružnici o poloměru <span class="math inline">R</span> úměrném <span class="math inline">\sqrt{m/q}</span>.
+</figcaption>
+</figure>
+<p>Protože <span class="math inline">\vec{F}_L</span> vyvolává pouze normálové zrychlení (je stále kolmá na <span class="math inline">\vec{v}</span>), je velikost rychlosti konstantní a iont se pohybuje rovnoměrně po kružnici o poloměru <span class="math inline">R</span>: <span class="math display">
+m\frac{d\vec{v}}{dt} = q\,\vec{v}\times\vec{B} \implies m\frac{v^2}{R} = q v B.
+</span> Rychlost při vstupu do magnetického pole určíme z práce elektrického pole: <span class="math display">
+\frac{1}{2} m v^2 = q E d \implies v = \sqrt{\frac{2 q E d}{m}}.
+</span> Dosazením do rovnice kruhového pohybu a umocněním na druhou dostaneme: <span class="math display">
+\frac{m}{R}\sqrt{\frac{2 q E d}{m}} = q B \implies 2\frac{m}{R^2} q E d = q^2 B^2,
+</span> a odtud měrný poměr hmotnosti a náboje: <span class="math display">
+\frac{m}{q} = \frac{1}{2}\frac{R^2 B^2}{E d}.
+</span> Zde <span class="math inline">R</span> je <strong>změřený</strong> poloměr dráhy, zatímco magnetická indukce <span class="math inline">B</span> a urychlovací napětí <span class="math inline">U = Ed</span> jsou <strong>známé a nastavené</strong> na přístroji.</p>
+</div>
+
+        <nav class="chapter-pager" aria-label="Navigace mezi kapitolami">
+          <a class="pager-card prev" href="kapitola-04-dynamika.html"><span class="pager-label">← Předchozí kapitola</span><span class="pager-title">4. Dynamika a neinerciální soustavy</span></a>
+          <a class="pager-card next" href="kapitola-06-gravitace-centralni-pole.html"><span class="pager-label">Další kapitola →</span><span class="pager-title">6. Gravitace a pohyb v centrálním poli</span></a>
+        </nav>
+      </article>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+    <aside class="toc-aside" aria-label="Na této stránce">
+      <div class="toc-title">Na této stránce</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>

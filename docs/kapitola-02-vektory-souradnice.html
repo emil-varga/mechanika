@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2. Vektory a souřadnicové soustavy – Mechanika a kontinuum (NAFY001)</title>
+  <meta name="description" content="Kartézské, cylindrické a sférické souřadnice, Kroneckerův a Levi-Civitův symbol, rotace a transformace souřadnic.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class=""><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class=""><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class="active"><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class=""><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class=""><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class=""><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class=""><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class=""><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class=""><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <article class="content">
+        <div class="chapter-meta-bar">
+          <span class="chapter-kicker">Kapitola 2</span>
+          <span class="badge">Skeny: str. 4–6</span>
+          <a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/02_souradnice.ipynb" target="_blank" rel="noopener">Jupyter: Souřadnicové soustavy</a>
+        </div>
+        <h1>2. Vektory a souřadnicové soustavy</h1>
+<h2 id="vektory-a-jejich-operace-str.-4">Vektory a jejich operace <span class="page-ref">str. 4</span></h2>
+<div class="definice">
+<p><strong>Definice (Vektor).</strong> Vektor <span class="math inline">\vec{v}</span> je veličina určená svou <strong>velikostí</strong> <span class="math inline">v = |\vec{v}|</span> a <strong>jednotkovým směrem</strong> <span class="math inline">\vec{v}/|\vec{v}|</span> (pro <span class="math inline">\vec{v} \neq \vec{0}</span>).</p>
+</div>
+<p>S vektory umíme provádět základní algebraické operace:</p>
+<ul>
+<li><strong>Násobení číslem (skalárem):</strong> vektor <span class="math inline">c\vec{a}</span> má velikost <span class="math inline">|c|\,|\vec{a}|</span>; pro <span class="math inline">c &gt; 0</span> má stejný směr jako <span class="math inline">\vec{a}</span> (např. <span class="math inline">2\vec{a}</span>), pro <span class="math inline">c &lt; 0</span> opačný směr (např. <span class="math inline">-\vec{a}</span>).</li>
+<li><strong>Sčítání a odčítání:</strong> geometricky podle pravidla rovnoběžníku nebo trojúhelníku; rozdíl je definován jako</li>
+</ul>
+<p><span class="math display">\vec{a} - \vec{b} = \vec{a} + (-1)\vec{b}.</span></p>
+<h3 id="kartézská-reprezentace">Kartézská reprezentace</h3>
+<p>V pravotočivé kartézské souřadnicové soustavě <span class="math inline">(x, y, z)</span> zavádíme navzájem kolmé jednotkové bázové vektory <span class="math inline">\vec{i}, \vec{j}, \vec{k}</span> ve směrech kladných poloos <span class="math inline">x, y, z</span>. Libovolný vektor pak rozepíšeme pomocí jeho složek:</p>
+<p><span class="math display">\vec{v} = v_x \vec{i} + v_y \vec{j} + v_z \vec{k} = (v_x, v_y, v_z), \qquad |\vec{v}| = \sqrt{v_x^2 + v_y^2 + v_z^2}.</span></p>
+<p>Sčítání a násobení skalárem se v kartézských složkách provádějí jednoduše po jednotlivých složkách:</p>
+<p><span class="math display">\vec{a} + \vec{b} = (a_x + b_x,\; a_y + b_y,\; a_z + b_z), \qquad c\vec{a} = (ca_x,\; ca_y,\; ca_z).</span></p>
+<h3 id="skalární-součin-a-einsteinova-sumační-notace">Skalární součin a Einsteinova sumační notace</h3>
+<p><strong>Skalární součin</strong> dvou vektorů <span class="math inline">\vec{a}</span> a <span class="math inline">\vec{b}</span> definuje číslo</p>
+<p><span class="math display">\vec{a} \cdot \vec{b} = a_x b_x + a_y b_y + a_z b_z = \sum_{i=1}^{3} a_i b_i = a_i b_i,</span></p>
+<p>kde jsme využili přeznačení indexů <span class="math inline">1, 2, 3 \leftrightarrow x, y, z</span> a tzv. <strong>Einsteinovu sumační notaci</strong>: přes každý index, který se v jednom členu vyskytuje právě dvakrát, se automaticky sčítá od <span class="math inline">1</span> do <span class="math inline">3</span>.</p>
+<p>Geometricky je skalární součin roven</p>
+<p><span class="math display">\vec{a} \cdot \vec{b} = ab\cos\theta,</span></p>
+<p>kde <span class="math inline">a = |\vec{a}|</span>, <span class="math inline">b = |\vec{b}|</span> a <span class="math inline">\theta</span> je úhel sevřený vektory <span class="math inline">\vec{a}</span> a <span class="math inline">\vec{b}</span>. Velikost průmětu vektoru <span class="math inline">\vec{a}</span> do směru vektoru <span class="math inline">\vec{b}</span> je tedy <span class="math inline">\frac{\vec{a}\cdot\vec{b}}{|\vec{b}|} = a\cos\theta</span>.</p>
+<p>Pro úhly <span class="math inline">\alpha, \beta, \gamma</span>, které svírá vektor <span class="math inline">\vec{a}</span> s kladnými poloosami <span class="math inline">x, y, z</span>, dostáváme tzv. <strong>směrové kosiny</strong>:</p>
+<p><span class="math display">\vec{a}\cdot\vec{i} = a\cos\alpha, \qquad \vec{a}\cdot\vec{j} = a\cos\beta, \qquad \vec{a}\cdot\vec{k} = a\cos\gamma,</span></p>
+<p>které z definice velikosti vektoru splňují normovací podmínku</p>
+<p><span class="math display">\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1.</span></p>
+<h3 id="vektorový-součin">Vektorový součin</h3>
+<p><strong>Vektorový součin</strong> <span class="math inline">\vec{a} \times \vec{b}</span> v pravotočivém kartézském systému (<span class="math inline">\vec{k} = \vec{i} \times \vec{j}</span>) je vektor zapsatelný symbolickým determinantem:</p>
+<p><span class="math display">\vec{a} \times \vec{b} = \begin{vmatrix} \vec{i} &amp; \vec{j} &amp; \vec{k} \\ a_x &amp; a_y &amp; a_z \\ b_x &amp; b_y &amp; b_z \end{vmatrix} = \begin{pmatrix} a_y b_z - a_z b_y \\ a_z b_x - a_x b_z \\ a_x b_y - a_y b_x \end{pmatrix}.</span></p>
+<p>Vektor <span class="math inline">\vec{a} \times \vec{b}</span> je kolmý na rovinu určenou vektory <span class="math inline">\vec{a}</span> a <span class="math inline">\vec{b}</span>, jeho orientaci určuje <strong>pravidlo pravé ruky</strong> (pravotočivý systém: prsty směřují od <span class="math inline">\vec{a}</span> k <span class="math inline">\vec{b}</span> přes menší úhel <span class="math inline">\theta</span>, palec ukazuje směr <span class="math inline">\vec{a} \times \vec{b}</span>) a jeho velikost odpovídá obsahu rovnoběžníku sevřeného oběma vektory:</p>
+<p><span class="math display">|\vec{a} \times \vec{b}| = ab\sin\theta.</span></p>
+<figure class="diagram">
+<svg viewBox="0 0 560 220" width="560" height="220" role="img" aria-label="Geometrický význam skalárního a vektorového součinu">
+<title>
+Skalární součin a vektorový součin
+</title>
+<defs> <marker id="arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/></marker> <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/></marker> <marker id="arr-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/></marker> </defs> <text x="130" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="var(--diagram-stroke)">(a) Skalární součin</text> <line x1="40" y1="160" x2="225" y2="160" stroke="var(--diagram-stroke)" stroke-width="2" marker-end="url(#arr-s)"/> <text x="233" y="164" font-size="13" font-style="italic" fill="var(--diagram-stroke)">b⃗</text> <line x1="40" y1="160" x2="155" y2="68" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arr-a)"/> <text x="100" y="96" font-size="13" font-style="italic" fill="var(--diagram-accent)">a⃗</text> <line x1="155" y1="68" x2="155" y2="160" stroke="var(--diagram-muted)" stroke-width="1.3" stroke-dasharray="4 3"/> <rect x1="147" y1="152" width="8" height="8" fill="none" stroke="var(--diagram-muted)" stroke-width="1"/> <line x1="40" y1="166" x2="155" y2="166" stroke="var(--diagram-accent2)" stroke-width="2"/> <text x="97" y="186" text-anchor="middle" font-size="12" fill="var(--diagram-accent2)">(a⃗ · b⃗) / |b⃗| = a cos θ</text> <path d="M 78 160 A 38 38 0 0 0 70 136" fill="none" stroke="var(--diagram-muted)" stroke-width="1.4"/> <text x="82" y="148" font-size="12" font-style="italic" fill="var(--diagram-muted)">θ</text> <line x1="275" y1="20" x2="275" y2="200" stroke="var(--diagram-muted)" stroke-width="1" opacity="0.35"/> <text x="415" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="var(--diagram-stroke)">(b) Vektorový součin</text> <polygon points="340,165 455,165 505,120 390,120" fill="var(--diagram-accent)" opacity="0.14" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3 3"/> <line x1="340" y1="165" x2="455" y2="165" stroke="var(--diagram-stroke)" stroke-width="2" marker-end="url(#arr-s)"/> <text x="405" y="183" font-size="13" font-style="italic" fill="var(--diagram-stroke)">a⃗</text> <line x1="340" y1="165" x2="390" y2="120" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#arr-a)"/> <text x="352" y="136" font-size="13" font-style="italic" fill="var(--diagram-accent)">b⃗</text> <line x1="340" y1="165" x2="340" y2="54" stroke="var(--diagram-accent2)" stroke-width="2.2" marker-end="url(#arr-a2)"/> <text x="348" y="64" font-size="13" font-style="italic" fill="var(--diagram-accent2)">a⃗ × b⃗</text> <path d="M 380 165 A 40 40 0 0 0 368 140" fill="none" stroke="var(--diagram-muted)" stroke-width="1.4" marker-end="url(#arr-s)"/> <text x="387" y="152" font-size="12" font-style="italic" fill="var(--diagram-muted)">θ</text> <text x="422" y="148" text-anchor="middle" font-size="11" fill="var(--diagram-muted)">S = ab sin θ</text> <text x="422" y="200" text-anchor="middle" font-size="11" fill="var(--diagram-muted)">pravidlo pravé ruky</text>
+</svg>
+<figcaption>
+Geometrický význam součinů vektorů: (a) projekce při skalárním součinu; (b) směr a velikost vektorového součinu v pravotočivé soustavě.
+</figcaption>
+</figure>
+<h3 id="kroneckerovo-delta-a-levi-civitův-symbol">Kroneckerovo delta a Levi-Civitův symbol</h3>
+<p>Pro kompaktní indexové výpočty zavádíme dva důležité symboly:</p>
+<p><span class="math display">\delta_{ij} = \begin{cases} 1, &amp; i = j, \\ 0, &amp; i \neq j, \end{cases}</span></p>
+<p>a úplně antisymetrický <strong>Levi-Civitův symbol</strong> <span class="math inline">\epsilon_{ijk}</span> (<span class="math inline">\epsilon_{123} = +1</span> pro sudé permutace <span class="math inline">(1,2,3)</span>, <span class="math inline">-1</span> pro liché permutace a <span class="math inline">0</span>, pokud se některé dva indexy opakují). S jejich pomocí lze v Einsteinově notaci zapsat skalární i vektorový součin a užitečnou kontrakční identitu:</p>
+<p><span class="math display">\vec{a}\cdot\vec{b} = \delta_{ij} a_i b_j, \qquad [\vec{a}\times\vec{b}]_i = \epsilon_{ijk} a_j b_k, \qquad \epsilon_{ijk}\epsilon_{ilm} = \delta_{jl}\delta_{km} - \delta_{jm}\delta_{kl}.</span></p>
+<h2 id="křivočaré-souřadnicové-soustavy-str.-5">Křivočaré souřadnicové soustavy <span class="page-ref">str. 5</span></h2>
+<p>Mnoho fyzikálních úloh má válcovou nebo kulovou symetrii, kde jsou kartézské souřadnice zbytečně komplikované.</p>
+<h3 id="polární-souřadnice-2d">Polární souřadnice (2D)</h3>
+<p>Polohu bodu v rovině popíšeme vzdáleností od počátku <span class="math inline">R \in [0, \infty)</span> a úhlem <span class="math inline">\varphi \in [0, 2\pi)</span> měřeným od kladné poloosy <span class="math inline">x</span> proti směru hodinových ručiček (v počátku <span class="math inline">R = 0</span> není <span class="math inline">\varphi</span> jednoznačně určen):</p>
+<p><span class="math display">\begin{aligned}
+x &amp;= R\cos\varphi, \\
+y &amp;= R\sin\varphi
+\end{aligned}
+\qquad \Longleftrightarrow \qquad
+\begin{aligned}
+R &amp;= \sqrt{x^2 + y^2}, \\
+\varphi &amp;= \operatorname{atan2}(y, x).
+\end{aligned}</span></p>
+<p>Funkce <span class="math inline">\operatorname{atan2}(y, x)</span> vrací hodnotu <span class="math inline">\arctan(y/x)</span> se správným kvadrantovým znaménkem <em>(pozor na pořadí argumentů: standardně v matematice i v knihovnách typu Python/NumPy či C se píše <code>atan2(y, x)</code>; v rukopise je pořadí prohozeno jako <code>atan2(x, y)</code>)</em>.</p>
+<h3 id="válcové-cylindrické-souřadnice">Válcové (cylindrické) souřadnice</h3>
+<p>Válcové souřadnice <span class="math inline">(R, \varphi, z)</span> vzniknou prostým rozšířením 2D polárních souřadnic o kartézskou souřadnici <span class="math inline">z \in (-\infty, \infty)</span>:</p>
+<p><span class="math display">\begin{aligned}
+x &amp;= R\cos\varphi, \\
+y &amp;= R\sin\varphi, \\
+z &amp;= z
+\end{aligned}
+\qquad \Longleftrightarrow \qquad
+\begin{aligned}
+R &amp;= \sqrt{x^2 + y^2}, \\
+\varphi &amp;= \operatorname{atan2}(y, x), \\
+z &amp;= z.
+\end{aligned}</span></p>
+<h3 id="sférické-souřadnice">Sférické souřadnice</h3>
+<p>Polohu bodu v prostoru popíšeme poloměrem <span class="math inline">r \in [0, \infty)</span>, polárním úhlem <span class="math inline">\theta \in [0, \pi]</span> měřeným od kladné poloosy <span class="math inline">z</span> a azimutálním úhlem <span class="math inline">\varphi \in [0, 2\pi)</span> v rovině <span class="math inline">xy</span>:</p>
+<p><span class="math display">\begin{aligned}
+x &amp;= r\sin\theta\cos\varphi, \\
+y &amp;= r\sin\theta\sin\varphi, \\
+z &amp;= r\cos\theta
+\end{aligned}
+\qquad \Longleftrightarrow \qquad
+\begin{aligned}
+r &amp;= \sqrt{x^2 + y^2 + z^2}, \\
+\varphi &amp;= \operatorname{atan2}(y, x), \\
+\theta &amp;= \arccos\!\left(\frac{z}{r}\right).
+\end{aligned}</span></p>
+<figure class="diagram">
+<svg viewBox="0 0 560 245" width="560" height="245" role="img" aria-label="Válcové a sférické souřadnice">
+<title>
+Válcové a sférické souřadnicové soustavy
+</title>
+<defs> <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-muted)"/></marker> <marker id="vp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/></marker> </defs> <text x="135" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="var(--diagram-stroke)">(a) Válcové (R, φ, z)</text> <line x1="120" y1="165" x2="120" y2="38" stroke="var(--diagram-muted)" stroke-width="1.4" marker-end="url(#ax)"/> <line x1="120" y1="165" x2="238" y2="165" stroke="var(--diagram-muted)" stroke-width="1.4" marker-end="url(#ax)"/> <line x1="120" y1="165" x2="55" y2="215" stroke="var(--diagram-muted)" stroke-width="1.4" marker-end="url(#ax)"/> <text x="127" y="45" font-size="12" font-style="italic" fill="var(--diagram-muted)">z</text> <text x="242" y="169" font-size="12" font-style="italic" fill="var(--diagram-muted)">y</text> <text x="45" y="224" font-size="12" font-style="italic" fill="var(--diagram-muted)">x</text> <line x1="120" y1="165" x2="185" y2="195" stroke="var(--diagram-accent)" stroke-width="1.8"/> <text x="148" y="191" font-size="12" font-style="italic" fill="var(--diagram-accent)">R</text> <line x1="185" y1="195" x2="185" y2="92" stroke="var(--diagram-accent2)" stroke-width="1.8" stroke-dasharray="4 3"/> <text x="193" y="142" font-size="12" font-style="italic" fill="var(--diagram-accent2)">z</text> <line x1="120" y1="165" x2="183" y2="94" stroke="var(--diagram-stroke)" stroke-width="1.6" marker-end="url(#vp)"/> <circle cx="185" cy="92" r="4" fill="var(--diagram-accent)"/> <text x="193" y="88" font-size="12" fill="var(--diagram-stroke)">P(R, φ, z)</text> <path d="M 102 179 A 28 20 0 0 0 144 176" fill="none" stroke="var(--diagram-accent)" stroke-width="1.4"/> <text x="115" y="196" font-size="12" font-style="italic" fill="var(--diagram-accent)">φ</text> <line x1="278" y1="20" x2="278" y2="230" stroke="var(--diagram-muted)" stroke-width="1" opacity="0.35"/> <text x="420" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="var(--diagram-stroke)">(b) Sférické (r, θ, φ)</text> <circle cx="410" cy="145" r="72" fill="none" stroke="var(--diagram-muted)" stroke-width="1.1" opacity="0.55"/> <ellipse cx="410" cy="145" rx="72" ry="20" fill="none" stroke="var(--diagram-muted)" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.7"/> <line x1="410" y1="145" x2="410" y2="38" stroke="var(--diagram-muted)" stroke-width="1.4" marker-end="url(#ax)"/> <line x1="410" y1="145" x2="520" y2="145" stroke="var(--diagram-muted)" stroke-width="1.4" marker-end="url(#ax)"/> <line x1="410" y1="145" x2="342" y2="198" stroke="var(--diagram-muted)" stroke-width="1.4" marker-end="url(#ax)"/> <text x="417" y="45" font-size="12" font-style="italic" fill="var(--diagram-muted)">z</text> <text x="524" y="149" font-size="12" font-style="italic" fill="var(--diagram-muted)">y</text> <text x="331" y="206" font-size="12" font-style="italic" fill="var(--diagram-muted)">x</text> <line x1="410" y1="145" x2="462" y2="96" stroke="var(--diagram-accent)" stroke-width="2" marker-end="url(#vp)"/> <text x="430" y="114" font-size="12" font-style="italic" fill="var(--diagram-accent)">r</text> <line x1="462" y1="96" x2="462" y2="160" stroke="var(--diagram-muted)" stroke-width="1.2" stroke-dasharray="3 3"/> <line x1="410" y1="145" x2="462" y2="160" stroke="var(--diagram-muted)" stroke-width="1.2" stroke-dasharray="3 3"/> <circle cx="462" cy="96" r="4" fill="var(--diagram-accent)"/> <text x="470" y="92" font-size="12" fill="var(--diagram-stroke)">P(r, θ, φ)</text> <path d="M 410 107 A 38 38 0 0 1 437 119" fill="none" stroke="var(--diagram-accent2)" stroke-width="1.5"/> <text x="424" y="101" font-size="12" font-style="italic" fill="var(--diagram-accent2)">θ</text> <path d="M 389 161 A 32 18 0 0 0 434 152" fill="none" stroke="var(--diagram-accent)" stroke-width="1.4"/> <text x="406" y="176" font-size="12" font-style="italic" fill="var(--diagram-accent)">φ</text>
+</svg>
+<figcaption>
+Porovnání válcových souřadnic <span class="math inline">(R, \varphi, z)</span> a sférických souřadnic <span class="math inline">(r, \theta, \varphi)</span> ve vztahu ke kartézským osám <span class="math inline">(x, y, z)</span>.
+</figcaption>
+</figure>
+<h2 id="transformace-souřadnic-a-invariance-skalárů-str.-5">Transformace souřadnic a invariance skalárů <span class="page-ref">str. 5</span></h2>
+<p>Při transformaci souřadnicové soustavy (pasivní pohled) <strong>fyzikální objekt zůstává nezměněn</strong> — měníme pouze způsob, jakým jej popisujeme (jeho souřadnice).</p>
+<p>Uvažujme otočení kartézských os <span class="math inline">(x, y)</span> proti směru hodinových ručiček o úhel <span class="math inline">\alpha</span> kolem osy <span class="math inline">z</span> na nové osy <span class="math inline">(x&#39;, y&#39;)</span>, přičemž <span class="math inline">z&#39; = z</span>. Z geometrie pravoúhlých trojúhelníků (viz obrázek) plynou pro souřadnice pevného bodu <span class="math inline">P</span> vztahy:</p>
+<p><span class="math display">\begin{aligned}
+x&#39; &amp;= x\cos\alpha + y\sin\alpha, \\
+y&#39; &amp;= -x\sin\alpha + y\cos\alpha, \\
+z&#39; &amp;= z,
+\end{aligned}</span></p>
+<p>což můžeme zapsat kompaktně v maticovém tvaru:</p>
+<p><span class="math display">\begin{pmatrix} x&#39; \\ y&#39; \\ z&#39; \end{pmatrix} = \begin{pmatrix} \cos\alpha &amp; \sin\alpha &amp; 0 \\ -\sin\alpha &amp; \cos\alpha &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} \begin{pmatrix} x \\ y \\ z \end{pmatrix}.</span></p>
+<figure class="diagram">
+<svg viewBox="0 0 440 245" width="440" height="245" role="img" aria-label="Rotace 2D souřadnicových os o úhel alfa">
+<title>
+Rotace souřadnicové soustavy v rovině xy o úhel alfa
+</title>
+<defs> <marker id="r-orig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/></marker> <marker id="r-new" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/></marker> </defs> <line x1="120" y1="205" x2="345" y2="205" stroke="var(--diagram-stroke)" stroke-width="1.8" marker-end="url(#r-orig)"/> <line x1="120" y1="205" x2="120" y2="25" stroke="var(--diagram-stroke)" stroke-width="1.8" marker-end="url(#r-orig)"/> <text x="352" y="210" font-size="13" font-style="italic" fill="var(--diagram-stroke)">x</text> <text x="115" y="20" text-anchor="middle" font-size="13" font-style="italic" fill="var(--diagram-stroke)">y</text> <line x1="120" y1="205" x2="336" y2="115" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#r-new)"/> <line x1="120" y1="205" x2="45" y2="25" stroke="var(--diagram-accent)" stroke-width="1.8" marker-end="url(#r-new)"/> <text x="343" y="114" font-size="13" font-style="italic" fill="var(--diagram-accent)">x′</text> <text x="35" y="22" font-size="13" font-style="italic" fill="var(--diagram-accent)">y′</text> <path d="M 185 205 A 65 65 0 0 0 180 180" fill="none" stroke="var(--diagram-accent)" stroke-width="1.4"/> <text x="192" y="196" font-size="12" font-style="italic" fill="var(--diagram-accent)">α</text> <path d="M 120 140 A 65 65 0 0 0 95 145" fill="none" stroke="var(--diagram-accent)" stroke-width="1.4"/> <text x="102" y="133" font-size="12" font-style="italic" fill="var(--diagram-accent)">α</text> <line x1="238" y1="205" x2="238" y2="75" stroke="var(--diagram-muted)" stroke-width="1.2" stroke-dasharray="4 3"/> <line x1="120" y1="75" x2="238" y2="75" stroke="var(--diagram-muted)" stroke-width="1.2" stroke-dasharray="4 3"/> <line x1="238" y1="75" x2="266.7" y2="143.9" stroke="var(--diagram-accent2)" stroke-width="1.3" stroke-dasharray="4 3"/> <line x1="238" y1="205" x2="220.5" y2="163.1" stroke="var(--diagram-accent2)" stroke-width="1.3" stroke-dasharray="4 3"/> <circle cx="238" cy="75" r="4.5" fill="var(--diagram-accent2)"/> <text x="247" y="72" font-size="13" font-weight="600" fill="var(--diagram-accent2)">P</text> <text x="238" y="222" text-anchor="middle" font-size="12" font-style="italic" fill="var(--diagram-stroke)">x</text> <text x="108" y="79" text-anchor="end" font-size="12" font-style="italic" fill="var(--diagram-stroke)">y</text> <text x="273" y="157" font-size="11" font-style="italic" fill="var(--diagram-accent)">x′</text> <text x="166" y="172" font-size="10.5" font-style="italic" fill="var(--diagram-accent2)">x cosα</text> <text x="246" y="169" font-size="10.5" font-style="italic" fill="var(--diagram-accent2)">y sinα</text>
+</svg>
+<figcaption>
+Rotace os <span class="math inline">(x, y)</span> proti směru hodinových ručiček o úhel <span class="math inline">\alpha</span>: nová souřadnice <span class="math inline">x&#39;</span> pevného bodu <span class="math inline">P</span> je součtem projekcí <span class="math inline">x\cos\alpha</span> a <span class="math inline">y\sin\alpha</span>.
+</figcaption>
+</figure>
+<h3 id="obecné-lineární-transformace-str.-6">Obecné lineární transformace <span class="page-ref">str. 6</span></h3>
+<p>Obecné lineární transformace — rotace, škálování, zrcadlení, zkosení a jejich kombinace — lze vyjádřit násobením maticí <span class="math inline">M</span>:</p>
+<p><span class="math display">x&#39;_i = \sum_{j=1}^{3} M_{ij} x_j = M_{ij} x_j</span></p>
+<p>(vpravo opět s Einsteinovou sumační konvencí; složka <span class="math inline">x&#39;_i</span> je tedy skalární součin <span class="math inline">i</span>-tého řádku matice <span class="math inline">M</span> s vektorem <span class="math inline">\vec{x}</span>). Příklady základních matic:</p>
+<ul>
+<li><strong>škálování:</strong> <span class="math display">\begin{pmatrix} a &amp; 0 &amp; 0 \\ 0 &amp; b &amp; 0 \\ 0 &amp; 0 &amp; d \end{pmatrix}</span></li>
+<li><strong>zkosení</strong> <em>(kombinované se škálováním osy <span class="math inline">x</span>; pro čisté zkosení volíme <span class="math inline">a = 1</span>)</em>: <span class="math display">\begin{pmatrix} a &amp; b &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}</span></li>
+<li><strong>zrcadlení</strong> (vzhledem k rovině <span class="math inline">xy</span>): <span class="math display">\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{pmatrix}</span></li>
+</ul>
+<div class="poznamka">
+<p><strong>Interaktivní ukázka (Jupyter).</strong> Transformace souřadnic, rotace a vizualizace válcových i sférických souřadnic si můžete vyzkoušet v doprovodném notebooku <a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/02_souradnice.ipynb">python/notebooks/02_souradnice.ipynb</a>.</p>
+</div>
+<h3 id="invariance-skalárního-součinu-při-rotacích">Invariance skalárního součinu při rotacích</h3>
+<p>Skalární veličiny se při rotaci souřadnicové soustavy netransformují. Ukažme, že také skalární součin <span class="math inline">\vec{a}\cdot\vec{b}</span> zůstává při rotaci neměnný.</p>
+<p>Matice rotace <span class="math inline">M</span> je <strong>ortogonální</strong>, takže platí <span class="math inline">M^{-1} = M^\mathrm{T}</span>, neboli po složkách <span class="math inline">M^{-1}_{jk} = M_{kj}</span>. Z inverzní transformace <span class="math inline">a_i = M^{-1}_{ik} a&#39;_k</span> a <span class="math inline">b_j = M^{-1}_{jl} b&#39;_l</span> plyne:</p>
+<p><span class="math display">\begin{aligned}
+\vec{a}\cdot\vec{b} &amp;= \delta_{ij} a_i b_j = \delta_{ij} M^{-1}_{ik} a&#39;_k M^{-1}_{jl} b&#39;_l \\
+&amp;= M^{-1}_{jk} M^{-1}_{jl} a&#39;_k b&#39;_l \\
+&amp;= \underbrace{M_{kj} M^{-1}_{jl}}_{\delta_{kl}} a&#39;_k b&#39;_l = \delta_{kl} a&#39;_k b&#39;_l = a&#39;_k b&#39;_k = \vec{a}&#39;\cdot\vec{b}&#39;.
+\end{aligned}</span></p>
+<p>Skalární součin tedy skutečně nezávisí na natočení souřadnicových os.</p>
+<h2 id="pohyb-hmotného-bodu-úvodní-poznámka-str.-6">Pohyb hmotného bodu — úvodní poznámka <span class="page-ref">str. 6</span></h2>
+<p><strong>Hmotný bod</strong> je idealizace reálného tělesa bez rozměrů a vnitřní struktury, které je charakterizováno pouze svou hmotností.</p>
+<p>Za předpokladu, že na těleso nepůsobí žádné síly (nebo známe síly, které na něj působí), se ptáme: <em>co potřebujeme vědět pro plné určení jeho dalšího pohybu?</em></p>
+<p>Představme si <strong>fotografii</strong> letícího míče zachycenou v jediném okamžiku. Ze samotného snímku sice přečteme jeho okamžitou polohu, avšak nevíme, zda míč letí vzhůru, dopadá, nebo se pohybuje šikmo vpřed. Pro plné určení pohybu <strong>samotná poloha nestačí</strong> — musíme znát také jeho <strong>rychlost <span class="math inline">\vec{v}</span> v daném okamžiku</strong>.</p>
+
+        <nav class="chapter-pager" aria-label="Navigace mezi kapitolami">
+          <a class="pager-card prev" href="kapitola-01-uvod-veliciny.html"><span class="pager-label">← Předchozí kapitola</span><span class="pager-title">1. Úvod a fyzikální veličiny</span></a>
+          <a class="pager-card next" href="kapitola-03-kinematika.html"><span class="pager-label">Další kapitola →</span><span class="pager-title">3. Kinematika hmotného bodu</span></a>
+        </nav>
+      </article>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+    <aside class="toc-aside" aria-label="Na této stránce">
+      <div class="toc-title">Na této stránce</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>

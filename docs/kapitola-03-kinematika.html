@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3. Kinematika hmotného bodu – Mechanika a kontinuum (NAFY001)</title>
+  <meta name="description" content="Trajektorie, rychlost a zrychlení, tečná a normálová složka, pohyb po kružnici, polární souřadnice a plošná rychlost.">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Otevřít menu">☰</button>
+      <a class="brand" href="index.html">
+        <span>Mechanika a kontinuum</span>
+        <span class="brand-code">NAFY001</span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <a class="header-pdf-btn" href="mechanika_poznamky.pdf" download>
+        <span>↓</span><span class="header-pdf-text">PDF poznámky</span>
+      </a>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Přepnout barevný režim">☾ Tmavý</button>
+    </div>
+  </header>
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigace kapitolami">
+      <div class="search-box">
+        <input type="search" id="search-input" data-index="assets/search-index.json" placeholder="Hledat v poznámkách…" aria-label="Hledat v poznámkách">
+        <div class="search-results" id="search-results" hidden></div>
+      </div>
+      <div class="nav-group-title">Kapitoly</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html" class=""><span class="nav-num">⌂</span><span>Přehled kurzu</span></a></li>
+        <li><a href="kapitola-01-uvod-veliciny.html" class=""><span class="nav-num">1.</span><span>Úvod a veličiny</span><span class="nav-pages">1–3</span></a></li>
+        <li><a href="kapitola-02-vektory-souradnice.html" class=""><span class="nav-num">2.</span><span>Vektory a souřadnice</span><span class="nav-pages">4–6</span></a></li>
+        <li><a href="kapitola-03-kinematika.html" class="active"><span class="nav-num">3.</span><span>Kinematika</span><span class="nav-pages">7–9</span></a></li>
+        <li><a href="kapitola-04-dynamika.html" class=""><span class="nav-num">4.</span><span>Dynamika a neinerciální</span><span class="nav-pages">10–14</span></a></li>
+        <li><a href="kapitola-05-energie-srazky.html" class=""><span class="nav-num">5.</span><span>Energie a srážky</span><span class="nav-pages">15–17+</span></a></li>
+        <li><a href="kapitola-06-gravitace-centralni-pole.html" class=""><span class="nav-num">6.</span><span>Gravitace a Kepler</span><span class="nav-pages">18–24</span></a></li>
+        <li><a href="kapitola-07-kmitani.html" class=""><span class="nav-num">7.</span><span>Kmitání a oscilátory</span><span class="nav-pages">25–34</span></a></li>
+        <li><a href="kapitola-08-tuhe-teleso.html" class=""><span class="nav-num">8.</span><span>Tuhé těleso</span><span class="nav-pages">35–46</span></a></li>
+        <li><a href="kapitola-09-kontinuum-pruznost.html" class=""><span class="nav-num">9.</span><span>Pružnost kontinua</span><span class="nav-pages">47–53</span></a></li>
+        <li><a href="kapitola-10-tekutiny.html" class=""><span class="nav-num">10.</span><span>Mechanika tekutin</span><span class="nav-pages">53–60</span></a></li>
+        <li><a href="kapitola-11-vlneni.html" class=""><span class="nav-num">11.</span><span>Vlnění a akustika</span><span class="nav-pages">61–64</span></a></li>
+      </ul>
+      <div class="sidebar-footer">
+        <a class="sidebar-action" href="mechanika_poznamky.pdf" download>↓ Ručně psané poznámky (PDF)</a>
+        <a class="sidebar-action" href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">↗ Zdrojové kódy na GitHubu</a>
+      </div>
+    </aside>
+    <main class="content-wrap">
+      <article class="content">
+        <div class="chapter-meta-bar">
+          <span class="chapter-kicker">Kapitola 3</span>
+          <span class="badge">Skeny: str. 7–9</span>
+          <a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/03_kinematika.ipynb" target="_blank" rel="noopener">Jupyter: Kinematika</a><a class="badge badge-nb" href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/04_rotacni_pohyb.ipynb" target="_blank" rel="noopener">Jupyter: Rotační pohyb</a>
+        </div>
+        <h1>3. Kinematika hmotného bodu</h1>
+<p><span class="page-ref">str. 7</span></p>
+<p>Kinematika popisuje geometrii pohybu těles (v nejjednodušším případě hmotných bodů) v závislosti na čase, aniž by se zabývala příčinami pohybu.</p>
+<h2 id="trajektorie-a-rychlost">Trajektorie a rychlost</h2>
+<div class="definice">
+<p><strong>Trajektorie.</strong> Trajektorie je křivka v dvourozměrném (2D) nebo trojrozměrném (3D) prostoru parametrizovaná časem <span class="math inline">t</span>, po které se hmotný bod pohybuje.</p>
+</div>
+<p>Polohu bodu na trajektorii popisuje <strong>polohový vektor</strong> <span class="math inline">\vec{r}(t)</span> v závislosti na zvolené souřadnicové soustavě:</p>
+<ul>
+<li><strong>Kartézské souřadnice:</strong> <span class="math display">\vec{r}(t) = \begin{cases} x = x(t), \\ y = y(t), \\ z = z(t). \end{cases}</span></li>
+<li><strong>Cylindrické (válcové) souřadnice:</strong> <span class="math inline">\rho = \rho(t),\; \varphi = \varphi(t),\; z = z(t)</span> (v rovině také <span class="math inline">r(t)</span> místo <span class="math inline">\rho(t)</span>).</li>
+<li><strong>Sférické (kulové) souřadnice:</strong> <span class="math inline">r = r(t),\; \theta = \theta(t),\; \varphi = \varphi(t)</span>.</li>
+</ul>
+<h3 id="rychlost">Rychlost</h3>
+<p>Uvažujme dva body <span class="math inline">A</span> a <span class="math inline">B</span> na trajektorii <span class="math inline">\vec{r}(t)</span> v časech <span class="math inline">t_A</span> a <span class="math inline">t_B</span>, s časovým rozdílem <span class="math inline">\Delta t = t_B - t_A</span>. Délku oblouku trajektorie mezi body <span class="math inline">A</span> a <span class="math inline">B</span> označíme jako <strong>dráhu</strong> <span class="math inline">\Delta s_{AB}</span>.</p>
+<blockquote>
+<p><strong>Pozor:</strong> Obecně platí <span class="math inline">\Delta s_{AB} \neq |\vec{r}_B - \vec{r}_A|</span>, protože dráha měří délku zakřivené trajektorie, zatímco <span class="math inline">|\vec{r}_B - \vec{r}_A|</span> je délka tětivy (velikost posunutí).</p>
+</blockquote>
+<figure class="diagram">
+<svg viewBox="0 0 520 230" width="520" height="230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Trajektorie, polohové vektory r_A a r_B, dráha delta s_AB a jednotkový tečný vektor tau_0">
+<defs> <marker id="arr3a-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> <marker id="arr3a-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/> </marker> <marker id="arr3a-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/> </marker> </defs> <path d="M 55 150 Q 130 65, 215 70 T 455 95" fill="none" stroke="var(--diagram-muted)" stroke-width="1.6" stroke-dasharray="5,4"/> <path d="M 162 82 Q 245 55, 330 78" fill="none" stroke="var(--diagram-accent)" stroke-width="2.8"/> <line x1="90" y1="205" x2="160" y2="85" stroke="var(--diagram-stroke)" stroke-width="1.8" marker-end="url(#arr3a-s)"/> <line x1="90" y1="205" x2="326" y2="80" stroke="var(--diagram-stroke)" stroke-width="1.8" marker-end="url(#arr3a-s)"/> <line x1="162" y1="82" x2="326" y2="78" stroke="var(--diagram-accent3)" stroke-width="1.6" stroke-dasharray="4,3"/> <line x1="162" y1="82" x2="225" y2="52" stroke="var(--diagram-accent2)" stroke-width="2.2" marker-end="url(#arr3a-a2)"/> <circle cx="90" cy="205" r="3" fill="var(--diagram-stroke)"/> <circle cx="162" cy="82" r="4" fill="var(--diagram-accent)"/> <circle cx="330" cy="78" r="4" fill="var(--diagram-accent)"/> <text x="74" y="218" fill="currentColor" font-size="14" font-style="italic">O</text> <text x="108" y="142" fill="currentColor" font-size="14" font-style="italic">r⃗ₐ</text> <text x="220" y="156" fill="currentColor" font-size="14" font-style="italic">r⃗ᵦ</text> <text x="133" y="75" fill="currentColor" font-size="13">A (tₐ)</text> <text x="338" y="74" fill="currentColor" font-size="13">B (tᵦ)</text> <text x="242" y="54" fill="var(--diagram-accent)" font-size="13">Δsₐᵦ (dráha)</text> <text x="220" y="96" fill="var(--diagram-accent3)" font-size="12">|r⃗ᵦ − r⃗ₐ| = |Δr⃗|</text> <text x="190" y="45" fill="var(--diagram-accent2)" font-size="14" font-style="italic">τ⃗₀</text> <text x="64" y="128" fill="var(--diagram-muted)" font-size="12" font-style="italic">r⃗(t)</text> <text x="355" y="114" fill="var(--diagram-muted)" font-size="12">Δt = tᵦ − tₐ</text>
+</svg>
+<figcaption>
+Obr. 3.1: Trajektorie hmotného bodu v čase, polohové vektory <span class="math inline">\vec{r}_A, \vec{r}_B</span>, uražená dráha <span class="math inline">\Delta s_{AB}</span>, velikost posunutí <span class="math inline">|\Delta\vec{r}|</span> a jednotkový tečný vektor <span class="math inline">\vec{\tau}_0</span>.
+</figcaption>
+</figure>
+<p><strong>Průměrná rychlost</strong> (skalární, vztažená k dráze) je dána podílem</p>
+<p><span class="math display">\bar{v} = \frac{\Delta s_{AB}}{\Delta t}.</span></p>
+<p>Když však přecházíme k limitě <span class="math inline">\Delta t \to 0</span>, přestává být rozdíl mezi délkou oblouku a délkou tětivy podstatný:</p>
+<p><span class="math display">\Delta s_{AB} \sim |\vec{r}_B - \vec{r}_A| = |\Delta \vec{r}| = |\vec{r}(t + \Delta t) - \vec{r}(t)|.</span></p>
+<div class="definice">
+<p><strong>Okamžitá rychlost.</strong> Vektor okamžité rychlosti definujeme jako časovou derivaci polohového vektoru: <span class="math display">\vec{v}(t) = \lim_{\Delta t \to 0} \frac{\vec{r}(t + \Delta t) - \vec{r}(t)}{\Delta t} = \frac{\mathrm{d}}{\mathrm{d}t}\vec{r}(t).</span></p>
+</div>
+<p>V kartézských souřadnicích má vektor rychlosti složky</p>
+<p><span class="math display">\vec{v} = \begin{pmatrix} \mathrm{d}x/\mathrm{d}t \\ \mathrm{d}y/\mathrm{d}t \\ \mathrm{d}z/\mathrm{d}t \end{pmatrix} = \begin{pmatrix} v_x \\ v_y \\ v_z \end{pmatrix},</span></p>
+<p>a jeho velikost (okamžitá velikost rychlosti) je rovna časové derivaci dráhy:</p>
+<p><span class="math display">v = |\vec{v}| = \frac{\mathrm{d}s}{\mathrm{d}t} = \sqrt{v_x^2 + v_y^2 + v_z^2}.</span></p>
+<p>Rozměr rychlosti je <span class="math inline">[v] = L T^{-1}</span>, jednotka v soustavě SI je <span class="math inline">\mathrm{m\,s^{-1}}</span>. Uraženou dráhu za čas <span class="math inline">t</span> pak dostaneme integrací:</p>
+<p><span class="math display">s(t) = \int_0^t |\vec{v}(t&#39;)|\,\mathrm{d}t&#39;.</span></p>
+<p><strong>Tečný vektor k trajektorii</strong> <span class="math inline">\vec{\tau}_0</span> je jednotkový vektor ve směru okamžité rychlosti:</p>
+<p><span class="math display">\vec{\tau}_0 = \frac{\vec{v}}{|\vec{v}|}.</span></p>
+<p>Pomocí <span class="math inline">\vec{\tau}_0</span> a <span class="math inline">|\vec{v}|</span> můžeme snadno klasifikovat základní typy pohybu:</p>
+<ul>
+<li><strong>Přímočarý pohyb</strong> — nemění se směr, tj. <span class="math inline">\vec{\tau}_0 = \text{konst.}</span></li>
+<li><strong>Rovnoměrný pohyb</strong> — nemění se velikost rychlosti, tj. <span class="math inline">|\vec{v}| = \text{konst.}</span></li>
+</ul>
+<h3 id="zrychlení">Zrychlení</h3>
+<div class="definice">
+<p><strong>Zrychlení.</strong> Analogicky k rychlosti definujeme vektor zrychlení jako časovou derivaci vektoru rychlosti: <span class="math display">\vec{a}(t) = \frac{\mathrm{d}\vec{v}(t)}{\mathrm{d}t} = \frac{\mathrm{d}^2\vec{r}(t)}{\mathrm{d}t^2}.</span> Rozměr zrychlení je <span class="math inline">[a] = L T^{-2}</span>, jednotka v SI je <span class="math inline">\mathrm{m\,s^{-2}}</span>.</p>
+</div>
+<div class="priklad">
+<p><strong>1D harmonický pohyb.</strong> Hmotný bod na pružině koná jednorozměrné harmonické kmity kolem rovnovážné polohy <span class="math inline">x_0</span>: <span class="math display">\begin{aligned}
+x(t) &amp;= A \sin(\omega t) + x_0, \\
+v(t) &amp;= \frac{\mathrm{d}x}{\mathrm{d}t} = \omega A \cos(\omega t), \\
+a(t) &amp;= \frac{\mathrm{d}v}{\mathrm{d}t} = \frac{\mathrm{d}^2 x}{\mathrm{d}t^2} = -\omega^2 A \sin(\omega t).
+\end{aligned}</span> Zde je <span class="math inline">A</span> amplituda a <span class="math inline">\omega</span> úhlová frekvence. V souvislosti s tímto příkladem zavádíme pojem <strong>fázový prostor</strong> (množina všech možných stavů <span class="math inline">(x, v)</span> systému).</p>
+</div>
+<h2 id="pohyb-po-kružnici-a-rozklad-zrychlení">Pohyb po kružnici a rozklad zrychlení</h2>
+<p><span class="page-ref">str. 8</span></p>
+<div class="priklad">
+<p><strong>Rovnoměrný pohyb po kružnici.</strong> V <strong>polárních souřadnicích</strong> v rovině <span class="math inline">(x, y)</span> je pohyb po kružnici o poloměru <span class="math inline">r</span> popsán vztahy <span class="math display">r(t) = r = \text{konst.}, \qquad \varphi(t) = \omega t = \frac{2\pi}{T} t,</span> kde <span class="math inline">T</span> je perioda a <span class="math display">\omega = \frac{\mathrm{d}\varphi}{\mathrm{d}t}</span> je <strong>úhlová rychlost</strong>.</p>
+<p>V kartézských složkách máme <span class="math display">x(t) = r\cos(\omega t), \qquad y(t) = r\sin(\omega t),</span> tedy polohový vektor, rychlost a zrychlení jsou postupně <span class="math display">\begin{aligned}
+\vec{r}(t) &amp;= r\bigl(\cos(\omega t),\; \sin(\omega t)\bigr), \\
+\vec{v}(t) &amp;= \omega r\bigl(-\sin(\omega t),\; \cos(\omega t)\bigr), \\
+\vec{a}(t) &amp;= -\omega^2 r\bigl(\cos(\omega t),\; \sin(\omega t)\bigr) = -\omega^2 \vec{r}(t).
+\end{aligned}</span> S využitím identity <span class="math inline">\cos^2\alpha + \sin^2\alpha = 1</span> dostáváme velikosti <span class="math display">v = |\vec{v}| = \omega r, \qquad a = |\vec{a}| = \omega^2 r = \frac{v^2}{r}.</span> Vektor <span class="math inline">\vec{a}</span> míří do středu kružnice — jde o <strong>dostředivé zrychlení</strong> (normálové zrychlení).</p>
+</div>
+<div class="poznamka">
+<p><strong>Poznámka k rukopisu.</strong> Na str. 8 je u vztahu <span class="math inline">a = v^2/r</span> v poznámkách omylem uvedeno <em>„odstředivá rychlost“</em> — správný fyzikální pojem je <strong>dostředivé zrychlení</strong>, protože vektor <span class="math inline">\vec{a} = -\omega^2\vec{r}</span> směřuje do středu kružnice a má rozměr zrychlení.</p>
+</div>
+<h3 id="tečné-a-normálové-zrychlení">Tečné a normálové zrychlení</h3>
+<p>Pro obecný pohyb po křivce je užitečné rozložit vektor zrychlení <span class="math inline">\vec{a}</span> na složku rovnoběžnou s rychlostí a složku k ní kolmou:</p>
+<ul>
+<li><strong>Tečné zrychlení</strong> <span class="math inline">\vec{a}_t</span> je projekce <span class="math inline">\vec{a}</span> do směru okamžité rychlosti <span class="math inline">\vec{v}</span> (udává změnu velikosti rychlosti): <span class="math display">\vec{a}_t = \left(\frac{\vec{a}\cdot\vec{v}}{v}\right)\frac{\vec{v}}{v} = (\vec{a}\cdot\vec{\tau}_0)\,\vec{\tau}_0.</span></li>
+<li><strong>Normálové zrychlení</strong> <span class="math inline">\vec{a}_n</span> je zbytková složka kolmá k <span class="math inline">\vec{v}</span> (udává zakřivení dráhy): <span class="math display">\vec{a}_n = \vec{a} - \vec{a}_t.</span> Pro pohyb po kružnici o poloměru <span class="math inline">R</span> směřuje <span class="math inline">\vec{a}_n</span> do středu zakřivení (ve směru <span class="math inline">-\vec{R}</span>), tedy je dáno projekcí na směr polohového vektoru: <span class="math display">\vec{a}_n = \left(\frac{\vec{a}\cdot\vec{R}}{R}\right)\frac{\vec{R}}{R}.</span> Pro obecnou křivku lze v každém bodě definovat oskulační kružnici a <strong>poloměr křivosti</strong> <span class="math inline">R</span> (pak <span class="math inline">|\vec{a}_n| = v^2 / R</span>). Složitější trajektorie lze snadno numericky analyzovat a vizualizovat v přiložených Jupyter notebookech.</li>
+</ul>
+<figure class="diagram">
+<svg viewBox="0 0 540 245" width="540" height="245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rozklad zrychlení na tečnou a normálovou složku a polární bázové vektory">
+<defs> <marker id="arr3b-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> <marker id="arr3b-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/> </marker> <marker id="arr3b-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/> </marker> <marker id="arr3b-a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent3)"/> </marker> </defs> <text x="14" y="22" fill="var(--diagram-muted)" font-size="12" font-weight="600">a) Rozklad zrychlení na křivce</text> <path d="M 25 185 Q 95 45, 250 115" fill="none" stroke="var(--diagram-muted)" stroke-width="1.8"/> <circle cx="132" cy="116" r="68" fill="none" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3,4" opacity="0.65"/> <line x1="115" y1="88" x2="188" y2="70" stroke="var(--diagram-stroke)" stroke-width="1.8" marker-end="url(#arr3b-s)"/> <line x1="115" y1="88" x2="173" y2="74" stroke="var(--diagram-accent2)" stroke-width="2.4" marker-end="url(#arr3b-a2)"/> <line x1="115" y1="88" x2="132" y2="152" stroke="var(--diagram-accent3)" stroke-width="2.4" marker-end="url(#arr3b-a3)"/> <line x1="115" y1="88" x2="189" y2="138" stroke="var(--diagram-accent)" stroke-width="2.4" marker-end="url(#arr3b-a)"/> <line x1="173" y1="74" x2="189" y2="138" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3,3"/> <line x1="132" y1="152" x2="189" y2="138" stroke="var(--diagram-muted)" stroke-width="1" stroke-dasharray="3,3"/> <circle cx="115" cy="88" r="4" fill="var(--diagram-stroke)"/> <text x="188" y="65" fill="currentColor" font-size="13" font-style="italic">v⃗</text> <text x="148" y="67" fill="var(--diagram-accent2)" font-size="13" font-style="italic">a⃗ₜ</text> <text x="108" y="160" fill="var(--diagram-accent3)" font-size="13" font-style="italic">a⃗ₙ</text> <text x="195" y="143" fill="var(--diagram-accent)" font-size="14" font-style="italic">a⃗</text> <text x="48" y="196" fill="var(--diagram-muted)" font-size="11">oskulační kružnice (R)</text> <line x1="278" y1="16" x2="278" y2="230" stroke="var(--diagram-muted)" stroke-width="1" opacity="0.4"/> <text x="296" y="22" fill="var(--diagram-muted)" font-size="12" font-weight="600">b) Pohyb po kružnici (polární souř.)</text> <line x1="305" y1="145" x2="515" y2="145" stroke="var(--diagram-muted)" stroke-width="1.2" marker-end="url(#arr3b-s)"/> <line x1="395" y1="228" x2="395" y2="38" stroke="var(--diagram-muted)" stroke-width="1.2" marker-end="url(#arr3b-s)"/> <circle cx="395" cy="145" r="72" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <line x1="395" y1="145" x2="452" y2="100" stroke="var(--diagram-stroke)" stroke-width="2" marker-end="url(#arr3b-s)"/> <line x1="452" y1="100" x2="486" y2="73" stroke="var(--diagram-accent2)" stroke-width="2.2" marker-end="url(#arr3b-a2)"/> <line x1="452" y1="100" x2="424" y2="64" stroke="var(--diagram-accent3)" stroke-width="2.2" marker-end="url(#arr3b-a3)"/> <line x1="452" y1="100" x2="412" y2="132" stroke="var(--diagram-accent)" stroke-width="2.2" marker-end="url(#arr3b-a)"/> <path d="M 424 145 A 29 29 0 0 0 417 126" fill="none" stroke="var(--diagram-accent)" stroke-width="1.4"/> <text x="427" y="136" fill="var(--diagram-accent)" font-size="13" font-style="italic">φ</text> <text x="519" y="150" fill="currentColor" font-size="13" font-style="italic">x</text> <text x="383" y="42" fill="currentColor" font-size="13" font-style="italic">y</text> <text x="415" y="114" fill="currentColor" font-size="13" font-style="italic">r⃗(t)</text> <text x="488" y="70" fill="var(--diagram-accent2)" font-size="13" font-style="italic">êᵣ</text> <text x="405" y="61" fill="var(--diagram-accent3)" font-size="13" font-style="italic">ê_φ</text> <text x="421" y="140" fill="var(--diagram-accent)" font-size="11" font-style="italic">a⃗</text> <circle cx="452" cy="100" r="3.5" fill="var(--diagram-stroke)"/>
+</svg>
+<figcaption>
+Obr. 3.2: a) Rozklad zrychlení <span class="math inline">\vec{a} = \vec{a}_t + \vec{a}_n</span> na obecné zakřivené trajektorii. b) Polární souřadnice <span class="math inline">(r, \varphi)</span> a lokální ortonormální báze <span class="math inline">(\hat{e}_r, \hat{e}_\varphi)</span> při rovnoměrném pohybu po kružnici, kdy <span class="math inline">\vec{a}</span> míří do středu.
+</figcaption>
+</figure>
+<div class="poznamka">
+<p><strong>Otázka z přednášky.</strong> <em>Jaký je rozměr fázového prostoru?</em> <span class="math inline">\Longleftrightarrow</span> <em>Kolik nezávislých čísel potřebujeme k přesnému určení pohybového stavu?</em> Pro jeden hmotný bod v <span class="math inline">d</span>-rozměrném prostoru potřebujeme <span class="math inline">d</span> souřadnic a <span class="math inline">d</span> složek rychlosti (nebo hybnosti), celkem tedy <span class="math inline">2d</span> čísel (v 1D jsou to 2 čísla: <span class="math inline">(x, v)</span>, ve 3D pak 6 čísel).</p>
+</div>
+<h2 id="obloukový-element-a-objemový-element">Obloukový element a objemový element</h2>
+<p>V obecných ortogonálních křivočarých souřadnicích <span class="math inline">(q_1, q_2, q_3)</span> má infinitezimální <strong>obloukový element</strong> <span class="math inline">\mathrm{d}s</span> tvar</p>
+<p><span class="math display">\mathrm{d}s^2 = h_1^2\,\mathrm{d}q_1^2 + h_2^2\,\mathrm{d}q_2^2 + h_3^2\,\mathrm{d}q_3^2 = \mathrm{d}s_1^2 + \mathrm{d}s_2^2 + \mathrm{d}s_3^2,</span></p>
+<p>kde <span class="math inline">h_1, h_2, h_3</span> jsou <strong>Laméovy koeficienty</strong> (škálové faktory):</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Soustava</th>
+<th>Obloukový element <span class="math inline">\mathrm{d}s^2</span></th>
+<th>Laméovy koeficienty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kartézské <span class="math inline">(x, y, z)</span></td>
+<td><span class="math inline">\mathrm{d}x^2 + \mathrm{d}y^2 + \mathrm{d}z^2</span></td>
+<td><span class="math inline">h_1 = h_2 = h_3 = 1</span></td>
+</tr>
+<tr>
+<td>Cylindrické <span class="math inline">(r, \varphi, z)</span></td>
+<td><span class="math inline">\mathrm{d}r^2 + (r\,\mathrm{d}\varphi)^2 + \mathrm{d}z^2</span></td>
+<td><span class="math inline">h_r = 1,\; h_\varphi = r,\; h_z = 1</span></td>
+</tr>
+<tr>
+<td>Sférické <span class="math inline">(r, \theta, \varphi)</span></td>
+<td><span class="math inline">\mathrm{d}r^2 + (r\,\mathrm{d}\theta)^2 + (r\sin\theta\,\mathrm{d}\varphi)^2</span></td>
+<td><span class="math inline">h_r = 1,\; h_\theta = r,\; h_\varphi = r\sin\theta</span></td>
+</tr>
+</tbody>
+</table>
+<p>Ze složek obloukového elementu okamžitě plyne:</p>
+<ul>
+<li><strong>Objemový element:</strong> <span class="math inline">\mathrm{d}V = \mathrm{d}s_1\,\mathrm{d}s_2\,\mathrm{d}s_3</span> (ve sférických souřadnicích <span class="math inline">\mathrm{d}V = r^2\sin\theta\,\mathrm{d}r\,\mathrm{d}\theta\,\mathrm{d}\varphi</span>, kde hrany elementu mají délky <span class="math inline">\mathrm{d}r</span>, <span class="math inline">r\,\mathrm{d}\theta</span> a <span class="math inline">r\sin\theta\,\mathrm{d}\varphi</span>).</li>
+<li><strong>Element plochy na povrchu sféry</strong> (o poloměru <span class="math inline">r</span>): <span class="math display">\mathrm{d}S = \mathrm{d}s_\varphi\,\mathrm{d}s_\theta = r^2\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi.</span></li>
+<li><strong>Prostorový úhel:</strong> <span class="math display">\mathrm{d}\Omega = \frac{\mathrm{d}S}{r^2} = \sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi.</span></li>
+</ul>
+<h2 id="úhlová-rychlost-v-obecném-směru">Úhlová rychlost v obecném směru</h2>
+<p><span class="page-ref">str. 9</span></p>
+<p>Pro otáčivý pohyb kolem libovolné osy v prostoru zavádíme <strong>vektor úhlové rychlosti</strong> <span class="math inline">\vec{\omega}</span> (směřující podél osy rotace podle pravidla pravé ruky) o velikosti</p>
+<p><span class="math display">|\vec{\omega}| = \frac{\mathrm{d}\varphi}{\mathrm{d}t},</span></p>
+<p>a <strong>vektor úhlového zrychlení</strong></p>
+<p><span class="math display">\vec{\varepsilon} = \frac{\mathrm{d}\vec{\omega}}{\mathrm{d}t}.</span></p>
+<p>Rychlost bodu s polohovým vektorem <span class="math inline">\vec{r}(t)</span> (vzhledem k bodu ležícímu na ose otáčení) je dána vektorovým součinem</p>
+<p><span class="math display">\vec{v}(t) = \vec{\omega}(t) \times \vec{r}(t)</span></p>
+<p>(s počáteční polohou <span class="math inline">\vec{r}(t=0) = \vec{r}_0</span>).</p>
+<figure class="diagram">
+<svg viewBox="0 0 460 225" width="460" height="225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Vektor úhlové rychlosti omega, polohový vektor r(t) a rychlost v = omega x r">
+<defs> <marker id="arr3c-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-stroke)"/> </marker> <marker id="arr3c-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent)"/> </marker> <marker id="arr3c-a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"> <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diagram-accent2)"/> </marker> </defs> <g transform="rotate(14, 210, 128)"> <ellipse cx="210" cy="128" rx="115" ry="34" fill="none" stroke="var(--diagram-stroke)" stroke-width="1.6"/> <line x1="210" y1="128" x2="210" y2="28" stroke="var(--diagram-accent)" stroke-width="2.5" marker-end="url(#arr3c-a)"/> <line x1="210" y1="128" x2="210" y2="178" stroke="var(--diagram-muted)" stroke-width="1.2" stroke-dasharray="4,3"/> <path d="M 193 66 A 18 7 0 1 0 227 66" fill="none" stroke="var(--diagram-accent)" stroke-width="1.5" marker-end="url(#arr3c-a)"/> <line x1="210" y1="172" x2="310" y2="140" stroke="var(--diagram-stroke)" stroke-width="1.8" marker-end="url(#arr3c-s)"/> <line x1="210" y1="128" x2="309" y2="138" stroke="var(--diagram-muted)" stroke-width="1.3" stroke-dasharray="4,3"/> <line x1="312" y1="139" x2="312" y2="85" stroke="var(--diagram-accent2)" stroke-width="2.3" marker-end="url(#arr3c-a2)"/> <path d="M 244 132 A 34 10 0 0 1 236 140" fill="none" stroke="var(--diagram-accent2)" stroke-width="1.3"/> <circle cx="210" cy="172" r="3" fill="var(--diagram-stroke)"/> <circle cx="312" cy="139" r="3.8" fill="var(--diagram-accent2)"/> </g> <text x="235" y="34" fill="var(--diagram-accent)" font-size="15" font-style="italic">ω⃗</text> <text x="255" y="182" fill="currentColor" font-size="13" font-style="italic">r⃗(t)</text> <text x="322" y="128" fill="var(--diagram-accent2)" font-size="14" font-style="italic">v⃗ = ω⃗ × r⃗</text> <text x="191" y="183" fill="currentColor" font-size="12" font-style="italic">O</text> <text x="241" y="148" fill="var(--diagram-accent2)" font-size="12" font-style="italic">φ</text> <text x="36" y="112" fill="var(--diagram-muted)" font-size="12">kružnice v rovině</text> <text x="36" y="128" fill="var(--diagram-muted)" font-size="12">kolmé na ω⃗</text>
+</svg>
+<figcaption>
+Obr. 3.3: Obecný vektor úhlové rychlosti <span class="math inline">\vec{\omega}</span> a tangenciální rychlost <span class="math inline">\vec{v} = \vec{\omega} \times \vec{r}</span> (směr určuje pravidlo pravé ruky).
+</figcaption>
+</figure>
+<p>Derivováním vztahu <span class="math inline">\vec{v} = \vec{\omega} \times \vec{r}</span> podle času dostáváme obecný výraz pro zrychlení:</p>
+<p><span class="math display">\begin{aligned}
+\vec{a} = \frac{\mathrm{d}\vec{v}}{\mathrm{d}t} &amp;= \frac{\mathrm{d}}{\mathrm{d}t}(\vec{\omega} \times \vec{r}) = \frac{\mathrm{d}\vec{\omega}}{\mathrm{d}t}\times\vec{r} + \vec{\omega}\times\frac{\mathrm{d}\vec{r}}{\mathrm{d}t} \\
+&amp;= \underbrace{\vec{\varepsilon}\times\vec{r}}_{\vec{a}_t \text{ (pokud }\vec{\varepsilon}\parallel\vec{\omega}\text{)}} + \underbrace{\vec{\omega}\times\vec{v}}_{\vec{a}_n}.
+\end{aligned}</span></p>
+<p>Význam obou členů:</p>
+<ul>
+<li>Člen <span class="math inline">\vec{\omega} \times \vec{v}</span> je vždy kolmý na <span class="math inline">\vec{v}</span> a míří dovnitř (do osy rotace podle pravidla pravé ruky) — jde o <strong>dostředivé (normálové) zrychlení</strong>.</li>
+<li>Člen <span class="math inline">\vec{\varepsilon} \times \vec{r}</span> představuje <strong>tečné zrychlení</strong> <span class="math inline">\vec{a}_t</span>, pokud se nemění směr osy rotace (<span class="math inline">\vec{\varepsilon} \parallel \vec{\omega}</span>).</li>
+</ul>
+<h2 id="získání-dráhy-integrací-rychlosti">Získání dráhy integrací rychlosti</h2>
+<p>Původně jsme definovali rychlost (a její velikost) přes infinitezimálně malé úseky dráhy. Jak ale ze známé rychlosti <span class="math inline">\vec{v}(t)</span> získat zpět uraženou dráhu? <strong>Integrací</strong>!</p>
+<p>Rozdělíme-li trajektorii na <span class="math inline">N</span> krátkých úseků délky <span class="math inline">\Delta s_i \approx \bar{v}_i\,\Delta t</span>, je celková dráha</p>
+<p><span class="math display">s = \sum_{i=1}^{N} \Delta s_i = \sum_{i=1}^{N} \bar{v}_i\,\Delta t \;\xrightarrow{\Delta t \to 0,\; N \to \infty}\; s(t) = \int_0^t v(t&#39;)\,\mathrm{d}t&#39;,</span></p>
+<p>kde <span class="math inline">v(t&#39;) = |\vec{v}(t&#39;)| = \sqrt{v_x^2 + v_y^2 + v_z^2}</span>.</p>
+<blockquote>
+<p><strong>Důležité rozlišení:</strong> Vektorový integrál <span class="math inline">\int_0^t \vec{v}(t&#39;)\,\mathrm{d}t&#39; = \vec{r}(t) - \vec{r}(0)</span> <strong>není totéž jako dráha</strong> <span class="math inline">s(t)</span>! Dává pouze vektor posunutí (přímou spojnici počátečního a koncového bodu).</p>
+</blockquote>
+<div class="priklad">
+<p><strong>Dráha při pohybu po kružnici za jednu periodu.</strong> Pro rovnoměrný pohyb po kružnici máme: <span class="math display">\begin{aligned}
+x(t) &amp;= r\cos(\omega t), &amp; y(t) &amp;= r\sin(\omega t), \\
+v_x &amp;= -\omega r\sin(\omega t), &amp; v_y &amp;= \omega r\cos(\omega t).
+\end{aligned}</span> Velikost rychlosti je konstantní, <span class="math display">v = \sqrt{v_x^2 + v_y^2} = \omega r,</span> a perioda je <span class="math inline">T = \frac{2\pi}{\omega}</span>. Integrací za jednu periodu dostáváme obvod kružnice: <span class="math display">s = \int_0^T \omega r\,\mathrm{d}t = \omega r T = \omega r \frac{2\pi}{\omega} = 2\pi r.</span> (Naproti tomu vektorový integrál <span class="math inline">\int_0^T \vec{v}(t)\,\mathrm{d}t = \vec{0}</span>, protože se bod vrátí do výchozí polohy.)</p>
+</div>
+<h2 id="doprovodné-jupyter-notebooky">Doprovodné Jupyter notebooky</h2>
+<ul>
+<li><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/03_kinematika.ipynb"><code>03_kinematika.ipynb</code></a> — trajektorie, rychlost, zrychlení a jeho rozklad na tečnou a normálovou složku</li>
+<li><a href="https://github.com/emil-varga/mechanika/blob/main/python/notebooks/04_rotacni_pohyb.ipynb"><code>04_rotacni_pohyb.ipynb</code></a> — pohyb po kružnici a úhlová rychlost ve 3D</li>
+</ul>
+
+        <nav class="chapter-pager" aria-label="Navigace mezi kapitolami">
+          <a class="pager-card prev" href="kapitola-02-vektory-souradnice.html"><span class="pager-label">← Předchozí kapitola</span><span class="pager-title">2. Vektory a souřadnicové soustavy</span></a>
+          <a class="pager-card next" href="kapitola-04-dynamika.html"><span class="pager-label">Další kapitola →</span><span class="pager-title">4. Dynamika a neinerciální soustavy</span></a>
+        </nav>
+      </article>
+      <footer class="site-footer">
+        <span>Mechanika a kontinuum (NAFY001) · Emil Varga · Univerzita Karlova, MFF</span>
+        <span>Přepsáno a přeloženo do češtiny z ručně psaných poznámek · <a href="https://github.com/emil-varga/mechanika" target="_blank" rel="noopener">GitHub</a></span>
+      </footer>
+    </main>
+    <aside class="toc-aside" aria-label="Na této stránce">
+      <div class="toc-title">Na této stránce</div>
+      <ul class="toc-list" id="toc-list"></ul>
+    </aside>
+  </div>
+</body>
+</html>
